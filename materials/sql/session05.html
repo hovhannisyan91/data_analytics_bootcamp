@@ -2790,7 +2790,7 @@ Warning
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The function below is a <a href="https://hovhannisyan91.github.io/data_analytics_bootcamp/materials/sql/session10.html"><strong>window function</strong></a>, which will be covered in upcoming sessions.</p>
+<p>The function below is a <a href="../../materials/sql/session10.html"><strong>window function</strong></a>, which will be covered in upcoming sessions.</p>
 <p><code>PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY discount)</code></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>         <span class="fu">PERCENTILE_CONT</span>(<span class="fl">0.5</span>) WITHIN <span class="kw">GROUP</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> discount) <span class="kw">AS</span> median_discount</span>
@@ -3052,7 +3052,7 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Remember to review <a href="https://hovhannisyan91.github.io/data_analytics_bootcamp/materials/statistics/session02.html#symmetric-left-skewed-and-right-skewed-distributions">this part from Intro to Statistics</a></p>
+<p>Remember to review <a href="../../materials/statistics/session03.html#symmetric-left-skewed-and-right-skewed-distributions">this part from Intro to Statistics</a></p>
 </div>
 </div>
 
@@ -3148,7 +3148,7 @@ Tip
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https://hovhannisyan91.github.io/data_analytics_bootcamp");
+        var filterRegex = new RegExp("https:\/\/hovhannisyan91\.github\.io\/data_analytics_bootcamp");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
