@@ -11,8 +11,8 @@
   <meta name="generator" content="quarto-1.10.18">
 
   <meta name="author" content="Karen Hovhannisyan">
-  <meta name="dcterms.date" content="2026-12-21">
-  <title>Data Analytics Bootcamp – Descriptive Stats</title>
+  <meta name="dcterms.date" content="2026-12-25">
+  <title>Data Analytics Bootcamp – Data Layers</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -142,7 +142,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Descriptive Stats</h1>
+  <h1 class="title">Data Layers</h1>
   <p class="subtitle">Statistical Thinking</p>
 
 <div class="quarto-title-authors">
@@ -153,7 +153,7 @@ Karen Hovhannisyan
 </div>
 </div>
 
-  <p class="date">2026-12-21</p>
+  <p class="date">2026-12-25</p>
 </section>
 <section id="overview" class="slide level2">
 <h2>Overview</h2>
@@ -277,7 +277,7 @@ Karen Hovhannisyan
 <li><strong>Communication / Decision:</strong> results are shared through dashboards, visualizations, and reports to support business actions.</li>
 </ol>
 </section>
-<section id="professional-roles" class="slide level2 smaller">
+<section id="professional-roles" class="slide level2 smaller scrollable">
 <h2>Professional Roles</h2>
 <table class="caption-top">
 <colgroup>
@@ -393,7 +393,7 @@ Karen Hovhannisyan
 <h2>First-party data</h2>
 <p>Proprietary data collected directly (with consent) via a company’s own channels:</p>
 <ul>
-<li>Digital interactions (website, apps)</li>
+<li>Digital interactions (website, apps), including your own Google Analytics</li>
 <li>Customer Relationship Management (CRM) systems</li>
 <li>Content engagement</li>
 <li>Point-of-sale systems</li>
@@ -420,7 +420,7 @@ Karen Hovhannisyan
 <div class="fragment">
 <ul>
 <li>Retail purchase data</li>
-<li>Market research and survey data</li>
+<li>Market research and survey data shared directly by a partner</li>
 <li>Channel partner/supplier data treated as first-party within that relationship</li>
 </ul>
 <p><strong>Typical second-party sources in business:</strong></p>
@@ -428,7 +428,7 @@ Karen Hovhannisyan
 <li>In-store shopper research</li>
 <li>Panels/retail share data (e.g., Kantar/Nielsen/IRI/Mintel)</li>
 <li>Brand and communications tracking studies; ad testing; in-depth interviews</li>
-<li>Web scraping (owned sites) and forums for sentiment, reviews, and competitive intelligence</li>
+<li>Reviews and forums run by partners, used for sentiment and competitive intelligence</li>
 </ul>
 </div>
 </section>
@@ -437,7 +437,7 @@ Karen Hovhannisyan
 <p><strong>Trusted third-party examples:</strong></p>
 <ul>
 <li>Social platforms’ aggregated audience and behaviour insights</li>
-<li>External website analytics (e.g., Google Analytics) offering traffic, conversion, and interaction insights</li>
+<li>Estimates of traffic on websites you do not own (e.g., Similarweb)</li>
 <li>Vendors (e.g., Experian/Acxiom/Dun &amp; Bradstreet) providing profiles, segmentation, and targeting datasets</li>
 <li>Open/public data (e.g., census aggregates)</li>
 </ul>
@@ -527,7 +527,7 @@ Karen Hovhannisyan
 <p>It goes beyond raw data by <strong>adding context, judgment, and meaning</strong>.</p>
 <p>Visualization supports storytelling, but <strong>visualization alone is not a story</strong>.</p>
 </section>
-<section id="reporting-vs-storytelling-1" class="slide level2">
+<section id="reporting-vs-storytelling-1" class="slide level2 smaller scrollable">
 <h2>Reporting vs Storytelling</h2>
 <table class="caption-top">
 <colgroup>
@@ -571,7 +571,7 @@ Karen Hovhannisyan
 </tbody>
 </table>
 </section>
-<section id="single-source-of-truth-ssot" class="slide level2">
+<section id="single-source-of-truth-ssot" class="slide level2 smaller scrollable">
 <h2>Single Source of Truth (SSOT)</h2>
 <p>A <strong>Single Source of Truth (SSOT)</strong> is a practice where <strong>one authoritative data source</strong> is defined for each metric or domain.</p>
 <p>All reports, dashboards, and analyses rely on this source.</p>
@@ -589,6 +589,31 @@ Karen Hovhannisyan
 </li>
 <li>Clear governance and ownership</li>
 </ul>
+</section>
+<section id="spreadsheet-basics" class="slide level2 smaller">
+<h2>Spreadsheet Basics</h2>
+<p>One observation per row, one variable per column, names in the first row.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Count, mean, median</td>
+<td><code>=COUNT()</code>, <code>=AVERAGE()</code>, <code>=MEDIAN()</code></td>
+</tr>
+<tr class="even">
+<td>Sample standard deviation</td>
+<td><code>=STDEV.S()</code></td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p><strong>Try it:</strong> <code>12, 15, 11, 19, 13</code> → mean <code>14</code>, median <code>13</code>, standard deviation ≈ <code>3.16</code></p>
+</div>
 </section>
 <section id="video" class="slide level2">
 <h2>Video</h2>

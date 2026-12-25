@@ -11,7 +11,7 @@
   <meta name="generator" content="quarto-1.10.18">
 
   <meta name="author" content="Karen Hovhannisyan">
-  <meta name="dcterms.date" content="2026-12-21">
+  <meta name="dcterms.date" content="2026-12-25">
   <title>Data Analytics Bootcamp – Types of Bias</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -150,7 +150,7 @@ Karen Hovhannisyan
 </div>
 </div>
 
-  <p class="date">2026-12-21</p>
+  <p class="date">2026-12-25</p>
 </section>
 <section>
 <section id="bias-in-data" class="title-slide slide level1 center">
@@ -187,6 +187,35 @@ Karen Hovhannisyan
 <p><br> <br> <br></p>
 <p><strong><em>Bias awareness does not eliminate all issues, but it significantly reduces analytical risk.</em></strong></p>
 </section>
+<section id="four-questions-to-ask" class="slide level2">
+<h2>Four Questions to Ask</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Ask yourself</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Coverage</strong></td>
+<td>Who or what is missing?</td>
+</tr>
+<tr class="even">
+<td><strong>Measurement</strong></td>
+<td>Do the values describe reality?</td>
+</tr>
+<tr class="odd">
+<td><strong>Analysis</strong></td>
+<td>Am I favoring one answer?</td>
+</tr>
+<tr class="even">
+<td><strong>Reporting</strong></td>
+<td>What am I not showing?</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="data-coverage-inclusion-biases" class="slide level2">
 <h2>Data Coverage &amp; Inclusion Biases</h2>
 <p>Biases at this stage affect <strong>representation</strong>.</p>
@@ -198,8 +227,8 @@ Karen Hovhannisyan
 <li>Survivorship</li>
 </ul>
 </section>
-<section id="selection-bias-11" class="slide level2 smaller">
-<h2>Selection Bias | 1/1</h2>
+<section id="selection-bias-12" class="slide level2 smaller">
+<h2>Selection Bias | 1/2</h2>
 <p>Happens when certain groups are <code>systematically excluded or included</code> due to how data is selected.</p>
 <p><strong>Example:</strong></p>
 <p><em>A marketing campaign’s success is evaluated only on customers who opened emails, ignoring those who didn’t → engagement appears artificially high.</em></p>
@@ -261,19 +290,19 @@ The model will likely perform poorly for rural areas.</p>
 <img data-src="../../../img/statistics/02/survivorship_bias.png" class="r-stretch quarto-figure-center"><p class="caption">.</p></section>
 <section id="exclusion-bias" class="slide level2">
 <h2>Exclusion Bias</h2>
-<p>Important variables are <strong>mistakenly</strong> left out during data collection or preprocessing.</p>
+<p>People or records that belong to the population are <strong>left out</strong> of the dataset.</p>
 <div class="fragment">
 <p><strong>Example:</strong></p>
-<p>An e-commerce model excludes <code>device_type</code> (mobile vs.&nbsp;desktop), missing behavior differences that affect conversion.</p>
+<p>An analyst deletes every order without a customer ID. Guest checkouts disappear from the report.</p>
 <p><strong>How to Avoid?</strong></p>
 </div>
 <div class="fragment">
 <ul>
-<li>Map requirements with domain experts; maintain a <code>"must-have"</code> variable inventory.<br>
+<li>Count the rows removed by every cleaning step.<br>
 </li>
-<li>Trace feature lineage; run ablation tests to detect missing signal.<br>
+<li>Compare removed rows with kept rows.<br>
 </li>
-<li>Iterate collection forms and ETL to capture omitted fields.</li>
+<li>Report who is not covered.</li>
 </ul>
 </div>
 </section>
@@ -354,6 +383,19 @@ The model will likely perform poorly for rural areas.</p>
 <h2>Analysis &amp; Modeling Biases</h2>
 <p>Biases at this stage affect <strong>interpretation, reasoning, and model learning</strong>.</p>
 <p>They often amplify earlier data issues.</p>
+</section>
+<section id="omitted-variable-bias" class="slide level2">
+<h2>Omitted-Variable Bias</h2>
+<p>The right people are in the data, but an important <strong>variable</strong> is missing.</p>
+<p><strong>Example:</strong></p>
+<p>Evening visitors convert less often. But they mostly use phones, and <code>device_type</code> was never compared.</p>
+<div class="fragment">
+<ul>
+<li><strong>Exclusion bias:</strong> rows are missing<br>
+</li>
+<li><strong>Omitted-variable bias:</strong> a column is missing</li>
+</ul>
+</div>
 </section>
 <section id="confirmation-bias-12" class="slide level2">
 <h2>Confirmation Bias | 1/2</h2>
@@ -439,7 +481,7 @@ The model will likely perform poorly for rural areas.</p>
 </ul>
 </div>
 </section>
-<section id="bias-summary" class="slide level2 smaller">
+<section id="bias-summary" class="slide level2 smaller scrollable">
 <h2>Bias Summary</h2>
 <table class="caption-top">
 <colgroup>
@@ -472,56 +514,87 @@ The model will likely perform poorly for rural areas.</p>
 </tr>
 <tr class="even">
 <td>Exclusion Bias</td>
-<td>Missing variables</td>
-<td>Omitting device type</td>
+<td>Records left out</td>
+<td>Deleting orders without a customer ID</td>
 </tr>
 <tr class="odd">
+<td>Omitted-Variable Bias</td>
+<td>Explanation not measured</td>
+<td>Ignoring device type</td>
+</tr>
+<tr class="even">
 <td>Measurement Bias</td>
 <td>Faulty data recording</td>
 <td><code>0</code> instead of missing</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Recall Bias</td>
 <td>Memory errors</td>
 <td>Self-reported visits</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Response Bias</td>
 <td>Social desirability</td>
 <td>Inflated satisfaction</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Observer Bias</td>
 <td>Researcher expectations</td>
 <td>Selective feedback</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Confirmation Bias</td>
 <td>Favoring expected results</td>
 <td>Ignoring non-discount data</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Availability Bias</td>
 <td>Recency effects</td>
 <td>Overestimating rare risks</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Historical Bias</td>
 <td>Biased legacy data</td>
 <td>Credit discrimination</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Algorithmic Bias</td>
 <td>Model amplification</td>
 <td>Gender bias in hiring</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Reporting Bias</td>
 <td>Selective reporting</td>
 <td>Hidden negative KPIs</td>
 </tr>
 </tbody>
 </table>
+</section></section>
+<section>
+<section id="responsible-data-use" class="title-slide slide level1 center">
+<h1>Responsible Data Use</h1>
+
+</section>
+<section id="five-questions-before-using-data" class="slide level2">
+<h2>Five Questions Before Using Data</h2>
+<ul>
+<li><strong>Permission:</strong> did people agree to this use?</li>
+<li><strong>Need:</strong> is every field necessary?</li>
+<li><strong>Privacy:</strong> could someone be identified?</li>
+<li><strong>Harm:</strong> who is worse off if we are wrong?</li>
+<li><strong>Transparency:</strong> could we explain it to those affected?</li>
+</ul>
+</section>
+<section id="discuss-10-minutes" class="slide level2">
+<h2>Discuss (10 minutes)</h2>
+<p>A telecom company wants to find customers “likely to be in financial difficulty” and send them loan offers.</p>
+<div class="fragment">
+<ol type="1">
+<li>Which question raises the biggest concern?</li>
+<li>Which field would you remove first?</li>
+<li>How could the same analysis help the customer?</li>
+</ol>
+</div>
 </section></section>
 <section id="preview-of-next-class" class="title-slide slide level1 center">
 <h1>Preview of Next Class</h1>

@@ -11,8 +11,8 @@
   <meta name="generator" content="quarto-1.10.18">
 
   <meta name="author" content="Karen Hovhannisyan">
-  <meta name="dcterms.date" content="2026-12-21">
-  <title>Data Analytics Bootcamp – Sampling</title>
+  <meta name="dcterms.date" content="2026-12-25">
+  <title>Data Analytics Bootcamp – Probability Foundations</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -139,8 +139,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Sampling</h1>
-  <p class="subtitle">Sampling</p>
+  <h1 class="title">Probability Foundations</h1>
+  <p class="subtitle">Statistical Thinking</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -150,816 +150,597 @@ Karen Hovhannisyan
 </div>
 </div>
 
-  <p class="date">2026-12-21</p>
+  <p class="date">2026-12-25</p>
+</section>
+<section id="topics" class="slide level2">
+<h2>Topics</h2>
+<ul>
+<li>What a probability means</li>
+<li>Basic rules</li>
+<li>Conditional probability and independence</li>
+<li>Base rates</li>
+<li>Bernoulli and binomial distributions</li>
+</ul>
 </section>
 <section>
-<section id="sampling" class="title-slide slide level1 center">
-<h1>Sampling</h1>
+<section id="probability" class="title-slide slide level1 center">
+<h1>Probability</h1>
 
 </section>
-<section id="population-vs-sample" class="slide level2">
-<h2>Population vs Sample</h2>
-<p>A population is the full group we want to understand.<br>
-A sample is a smaller, representative subset used to infer population behavior.</p>
-<blockquote>
-<p>Sampling allows us to study <em>a few</em> to understand <em>the many</em>.</p>
-</blockquote>
-</section>
-<section id="why-not-measure-everyone" class="slide level2">
-<h2>Why Not Measure Everyone?</h2>
-<p><strong>Measuring every individual is often:</strong></p>
-<ul>
-<li class="fragment">Too expensive<br>
-</li>
-<li class="fragment">Too slow<br>
-</li>
-<li class="fragment">Logistically impossible<br>
-</li>
-<li class="fragment">Sometimes destructive<br>
-</li>
-</ul>
-<div class="fragment">
-<p>A properly selected sample provides reliable insight with far less effort.</p>
-</div>
-</section>
-<section id="why-businesses-prefer-sampling" class="slide level2">
-<h2>Why Businesses Prefer Sampling</h2>
-<p><strong>Sampling helps organizations:</strong></p>
-<ul>
-<li>Reduce cost and effort<br>
-</li>
-<li>Make faster decisions<br>
-</li>
-<li>Handle large, continuous data streams<br>
-</li>
-<li>Avoid unnecessary measurements</li>
-</ul>
-<div class="fragment">
-<blockquote>
-<p>Sampling is a <strong>scientific tool</strong>, not a shortcut.</p>
-</blockquote>
-</div>
-</section>
-<section id="risks-of-sampling" class="slide level2">
-<h2>Risks of Sampling</h2>
-<p>Sampling introduces uncertainty because sample values rarely match population values.</p>
-<ul>
-<li>Larger samples reduce error<br>
-</li>
-<li>Good design prevents bias<br>
-</li>
-<li>Statistics helps quantify uncertainty</li>
-</ul>
-</section>
-<section id="types-of-sampling" class="slide level2">
-<h2>Types of Sampling</h2>
-<ul>
-<li><strong>Probability sampling:</strong> known chance of selection<br>
-</li>
-<li><strong>Non-probability sampling:</strong> selection probability unknown</li>
-</ul>
-<p>We focus mainly on probability-based methods.</p>
-</section>
-<section id="simple-random-sampling" class="slide level2">
-<h2>Simple Random Sampling</h2>
-<p>Every population member has an equal chance of selection.</p>
-
-<img data-src="../../../img/statistics/05/simple_random_sampling.png" class="r-stretch quarto-figure-center"><p class="caption">Simple Random</p></section>
-<section id="systematic-sampling-1" class="slide level2">
-<h2>Systematic Sampling | 1</h2>
-<p>Select every <strong>k-th</strong> member of a population list.</p>
-<p>The sampling constant:</p>
+<section id="what-is-probability" class="slide level2">
+<h2>What Is Probability?</h2>
+<p>A number between 0 and 1 that describes how likely an event is.</p>
 <p><span class="math display">\[
-k = \frac{N}{n}
+P(A) \approx \frac{\text{times } A \text{ happened}}{\text{observations}}
 \]</span></p>
-<ul>
-<li><strong>N:</strong> population size<br>
-</li>
-<li><strong>n:</strong> sample size</li>
-</ul>
-
-<img data-src="../../../img/statistics/05/systematic_sampling.png" class="r-stretch quarto-figure-center"><p class="caption">Systematic</p></section>
-<section id="systematic-sampling-2" class="slide level2">
-<h2>Systematic Sampling | 2</h2>
-<p>Systematic sampling is <strong>easier</strong> to implement than a pure random sample.</p>
-<ul>
-<li class="fragment"><strong>Risk:</strong> If the population has a repeating pattern aligned with <span class="math inline">\(k\)</span>, bias may occur.</li>
-<li class="fragment"><strong>Fix:</strong> Randomize the <strong>starting point</strong> before selecting every k-th observation.</li>
-</ul>
+<div class="fragment">
+<p><code>0.07</code> → in the long run, about 7 times in 100</p>
+</div>
 </section>
-<section id="stratified-sampling-1" class="slide level2">
-<h2>Stratified Sampling | 1</h2>
-<p>Used when population subgroups differ in ways <strong>important to the analysis</strong>.<br>
-The population is divided into <strong>strata</strong>, and each stratum is sampled <strong>proportionally</strong>.</p>
-<p>This prevents <strong>over- or under-representation</strong>, especially when <strong>natural differences</strong> exist (e.g., junior vs senior engineers).</p>
-
-<img data-src="../../../img/statistics/05/stratified_sampling.png" class="r-stretch quarto-figure-center"><p class="caption">Stratified</p></section>
-<section id="stratified-sampling-2" class="slide level2">
-<h2>Stratified Sampling | 2</h2>
-<p>Example proportional allocation (sample size 200):</p>
+<section id="one-table-for-everything" class="slide level2">
+<h2>One Table for Everything</h2>
+<p>1,000 visits to an online shop:</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Stratum</th>
-<th>Population</th>
-<th>Pop %</th>
-<th>Sample</th>
-<th>Calculation</th>
+<th>Device</th>
+<th style="text-align: right;">Purchase</th>
+<th style="text-align: right;">No purchase</th>
+<th style="text-align: right;">Total</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Junior</td>
-<td>1200</td>
-<td>40%</td>
-<td>80</td>
-<td><span class="math inline">\(0.40 \times 200\)</span></td>
+<td>Mobile</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">570</td>
+<td style="text-align: right;"><strong>600</strong></td>
 </tr>
 <tr class="even">
-<td>Mid-Level</td>
-<td>900</td>
-<td>30%</td>
-<td>60</td>
-<td><span class="math inline">\(0.30 \times 200\)</span></td>
-</tr>
-<tr class="odd">
-<td>Senior</td>
-<td>450</td>
-<td>15%</td>
-<td>30</td>
-<td><span class="math inline">\(0.15 \times 200\)</span></td>
-</tr>
-<tr class="even">
-<td>Management</td>
-<td>450</td>
-<td>15%</td>
-<td>30</td>
-<td><span class="math inline">\(0.15 \times 200\)</span></td>
+<td>Desktop</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">360</td>
+<td style="text-align: right;"><strong>400</strong></td>
 </tr>
 <tr class="odd">
 <td><strong>Total</strong></td>
-<td><strong>3000</strong></td>
-<td><strong>100%</strong></td>
-<td><strong>200</strong></td>
-<td>—</td>
+<td style="text-align: right;"><strong>70</strong></td>
+<td style="text-align: right;"><strong>930</strong></td>
+<td style="text-align: right;"><strong>1,000</strong></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="cluster-sampling-1" class="slide level2">
-<h2>Cluster Sampling | 1</h2>
-<p><strong>Typical clusters:</strong> classrooms, neighborhoods, branch offices, cities.</p>
-<p><strong>Stratified vs Cluster</strong></p>
-<ul>
-<li><strong>Strata</strong> are homogeneous (e.g., only juniors).<br>
-</li>
-<li><strong>Clusters</strong> are mini-populations,</li>
-</ul>
-</section>
-<section id="cluster-sampling-2" class="slide level2">
-<h2>Cluster Sampling | 2</h2>
-
-<img data-src="../../../img/statistics/05/cluster_sampling.png" class="r-stretch quarto-figure-center"><p class="caption">Cluser</p></section>
-<section id="bootstrap-resampling" class="slide level2">
-<h2>Bootstrap Resampling</h2>
-<p>Resampling <strong>with replacement</strong> to estimate:</p>
-<ul>
-<li>Variability<br>
-</li>
-<li>Standard errors<br>
-</li>
-<li>Confidence around model metrics</li>
-</ul>
-<p>Does not require strict distributional assumptions.</p>
-</section>
-<section id="bootstrap-resampling-1" class="slide level2">
-<h2>Bootstrap Resampling</h2>
-
-<img data-src="../../../img/statistics/05/resampling_sampling.png" class="r-stretch quarto-figure-center"><p class="caption">Bootstrap</p></section>
-<section id="probability-sampling-comparison" class="slide level2">
-<h2>Probability Sampling Comparison</h2>
-<p>A visual summary comparing simple random, systematic, stratified, and cluster sampling.</p>
-
-<img data-src="../../../img/statistics/05/comparison_sampling.png" class="r-stretch quarto-figure-center"><p class="caption">Comparison</p></section>
-<section id="non-probability-sampling" class="slide level2">
-<h2>Non-Probability Sampling</h2>
-<p>Used when probability-based design is not possible.</p>
-<ul>
-<li><strong>Convenience sampling:</strong> choose whoever is easiest to reach<br>
-</li>
-<li><strong>Internet polls:</strong> fast but biased</li>
-</ul>
+<section id="complement-and-addition" class="slide level2">
+<h2>Complement and Addition</h2>
+<p><span class="math display">\[
+P(\text{no purchase}) = 1 - 0.07 = 0.93
+\]</span></p>
 <div class="fragment">
-<blockquote>
-<p>Not reliable for inference or population estimates</p>
-</blockquote>
+<p><span class="math display">\[
+P(\text{mobile or purchase}) = 0.60 + 0.07 - 0.03 = 0.64
+\]</span></p>
+</div>
+<div class="fragment">
+<p>We subtract the overlap because it was counted twice.</p>
 </div>
 </section>
-<section id="sampling-error-vs-non-sampling-error" class="slide level2">
-<h2>Sampling Error vs Non-Sampling Error</h2>
-<p><strong>Sampling Error:</strong> Difference between sample statistic and true parameter:</p>
+<section id="conditional-probability" class="slide level2">
+<h2>Conditional Probability</h2>
 <p><span class="math display">\[
-\text{Sampling Error} = \bar{x} - \mu
+P(A \mid B) = \frac{P(A \text{ and } B)}{P(B)}
 \]</span></p>
-<p><strong>Non-Sampling Error:</strong> Survey bias, measurement mistakes, data entry errors, non-response issues.<br>
-Cannot be fixed by increasing sample size.</p>
-</section>
-<section id="correction-factor" class="slide level2">
-<h2>Correction Factor</h2>
-<p>When the proportion of the sample size is <span class="math inline">\(&gt; 5%\)</span> we need to apply correction factor.</p>
-<p><strong>Correction factor</strong></p>
-<p><span class="math display">\[\sqrt{\frac{N - n}{N - 1}}\]</span></p>
-<ul>
-<li><strong>N:</strong> population size</li>
-<li><strong>n:</strong> sample size</li>
-</ul>
-<blockquote>
-<p>the higher the sample size the smaller FPC</p>
-</blockquote>
-</section>
-<section id="correction-factor-effect" class="slide level2 smaller">
-<h2>Correction Factor Effect</h2>
-<p>Let’s assume our population size is <strong>N=100</strong></p>
+<p>Always ask: <strong>“Among whom?”</strong></p>
+<div class="fragment">
 <table class="caption-top">
-<colgroup>
-<col style="width: 19%">
-<col style="width: 18%">
-<col style="width: 31%">
-<col style="width: 31%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Sample Size (n)</th>
-<th>Standard Error</th>
-<th>Finite Correction Factor</th>
-<th>Standard Error with FPC</th>
+<th>Question</th>
+<th>Calculation</th>
+<th style="text-align: right;">Answer</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>40</td>
-<td>0.111</td>
-<td>0.778</td>
-<td>0.086</td>
+<td>Among mobile visits, how many bought?</td>
+<td><span class="math inline">\(30/600\)</span></td>
+<td style="text-align: right;"><strong>5%</strong></td>
 </tr>
 <tr class="even">
-<td>60</td>
-<td>0.090</td>
-<td>0.636</td>
-<td>0.057</td>
-</tr>
-<tr class="odd">
-<td>80</td>
-<td>0.078</td>
-<td>0.449</td>
-<td>0.035</td>
-</tr>
-<tr class="even">
-<td>100</td>
-<td>0.070</td>
-<td>0</td>
-<td>0</td>
+<td>Among purchases, how many were on mobile?</td>
+<td><span class="math inline">\(30/70\)</span></td>
+<td style="text-align: right;"><strong>42.9%</strong></td>
 </tr>
 </tbody>
 </table>
+</div>
 </section>
-<section id="finite-population-correction" class="slide level2">
-<h2>Finite Population Correction</h2>
-<p>When sampling more than 5% of a finite population:</p>
+<section id="multiplication-the-funnel" class="slide level2">
+<h2>Multiplication: The Funnel</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Step</th>
+<th style="text-align: right;">Probability given the previous step</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Adds to cart</td>
+<td style="text-align: right;">0.30</td>
+</tr>
+<tr class="even">
+<td>Starts checkout</td>
+<td style="text-align: right;">0.50</td>
+</tr>
+<tr class="odd">
+<td>Pays</td>
+<td style="text-align: right;">0.80</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
 <p><span class="math display">\[
-\sigma_{\bar{x}} =
-\frac{\sigma}{\sqrt{n}}
-\sqrt{\frac{N - n}{N - 1}}
+0.30 \times 0.50 \times 0.80 = 0.12
 \]</span></p>
-<p>This correction adjusts the standard error to reflect reduced variability when sampling without replacement.</p>
+</div>
+</section>
+<section id="independence" class="slide level2">
+<h2>Independence</h2>
+<p><span class="math display">\[
+P(A \mid B) = P(A)
+\]</span></p>
+<div class="fragment">
+<p><span class="math inline">\(P(\text{purchase}) = 7\%\)</span> but <span class="math inline">\(P(\text{purchase} \mid \text{mobile}) = 5\%\)</span> → <strong>not independent</strong></p>
+</div>
+<div class="fragment">
+<p><strong>Independent or not?</strong></p>
+<ul>
+<li class="fragment">Purchases by two strangers on different days</li>
+<li class="fragment">Ten visits by the same customer</li>
+<li class="fragment">Sales today and sales tomorrow</li>
+</ul>
+</div>
 </section></section>
 <section>
-<section id="confidence-intervals" class="title-slide slide level1 center">
-<h1>Confidence Intervals</h1>
+<section id="base-rates" class="title-slide slide level1 center">
+<h1>Base Rates</h1>
 
 </section>
-<section id="introduction" class="slide level2">
-<h2>Introduction</h2>
-<p><strong>One of the most important roles statistics plays is to:</strong></p>
+<section id="guess-first" class="slide level2">
+<h2>Guess First</h2>
 <ul>
-<li>gather information from a sample</li>
-<li>use that information to make statements about a population</li>
-<li>quantify uncertainty <code>with</code> confidence intervals</li>
+<li>1% of transactions are fraud</li>
+<li>The system flags 90% of fraud</li>
+<li>It also flags 5% of honest transactions</li>
 </ul>
-<blockquote>
-<p>Confidence Intervals help measure how certain we are about population parameters based on <strong>1</strong> sample.</p>
-</blockquote>
+<p><strong>A transaction is flagged. How likely is it to be fraud?</strong></p>
 </section>
-<section id="point-estimates" class="slide level2">
-<h2>Point Estimates</h2>
-<p><strong>A point estimate is a single value used to estimate a population parameter.</strong></p>
-<div class="fragment">
-<ul>
-<li>sample mean <span class="math inline">\(\bar{x}\)</span></li>
-<li>sample proportion <span class="math inline">\(\hat{p}\)</span></li>
-</ul>
-</div>
-<div class="fragment">
-<p><strong>They provide only a single best guess of the true population value.</strong></p>
-</div>
-</section>
-<section id="confidence-interval" class="slide level2">
-<h2>Confidence Interval</h2>
-<p>A <strong>confidence interval for the mean</strong> is an interval estimate around a sample mean that provides a range within which the true population mean is expected to lie.</p>
-</section>
-<section id="confidence-level" class="slide level2">
-<h2>Confidence Level</h2>
-<p>A <strong>confidence level</strong> is the probability that the interval constructed from sample data will contain the population parameter of interest.</p>
-</section>
-<section id="confidence-interval-intuition" class="slide level2">
-<h2>Confidence Interval Intuition</h2>
-<p>The purpose of generating a <code>confidence interval</code> is to provide an estimate for the true population mean by combining:</p>
-<ul>
-<li>the sample mean <span class="math inline">\(\bar{x}\)</span><br>
-</li>
-<li>the critical <span class="math inline">\(z\)</span>-value<br>
-</li>
-<li>the standard error <span class="math inline">\(\sigma_{\bar{x}}\)</span></li>
-</ul>
-</section>
-<section id="confidence-levels" class="slide level2 smaller">
-<h2>Confidence Levels</h2>
+<section id="count-10000-transactions" class="slide level2">
+<h2>Count 10,000 Transactions</h2>
 <table class="caption-top">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 22%">
-<col style="width: 16%">
-<col style="width: 22%">
-<col style="width: 22%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Confidence Level</th>
-<th>α (Significance Level)</th>
-<th>α/2 (Each Tail)</th>
-<th>Lower z<sub>α/2</sub></th>
-<th>Upper z<sub>α/2</sub></th>
+<th></th>
+<th style="text-align: right;">Flagged</th>
+<th style="text-align: right;">Not flagged</th>
+<th style="text-align: right;">Total</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>90%</td>
-<td>0.10</td>
-<td>0.05</td>
-<td>-1.645</td>
-<td>1.645</td>
+<td>Fraud</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"><strong>100</strong></td>
 </tr>
 <tr class="even">
-<td>95%</td>
-<td>0.05</td>
-<td>0.025</td>
-<td>-1.960</td>
-<td>1.960</td>
+<td>Honest</td>
+<td style="text-align: right;">495</td>
+<td style="text-align: right;">9,405</td>
+<td style="text-align: right;"><strong>9,900</strong></td>
 </tr>
 <tr class="odd">
-<td>99%</td>
-<td>0.01</td>
-<td>0.005</td>
-<td>-2.576</td>
-<td>2.576</td>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>585</strong></td>
+<td style="text-align: right;"><strong>9,415</strong></td>
+<td style="text-align: right;"><strong>10,000</strong></td>
 </tr>
 </tbody>
 </table>
-</section></section>
-<section>
-<section id="confidence-intervals-for-the-mean-known-sd" class="title-slide slide level1 smaller center">
-<h1>Confidence Intervals for the Mean | known SD</h1>
-
-</section>
-<section id="case-study" class="slide level2 smaller">
-<h2>Case Study</h2>
-<p>For ABC Company we want to construct a <code>CI</code> for <strong>the avarage order size</strong>, based on sample mean of <code>$129.2</code> with a <code>90% confidence level</code>.</p>
-<p>we will need:</p>
-<div class="fragment">
-<ol type="1">
-<li>the sample size: <span class="math inline">\(\bar{x}\)</span><br>
-</li>
-<li>the population standard deviation <span class="math inline">\(\sigma\)</span></li>
-</ol>
-</div>
-<div class="fragment">
-<p>Suppose the sample mean was based on the 32 orders (<span class="math inline">\(n=32\)</span>).</p>
-<p>Let’s also assumethe population standard deviation is equal to <span class="math inline">\(\sigma=40.602\)</span></p>
-</div>
 <div class="fragment">
 <p><span class="math display">\[
-\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}} = \frac{\$ 40.602}{\sqrt{32}} = \$7.173
+P(\text{fraud} \mid \text{flagged}) = \frac{90}{585} = 15.4\%
 \]</span></p>
 </div>
-</section>
-<section id="margin-of-error-moe" class="slide level2">
-<h2>Margin of Error (MoE)</h2>
-<p><span class="math display">\[MoE_{\bar{x}} = z_{\frac{\alpha}{2}}\sigma_{\bar{x}}\]</span></p>
 <div class="fragment">
-<p><strong>Confidence Levels:</strong></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><span class="math display">\[UCL = \bar{x} + MoE\]</span></p>
-</div><div class="column" style="width:50%;">
-<p><span class="math display">\[LCL = \bar{x} - MoE\]</span></p>
-</div></div>
-<p><span class="math display">\[ \Downarrow \]</span></p>
-<p><span class="math display">\[MoE_{90} = 1.645 \cdot 7.176 = 11.80\]</span></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><span class="math display">\[UCL = 129.2 + 11.8 = 141\]</span></p>
-</div><div class="column" style="width:50%;">
-<p><span class="math display">\[LCL = 129.2 - 11.8 = 117\]</span></p>
-</div></div>
+<p>A flag should start a <strong>check</strong>, not an automatic block.</p>
+</div>
+</section></section>
+<section>
+<section id="random-variables" class="title-slide slide level1 center">
+<h1>Random Variables</h1>
+
+</section>
+<section id="discrete-random-variables" class="slide level2">
+<h2>Discrete Random Variables</h2>
+<p>A <strong>discrete random variable</strong> is a numerical description of a countable outcome.</p>
+<p><strong>Typical forms:</strong></p>
+<ul>
+<li>Binary outcomes: <span class="math inline">\(X \in \{0,1\}\)</span></li>
+<li>Counts: <span class="math inline">\(X = 0,1,2,3,\dots\)</span></li>
+</ul>
+<p><strong>Examples:</strong></p>
+<div class="fragment">
+<ul>
+<li><span class="math inline">\(X = 1\)</span> if a customer churns, <span class="math inline">\(0\)</span> otherwise<br>
+</li>
+<li><span class="math inline">\(X\)</span> = number of purchases per user<br>
+</li>
+<li><span class="math inline">\(X\)</span> = number of support tickets per day</li>
+</ul>
 </div>
 </section>
-<section id="confindence-intervals" class="slide level2">
-<h2>Confindence Intervals</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 21%">
-<col style="width: 10%">
-<col style="width: 14%">
-<col style="width: 21%">
-<col style="width: 15%">
-<col style="width: 15%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>CL</th>
-<th><span class="math inline">\(z_{α/2}\)</span></th>
-<th>SE</th>
-<th>MoE</th>
-<th>LCL</th>
-<th>UCL</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>90%</td>
-<td>1.645</td>
-<td>7.173</td>
-<td>11.80</td>
-<td>117</td>
-<td>141</td>
-</tr>
-<tr class="even">
-<td>95%</td>
-<td>1.960</td>
-<td>7.173</td>
-<td>14.06</td>
-<td>115</td>
-<td>143</td>
-</tr>
-<tr class="odd">
-<td>99%</td>
-<td>2.576</td>
-<td>7.174</td>
-<td>18.47</td>
-<td>110</td>
-<td>147</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="confindence-intervals-multiple-samples" class="slide level2">
-<h2>Confindence Intervals | Multiple Samples</h2>
-<p>Let’s say <strong>the true population mean is 125</strong></p>
-<table class="caption-top">
-<colgroup>
-<col style="width: 9%">
-<col style="width: 21%">
-<col style="width: 26%">
-<col style="width: 21%">
-<col style="width: 21%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Sample</th>
-<th>Sample Mean</th>
-<th>Margin of Error</th>
-<th>Lower Limit</th>
-<th>Upper Limit</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td>129.20</td>
-<td>11.80</td>
-<td>117.40</td>
-<td>141.00</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td>132.00</td>
-<td>11.80</td>
-<td>120.20</td>
-<td>143.80</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td>117.50</td>
-<td>11.80</td>
-<td>105.70</td>
-<td>129.30</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td>128.20</td>
-<td>11.80</td>
-<td>116.40</td>
-<td>140.00</td>
-</tr>
-<tr class="odd">
-<td><strong>5</strong></td>
-<td><strong>108.80</strong></td>
-<td><strong>11.80</strong></td>
-<td><strong>97.00</strong></td>
-<td><strong>120.60</strong></td>
-</tr>
-<tr class="even">
-<td>6</td>
-<td>130.10</td>
-<td>11.80</td>
-<td>118.30</td>
-<td>141.90</td>
-</tr>
-<tr class="odd">
-<td>7</td>
-<td>117.90</td>
-<td>11.80</td>
-<td>106.10</td>
-<td>129.70</td>
-</tr>
-<tr class="even">
-<td>8</td>
-<td>120.10</td>
-<td>11.80</td>
-<td>108.30</td>
-<td>131.90</td>
-</tr>
-<tr class="odd">
-<td>9</td>
-<td>133.80</td>
-<td>11.80</td>
-<td>122.00</td>
-<td>145.60</td>
-</tr>
-<tr class="even">
-<td>10</td>
-<td>119.00</td>
-<td>11.80</td>
-<td>107.20</td>
-<td>130.80</td>
-</tr>
-</tbody>
-</table>
+<section id="probability-mass-function" class="slide level2 smaller scrollable">
+<h2>Probability Mass Function</h2>
+<p>Discrete distributions are described by a <strong>Probability Mass Function (PMF)</strong>.</p>
+<p><strong>The PMF answers the question:</strong></p>
+<blockquote>
+<p>What is the <strong>probability</strong> that the random variable equals a specific value?</p>
+</blockquote>
+<div class="fragment">
+<p><strong>Mathematically:</strong></p>
+<p><span class="math display">\[
+P(X = x)
+\]</span></p>
+<p><strong>Core Properties of a PMF</strong></p>
+<p><span class="math display">\[
+\sum_x P(X = x) = 1
+\]</span></p>
+<ul>
+<li><span class="math inline">\(0 \le P(X = x) \le 1\)</span></li>
+<li>Probabilities are assigned to <strong>exact values</strong></li>
+<li>The total probability sums to 1:</li>
+</ul>
+</div>
 </section>
 <section class="slide level2">
 
-<p><strong>Confidence Intervals</strong> describe the <strong>long-run performance</strong> of the estimation procedure, not certainty about the result of a single sample.</p>
+<blockquote>
+
+<ul>
+<li>Հավանականության խտության ֆունկցիա (PDF)</li>
+<li>Հավանականության զանգվածի ֆունկցիա (PMF)</li>
+</ul>
+
+</blockquote>
+</section></section>
+<section>
+<section id="bernoulli-distribution" class="title-slide slide level1 center">
+<h1>Bernoulli Distribution</h1>
+<p>The <strong>Bernoulli Distribution</strong> models the most fundamental probabilistic question in data analytics and business decision-making:</p>
 </section>
-<section id="confindence-intervals-visual-interpretation" class="slide level2">
-<h2>Confindence Intervals | Visual Interpretation</h2>
-<div id="a399469e" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="1">
+<section id="two-possible-outcomes" class="slide level2 smaller">
+<h2>Two Possible Outcomes</h2>
+<blockquote>
+<p><strong>Did an event happen or not?</strong></p>
+</blockquote>
+<div class="fragment">
+<p>A Bernoulli random variable has only <strong>two possible outcomes</strong>:</p>
+<ul>
+<li>success<br>
+</li>
+<li>failure</li>
+</ul>
+<p><strong>These outcomes can be represented in multiple equivalent ways depending on context:</strong></p>
+<ul>
+<li class="fragment">yes / no<br>
+</li>
+<li class="fragment">1 / 0<br>
+</li>
+<li class="fragment">click / no click<br>
+</li>
+<li class="fragment">purchase / no purchase<br>
+</li>
+<li class="fragment">tail / head (ղուշ / գիր)<br>
+</li>
+</ul>
+</div>
+</section>
+<section id="mathematical-definition" class="slide level2">
+<h2>Mathematical Definition</h2>
+<p>A random variable <span class="math inline">\(X\)</span> follows a <strong>Bernoulli distribution</strong> if:</p>
+<p><span class="math display">\[
+X \sim \text{Bernoulli}(p)
+\]</span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(p \in [0,1]\)</span> is the <strong>probability of success</strong></li>
+</ul>
+</section>
+<section id="what-is-a-bernoulli-trial" class="slide level2">
+<h2>What Is a Bernoulli Trial</h2>
+<p>A <strong>Bernoulli trial</strong> is a single experiment with:</p>
+<ul>
+<li>exactly <strong>one attempt</strong></li>
+<li>exactly <strong>two possible outcomes</strong></li>
+<li>a <strong>fixed probability</strong> of success</li>
+</ul>
+<p>Each trial is assumed to be <strong>independent</strong>.</p>
+</section>
+<section id="examples-of-bernoulli-trials" class="slide level2">
+<h2>Examples of Bernoulli Trials</h2>
+<p>Common real-world Bernoulli trials include:</p>
+<ul>
+<li>Did a user click an advertisement?<br>
+</li>
+<li>Did a customer complete a purchase?<br>
+</li>
+<li>Did a transaction fail?<br>
+</li>
+<li>Did a device respond to a health check?</li>
+</ul>
+<p>Each produces a <strong>binary outcome</strong>.</p>
+</section>
+<section id="real-world-narrative" class="slide level2 smaller scrollable">
+<h2>Real-World Narrative</h2>
+<p>Consider an online store tracking customer conversions.</p>
+<p>For <strong>each user session</strong>:</p>
+<ul>
+<li>Purchase → <code>1</code><br>
+</li>
+<li>No purchase → <code>0</code></li>
+</ul>
+<p><strong>Across thousands of sessions:</strong></p>
+<ul>
+<li>Some users convert<br>
+</li>
+<li>Most users do not</li>
+</ul>
+<p>Each session is evaluated <strong>independently</strong>, with the same underlying probability of conversion.</p>
+</section>
+<section id="business-use-cases" class="slide level2">
+<h2>Business Use Cases</h2>
+<p>Typical Bernoulli use cases in analytics:</p>
+<ul>
+<li>ad click behavior<br>
+</li>
+<li>conversion events<br>
+</li>
+<li>email engagement<br>
+</li>
+<li>fraud detection flags<br>
+</li>
+<li>churn indicators</li>
+</ul>
+<p>Bernoulli is the <strong>building block</strong> for many advanced models.</p>
+</section>
+<section id="probability-mass-function-pmf" class="slide level2">
+<h2>Probability Mass Function (PMF)</h2>
+<p>Because Bernoulli is a <strong>discrete</strong> distribution, it is described by a <strong>Probability Mass Function (PMF)</strong>:</p>
+<p><span class="math display">\[
+P(X = x) = p^x (1-p)^{1-x}, \quad x \in \{0,1\}
+\]</span></p>
+</section>
+<section id="pmf-interpretation" class="slide level2">
+<h2>PMF Interpretation</h2>
+<p><strong>This formula yields exactly two probabilities:</strong></p>
+<ul>
+<li><span class="math inline">\(P(X = 1) = p\)</span><br>
+</li>
+<li><span class="math inline">\(P(X = 0) = 1 - p\)</span></li>
+</ul>
+</section>
+<section id="expected-value-and-variance" class="slide level2">
+<h2>Expected Value and Variance</h2>
+<p><strong>For a Bernoulli random variable:</strong></p>
+<p><span class="math display">\[
+E[X] = p
+\]</span></p>
+<p><span class="math display">\[
+Var(X) = p(1-p)
+\]</span></p>
+</section>
+<section id="interpretation-of-moments" class="slide level2">
+<h2>Interpretation of Moments</h2>
+<ul>
+<li>Expected value equals the <strong>probability of success</strong></li>
+<li>Variance is largest at <span class="math inline">\(p = 0.5\)</span></li>
+<li>Variance shrinks as outcomes become more certain</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>Large <span class="math inline">\(p\)</span> → success likely<br>
+</li>
+<li>Small <span class="math inline">\(p\)</span> → success rare</li>
+</ul>
+</div>
+</section>
+<section id="concrete-examples" class="slide level2">
+<h2>Concrete Examples</h2>
+<ul>
+<li><span class="math inline">\(p = 0.02\)</span> → 2% conversion rate<br>
+</li>
+<li><span class="math inline">\(p = 0.35\)</span> → 35% email open rate<br>
+</li>
+<li><span class="math inline">\(p = 0.90\)</span> → highly reliable system</li>
+</ul>
+</section>
+<section id="business-context" class="slide level2">
+<h2>Business Context</h2>
+<p>An e-commerce company records whether each visitor completes a purchase.</p>
+<p>Each session is encoded as:</p>
+<ul>
+<li><code>1</code> → purchase<br>
+</li>
+<li><code>0</code> → no purchase</li>
+</ul>
+</section>
+<section id="observed-data" class="slide level2 smaller">
+<h2>Observed Data</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Session</th>
+<th style="text-align: right;">Purchase</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="summary-statistics" class="slide level2 smaller">
+<h2>Summary Statistics</h2>
+<p>Let <span class="math inline">\(X\)</span> be the purchase indicator per session.</p>
+<ul>
+<li>Number of sessions: <span class="math inline">\(n = 10\)</span><br>
+</li>
+<li>Total purchases: <span class="math inline">\(S = 4\)</span></li>
+</ul>
+<p>Sample mean:</p>
+<p><span class="math display">\[
+\bar{x} = \frac{4}{10} = 0.4
+\]</span></p>
+<p>Estimated probability:</p>
+<p><span class="math display">\[
+\hat{p} = 0.4
+\]</span></p>
+</section>
+<section id="defining-the-random-variable" class="slide level2">
+<h2>Defining the Random Variable</h2>
+<p><span class="math display">\[
+X =
+\begin{cases}
+1 &amp; \text{if a purchase occurs} \\
+0 &amp; \text{otherwise}
+\end{cases}
+\]</span></p>
+<div class="fragment">
+<blockquote>
+<p>A Bernoulli model is an appropriate first representation of this process.</p>
+</blockquote>
+</div>
+</section></section>
+<section>
+<section id="binomial-distribution" class="title-slide slide level1 center">
+<h1>Binomial Distribution</h1>
+
+</section>
+<section id="from-one-trial-to-many" class="slide level2">
+<h2>From One Trial to Many</h2>
+<ul>
+<li><strong>Bernoulli:</strong> did <em>this</em> visitor buy?</li>
+<li><strong>Binomial:</strong> <em>how many</em> of 20 visitors bought?</li>
+</ul>
+<p><span class="math display">\[
+X \sim \text{Binomial}(n, p)
+\]</span></p>
+<p><strong>Conditions:</strong> fixed <span class="math inline">\(n\)</span>, two outcomes, same <span class="math inline">\(p\)</span>, independent trials</p>
+</section>
+<section id="sessions-10-conversion" class="slide level2">
+<h2>20 Sessions, 10% Conversion</h2>
+<div id="2e874442" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="session05_files/figure-revealjs/cell-2-output-1.png" class="quarto-figure quarto-figure-center" width="762" height="566"></p>
+<p><img data-src="session05_files/figure-revealjs/cell-2-output-1.png" class="quarto-figure quarto-figure-center" width="747" height="377"></p>
 </figure>
 </div>
 </div>
 </div>
-</section></section>
-<section>
-<section id="confidence-intervals-unknonwn-sd" class="title-slide slide level1 center">
-<h1>Confidence Intervals | Unknonwn SD</h1>
-
 </section>
-<section id="sample-sd" class="slide level2">
-<h2>Sample SD</h2>
-<p><strong>The sample standard deviation can always be computed directly from the data:</strong></p>
-<p><span class="math display">\[
-s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n - 1}}
-\]</span></p>
-<div class="fragment">
-<p>When <span class="math inline">\(\sigma\)</span> is unknown, we cannot rely on the normal distribution to calculate a confidence interval for the mean.</p>
-</div>
-</section>
-<section id="t-distribution" class="slide level2">
-<h2>t-distribution</h2>
-<p><strong>The overall structure of the Confidence Interval formula remains the same:</strong></p>
-<ul>
-<li><span class="math inline">\(\sigma \Rightarrow s\)</span><br>
-</li>
-<li><code>normal distribution</code> <span class="math inline">\(\Rightarrow\)</span> <code>t-distribution</code></li>
-<li><code>z-table</code> <span class="math inline">\(\Rightarrow\)</span> <code>t-tabe</code></li>
-</ul>
-</section>
-<section id="t-distribution-1" class="slide level2">
-<h2>t-distribution</h2>
-<div id="49746d65" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="2">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="session05_files/figure-revealjs/cell-3-output-1.png" class="quarto-figure quarto-figure-center" width="1432" height="374"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="calculating-the-confidence-intervals" class="slide level2">
-<h2>Calculating the Confidence Intervals</h2>
-<ol type="1">
-<li>Calculate Sample Mean</li>
-<li>Calcualate the Standard Error</li>
-<li>Calculate the Margin of Error</li>
-<li>Caluclate the Confidence Inervals</li>
-</ol>
-<blockquote>
-<p>Note the Confidence Level/Significance Level (<span class="math inline">\(\alpha\)</span>) must be given. Let’s assume that the <span class="math inline">\(\alpha = 0.05\)</span></p>
-</blockquote>
-</section>
-<section id="weekly-vistors" class="slide level2 smaller">
-<h2>Weekly Vistors</h2>
-<p>The shop owner expects to have more than <strong>90</strong> visiters per week for the sustainable develepment.</p>
+<section id="what-do-we-learn" class="slide level2 smaller">
+<h2>What Do We Learn?</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Week</th>
-<th>Visitors</th>
+<th>Question</th>
+<th>Formula</th>
+<th style="text-align: right;">Answer</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1</td>
-<td>116</td>
+<td>No purchases</td>
+<td><code>=BINOM.DIST(0, 20, 0.1, FALSE)</code></td>
+<td style="text-align: right;">12.2%</td>
 </tr>
 <tr class="even">
-<td>2</td>
-<td>83</td>
+<td>Exactly 2</td>
+<td><code>=BINOM.DIST(2, 20, 0.1, FALSE)</code></td>
+<td style="text-align: right;">28.5%</td>
 </tr>
 <tr class="odd">
-<td>3</td>
-<td>89</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td>87</td>
-</tr>
-<tr class="odd">
-<td>5</td>
-<td>81</td>
-</tr>
-<tr class="even">
-<td>6</td>
-<td>109</td>
-</tr>
-<tr class="odd">
-<td>7</td>
-<td>114</td>
-</tr>
-<tr class="even">
-<td>8</td>
-<td>123</td>
-</tr>
-<tr class="odd">
-<td>9</td>
-<td>102</td>
-</tr>
-<tr class="even">
-<td>10</td>
-<td>131</td>
-</tr>
-<tr class="odd">
-<td>11</td>
-<td>96</td>
-</tr>
-<tr class="even">
-<td>12</td>
-<td>74</td>
-</tr>
-<tr class="odd">
-<td>13</td>
-<td>109</td>
-</tr>
-<tr class="even">
-<td>14</td>
-<td>106</td>
-</tr>
-<tr class="odd">
-<td>15</td>
-<td>118</td>
-</tr>
-<tr class="even">
-<td>16</td>
-<td>78</td>
-</tr>
-<tr class="odd">
-<td>17</td>
-<td>91</td>
-</tr>
-<tr class="even">
-<td>18</td>
-<td>98</td>
+<td>5 or more</td>
+<td><code>=1-BINOM.DIST(4, 20, 0.1, TRUE)</code></td>
+<td style="text-align: right;">4.3%</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="section" class="slide level2 smaller">
-<h2></h2>
-<p>In order to calculate the <code>sample mean</code> and the <code>sample standard deviation</code> we can use excel:</p>
-<ul>
-<li><strong>DF:</strong> <code>COUNT(B2:B19)-1 = 17</code></li>
-<li><strong>Mean:</strong> <code>AVERAGE(B2:B19) = 100.3</code></li>
-<li><strong>Standard Deviation | Sample:</strong> <code>STDEV.S(B2:B19) = 16.6</code></li>
-<li><strong>Critical t-score:</strong> <code>T.INV.2T(alpha, df) = T.INV.2T(0.05,17) = 2.11</code></li>
-<li><strong>Margin of Error:</strong> <code>CONFIDENCE.T(alpha, sd,n) = CONFIDENCE.T(0.05, 16.6,18) = 8.25</code></li>
-</ul>
-</section>
-<section id="margin-of-error" class="slide level2">
-<h2>Margin of Error</h2>
 <p><span class="math display">\[
-\hat{\sigma}_{\bar{x}} = \frac{s}{\sqrt{n}} = 3.92
+E[X] = np = 2 \qquad SD(X) = \sqrt{np(1-p)} = 1.34
 \]</span></p>
-<p><strong>Confidence Levels:</strong></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><span class="math display">\[UCL = \bar{x} + MoE\]</span></p>
-</div><div class="column" style="width:50%;">
-<p><span class="math display">\[LCL = \bar{x} - MoE\]</span></p>
-</div></div>
-<p><span class="math display">\[ \Downarrow \]</span></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><span class="math display">\[UCL = 100.3 + 8.25 = 108.55\]</span></p>
-</div><div class="column" style="width:50%;">
-<p><span class="math display">\[LCL = 100.3 - 8.25 = 92.05\]</span></p>
-</div></div>
-</section></section>
-<section>
-<section id="sample-size" class="title-slide slide level1 center">
-<h1>Sample Size</h1>
-
+<div class="fragment">
+<p>Zero purchases happens about <strong>1 time in 8</strong> even when nothing is broken.</p>
+</div>
 </section>
-<section id="section-1" class="slide level2">
-<h2></h2>
-<p>So far, we have focused on calculating a confidence interval and margin of error for a population when we know:</p>
-<ul>
-<li>The confidence level<br>
-</li>
-<li>The sample size<br>
-</li>
-<li>The standard deviation</li>
-</ul>
-<p><strong>Now we will try to reverse the process.</strong></p>
-</section>
-<section id="goal" class="slide level2">
-<h2>Goal</h2>
-<p>Instead of computing the margin of error from the sample size, we determine <strong>the sample size needed</strong> to achieve a desired margin of error, given:</p>
-<ul>
-<li>The confidence level<br>
-</li>
-<li>The population standard deviatio</li>
-</ul>
-</section>
-<section class="slide level2">
-
-<ul>
-<li><strong>too large:</strong> wastes resources.<br>
-</li>
-<li><strong>too small:</strong> produces estimates that are not precise enough.</li>
-</ul>
-</section>
-<section id="case-study-1" class="slide level2 smaller">
-<h2>Case Study</h2>
-<p>A major telecom operator in 2024 needed an accurate estimate of average monthly mobile data usage. With heavy-streaming customers generating most of the traffic, the operator aimed to set plans that balance cost and capacity.</p>
-<p>To achieve this at a <strong>95% confidence level</strong> with a <strong><span class="math inline">\(\pm2\)</span> GB margin of error</strong>, the operator calculated the sample size required to estimate the population mean efficiently and reliably.</p>
-<p>Based on internal analytics, the population standard deviation is believed to be <span class="math inline">\(\sigma = 8\)</span> GB.</p>
-</section>
-<section id="calculating-sample-size" class="slide level2">
-<h2>Calculating Sample Size</h2>
-<p><span class="math display">\[MoE_\bar{x} = z_{\frac{\alpha}{2}} \sigma_{\bar{x}} = z_{\frac{\alpha}{2}} \frac{\sigma}{\sqrt{n}} \Rightarrow  \sqrt{n} = \frac{z_{\frac{\alpha}{2}}\sigma}{MoE}\]</span></p>
-<p><span class="math display">\[
-n = \left( \frac{z_{\alpha/2}\, 2\sigma}{\text{MoE}} \right)^2
-\]</span></p>
-<p><span class="math display">\[
-n = \left( \frac{z_{\alpha/2}\, 2\sigma}{\text{MoE}} \right)^2
-\]</span></p>
-<p>Remember for a 95% confidence level critical z-value would be <span class="math inline">\(z_{\alpha/2} = 1.96\)</span></p>
-<p><strong>Calculate and round up:</strong></p>
-<p><span class="math display">\[
-n = \left( \frac{1.96 \cdot 8}{2} \right)^2 = 61.46 = 62
-\]</span></p>
+<section id="your-turn" class="slide level2 smaller">
+<h2>Your Turn</h2>
+<p>A model flags customers who may leave. Of 1,000 customers, 50 will really leave. It flags 40 of those 50, and 95 customers who would have stayed.</p>
+<div class="fragment">
+<ol type="1">
+<li>If a customer is flagged, what is the probability that they will really leave?</li>
+<li>Would you give every flagged customer a 30% discount?</li>
+</ol>
 
 
+</div>
 </section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <p><img src="../../../img/favicon.png" class="slide-logo"></p>
 <div class="footer footer-default">
-<p><a href="../../../materials/statistics/session06.html">Back to chapter</a></p>
+<p><a href="../../../materials/statistics/session05.html">Back to chapter</a></p>
 </div>
 </div></div>
 

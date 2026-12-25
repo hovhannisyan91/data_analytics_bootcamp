@@ -11,8 +11,8 @@
   <meta name="generator" content="quarto-1.10.18">
 
   <meta name="author" content="Karen Hovhannisyan">
-  <meta name="dcterms.date" content="2026-12-21">
-  <title>Data Analytics Bootcamp – Continuous Distributions</title>
+  <meta name="dcterms.date" content="2026-12-25">
+  <title>Data Analytics Bootcamp – Data Types and Descriptive Statistics</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -132,6 +132,9 @@
       margin-right: 0; 
     }
   </style>
+  <script src="../../../site_libs/quarto-diagram/mermaid.min.js"></script>
+  <script src="../../../site_libs/quarto-diagram/mermaid-init.js"></script>
+  <link href="../../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body class="quarto-light">
@@ -139,8 +142,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Continuous Distributions</h1>
-  <p class="subtitle">Probabilistic Distributions</p>
+  <h1 class="title">Data Types and Descriptive Statistics</h1>
+  <p class="subtitle">Statistical Thinking</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -150,308 +153,736 @@ Karen Hovhannisyan
 </div>
 </div>
 
-  <p class="date">2026-12-21</p>
+  <p class="date">2026-12-25</p>
 </section>
-<section id="well-known-distributions" class="slide level2 smaller">
-<h2>Well Known distributions</h2>
+<section id="why-data-types-matter" class="slide level2">
+<h2>Why Data Types Matter</h2>
+<p>Before calculating averages or plotting charts, it’s essential to recognize what kind of data you’re working with.</p>
+<p>The classification of a variable determines:</p>
+<ul>
+<li>Which <strong>summary statistics</strong> are meaningful?</li>
+<li>Which <strong>visualizations</strong> can be used?</li>
+<li>How relationships between variables should be <strong>interpreted</strong>?</li>
+</ul>
+</section>
+<section id="qualitative-data" class="slide level2 smaller">
+<h2>Qualitative Data</h2>
+<p>Qualitative data describe <strong>qualities, categories, or labels</strong> rather than numbers.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 35%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Subtype</strong></th>
+<th><strong>Definition</strong></th>
+<th><strong>Examples</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Nominal</strong></td>
+<td>Categories with <strong>no natural order</strong></td>
+<td>Gender (Male/Female), City (Paris, Yerevan, Tokyo)</td>
+</tr>
+<tr class="even">
+<td><strong>Ordinal</strong></td>
+<td>Categories with a <strong>meaningful order</strong>, but <strong>unequal spacing</strong></td>
+<td>Education Level <em>(High school &lt; Bachelor &lt; Master &lt; PhD)</em>, Satisfaction <em>(Low–Medium–High)</em></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="quantitative-data" class="slide level2 smaller">
+<h2>Quantitative Data</h2>
+<p>Quantitative data represent <strong>measurable quantities</strong> that can be used in arithmetic operations.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 35%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Subtype</strong></th>
+<th><strong>Definition</strong></th>
+<th><strong>Examples</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Discrete</strong></td>
+<td>Countable numbers, often integers</td>
+<td>Number of customers, Complaints per day</td>
+</tr>
+<tr class="even">
+<td><strong>Continuous</strong></td>
+<td>Measured values within a range</td>
+<td>Temperature, Age, Revenue, Weight</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="additional-data-types" class="slide level2 smaller">
+<h2>Additional Data Types</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 29%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Type</strong></th>
+<th><strong>Definition</strong></th>
+<th><strong>Example Applications</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Binary</strong></td>
+<td>Two possible outcomes (Yes/No, 0/1)</td>
+<td>Subscription status, churn indicator</td>
+</tr>
+<tr class="even">
+<td><strong>Time-Series</strong></td>
+<td>Observations recorded sequentially over time</td>
+<td>Daily sales, hourly temperature</td>
+</tr>
+<tr class="odd">
+<td><strong>Textual / Unstructured</strong></td>
+<td>Words, sentences, or documents</td>
+<td>Customer reviews, tweets</td>
+</tr>
+<tr class="even">
+<td><strong>Spatial / Geographical</strong></td>
+<td>Location-based information</td>
+<td>Store coordinates, delivery zones</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="flowchart" class="slide level2">
+<h2>Flowchart</h2>
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<pre class="mermaid mermaid-js">%%{init: {"theme": "default", "logLevel": "fatal"}}%%
+graph TD
+    A["Data Types"] --&gt; B["Qualitative (Categorical)"]
+    A --&gt; C["Quantitative (Numerical)"]
 
-<img data-src="../../../img/statistics/03/probabilistic_distributions.png" class="r-stretch"></section>
-<section id="topics" class="slide level2 smaller">
-<h2>Topics</h2>
+    B --&gt; D["Nominal"]
+    B --&gt; E["Ordinal"]
+
+    C --&gt; F["Discrete"]
+    C --&gt; G["Continuous"]
+
+    A --&gt; H["Other Types"]
+    H --&gt; I["Binary"]
+    H --&gt; J["Time-Series"]
+    H --&gt; K["Textual / Unstructured"]
+    H --&gt; L["Spatial / Geographical"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<section id="measures-of-central-tendency" class="title-slide slide level1 center">
+<h1>Measures of Central Tendency</h1>
+<p>Once we understand our data types, the next step is to summarize them with simple, representative numbers.<br>
+These are called <strong>measures of central tendency</strong>, and they tell us where the <code>“center”</code> of our data lies.</p>
+<p>The three most common measures are:</p>
 <ul>
-<li>Probabilistic Distributions</li>
-<li>Continuous Distributions</li>
-<li>Normal Distribution</li>
-<li>Uniform Distribution</li>
-<li>Exponential Distribution</li>
+<li><strong>Mean</strong> — the average value<br>
+</li>
+<li><strong>Median</strong> — the middle value<br>
+</li>
+<li><strong>Mode</strong> — the most frequent value</li>
 </ul>
 </section>
-<section id="what-is-a-probabilistic-distribution" class="slide level2 smaller">
-<h2>What Is a Probabilistic Distribution?</h2>
-<p>In Data Analytics, we <strong>rarely</strong> know outcomes <strong>with certainty</strong>.</p>
-<p><strong>Instead of saying:</strong> <em>“Tomorrow’s sales will be exactly 120 units”</em></p>
-<p><strong>We say:</strong> <em>“Sales will most likely be around 120, but could reasonably vary”</em></p>
+<section id="mean" class="slide level2 smaller">
+<h2>Mean</h2>
+<p>The <strong>mean</strong> is the sum of all values divided by the number of observations.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Example</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data: 5, 7, 8, 10</td>
+<td>Mean = (5 + 7 + 8 + 10) / 4 = <strong>7.5</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sample Mean</strong></p>
+<p><span class="math display">\[
+\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n}
+\]</span></p>
+<p><strong>Population Mean</strong></p>
+<blockquote>
+<p>(same, only notation is different)</p>
+</blockquote>
+<p><span class="math display">\[
+\mu = \frac{\sum_{i=1}^{N} x_i}{N}
+\]</span></p>
 </section>
-<section id="what-a-distribution-describes" class="slide level2 smaller">
-<h2>What a Distribution Describes</h2>
-<p><strong>A probabilistic distribution answers:</strong></p>
-<ul>
-<li>What values can a variable take?</li>
-<li>How likely is each value (or range of values)?</li>
-<li>How is uncertainty spread across those values?</li>
-</ul>
+<section id="weighted-mean" class="slide level2 smaller">
+<h2>Weighted Mean</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Score</th>
+<th>Weight (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Exam</td>
+<td>94</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td>Project</td>
+<td>92</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>Homework</td>
+<td>100</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p>(<em>Weights do not need to add up to one!</em>)</p>
+<p><span class="math display">\[
+\bar{x} =
+\frac{\displaystyle \sum_{i=1}^{n} (w_i x_i)}
+     {\displaystyle \sum_{i=1}^{n} w_i}
+\]</span></p>
 </section>
-<section id="from-raw-data-to-distribution" class="slide level2 smaller">
-<h2>From Raw Data to Distribution</h2>
-<p>When we observe data repeatedly: - Customer purchases - Session durations - Delivery times</p>
-<p>Patterns emerge.</p>
-<p>A distribution summarizes these patterns as a <strong>model</strong>, not a table.</p>
-</section>
-<section id="random-variables" class="slide level2 smaller">
-<h2>Random Variables</h2>
-<p>A <strong>random variable</strong> is a numerical description of uncertainty.</p>
-<p><strong>Examples:</strong></p>
-<ul>
-<li>Number of purchases today</li>
-<li>Time until customer churns</li>
-<li>Email opened or not</li>
-</ul>
-</section>
-<section id="discrete-vs-continuous" class="slide level2 smaller">
-<h2>Discrete vs Continuous</h2>
-<ul>
-<li><strong>Discrete:</strong> counted outcomes
-<ul>
-<li>Purchases</li>
-<li>Complaints</li>
-<li>Click / no click</li>
-</ul></li>
-<li><strong>Continuous:</strong> measured outcomes
-<ul>
-<li>Revenue</li>
-<li>Time</li>
-<li>Weight</li>
-<li>Distance</li>
-</ul></li>
-</ul>
-</section>
-<section id="continuous-distributions" class="slide level2 smaller">
-<h2>Continuous Distributions</h2>
-<p>Most business variables are <strong>measured</strong>, not counted. Examples:</p>
-<ul>
-<li>Revenue</li>
-<li>Cost</li>
-<li>Time</li>
-<li>Duration</li>
-</ul>
-</section>
-<section id="continuous-core-rule" class="slide level2 smaller">
-<h2>Continuous: Core Rule</h2>
-<div title="Remember">
-<div class="callout callout-important callout-titled callout-style-default">
+<section id="sample-mean-example" class="slide level2 smaller">
+<h2>Sample Mean Example</h2>
+<div title="**When to Use?**">
+<div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Remember</strong></p>
+<p><strong><strong>When to Use?</strong></strong></p>
 </div>
 <div class="callout-content">
-<p>For a continuous random variable <span class="math inline">\(X\)</span>: <span class="math display">\[
-P(X = x) = 0
-\]</span> Only <strong>intervals</strong> have probability: <span class="math display">\[
-P(a \le X \le b)
-\]</span></p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="example-human-heights" class="slide level2 smaller">
-<h2>Example: Human Heights</h2>
-<p>Assume population height:</p>
 <ul>
-<li>Mean ≈ <strong>170 cm</strong></li>
-<li>Standard deviation ≈ <strong>8 cm</strong></li>
+<li>Conveinent measurement clear to everybody</li>
+<li>Works well with <strong>continuous or discrete numerical data</strong>.<br>
+</li>
+<li>Sensitive to <strong>outliers</strong> (extreme values can distort the result).</li>
 </ul>
-<p>We observe people one by one and build a distribution.</p>
-</section>
-<section id="small-sample-noisy-picture" class="slide level2 smaller">
-<h2>Small Sample → Noisy Picture</h2>
-<div id="278a1982" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="1">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="session03_files/figure-revealjs/cell-2-output-1.png" class="quarto-figure quarto-figure-center" width="821" height="451"></p>
-</figure>
 </div>
 </div>
 </div>
-</section>
-<section id="larger-sample-structure-emerges" class="slide level2 smaller">
-<h2>Larger Sample → Structure Emerges</h2>
-<div id="7cf9cb5c" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="2">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="session03_files/figure-revealjs/cell-3-output-1.png" class="quarto-figure quarto-figure-center" width="808" height="451"></p>
-</figure>
 </div>
-</div>
-</div>
-</section>
-<section id="probability-density-function-pdf" class="slide level2 smaller">
-<h2>Probability Density Function (PDF)</h2>
-<ul>
-<li>PDF describes <strong>density</strong>, not probability</li>
-<li>Total area under the curve equals <strong>1</strong></li>
-<li><span class="math display">\[
-\int_{-\infty}^{\infty} f(x)\,dx = 1
-\]</span></li>
-</ul>
-</section>
-<section id="expected-value-and-variance" class="slide level2 smaller">
-<h2>Expected Value and Variance</h2>
-<p><strong>Expected Value (Mean):</strong></p>
+<div class="fragment">
+<p><strong>Given the 5 observations:</strong></p>
 <p><span class="math display">\[
-E[X] = \int_{-\infty}^{\infty} x f(x)\,dx
+\bar{x}
+= \frac{\sum_{i=1}^{5} x_i}{5}
+= \frac{14.2 + 19.6 + 22.7 + 13.1 + 20.9}{5}
+= \frac{90.5}{5}
+= 18.1 \
 \]</span></p>
-<p><strong>Variance (Spread):</strong></p>
-<p><span class="math display">\[
-Var(X) = \int_{-\infty}^{\infty} (x-\mu)^2 f(x)\,dx
-\]</span></p>
-</section>
-<section>
-<section id="normal-distribution" class="title-slide slide level1 center">
-<h1>Normal Distribution</h1>
-
-</section>
-<section id="definition" class="slide level2 smaller">
-<h2>Definition</h2>
-<p>A <strong>Normal Distribution</strong> is:</p>
-<ul>
-<li>Symmetric</li>
-<li>Bell-shaped</li>
-<li>Fully defined by <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2\)</span></li>
-</ul>
-<p><span class="math display">\[
-X \sim \mathcal{N}(\mu, \sigma^2)
-\]</span></p>
-</section>
-<section id="normal-pdf" class="slide level2">
-<h2>Normal PDF</h2>
-<p><span class="math display">\[
-f(x) = \frac{1}{\sigma\sqrt{2\pi}}
-\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
-\]</span></p>
-</section>
-<section id="normal-distribution-visualization" class="slide level2">
-<h2>Normal Distribution: Visualization</h2>
-<div id="e0cc22a0" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="3">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="session03_files/figure-revealjs/cell-4-output-1.png" class="quarto-figure quarto-figure-center" width="822" height="451"></p>
-</figure>
 </div>
-</div>
+<div class="fragment">
+<p><span class="math display">\[
+\mu
+= \frac{\sum_{i=1}^{5} x_i}{5}
+= \frac{300 + 320 + 270 + 210 + 8{,}000}{5}
+= \frac{9{,}100}{5}
+= 1{,}820
+\]</span></p>
 </div>
 </section>
-<section id="standard-normal-distribution" class="slide level2">
-<h2>Standard Normal Distribution</h2>
-<p>Special case where:</p>
-<p><span class="math display">\[
-\mu = 0,\quad \sigma = 1
-\]</span></p>
-<p><span class="math display">\[
-Z = \frac{X-\mu}{\sigma}
-\]</span></p>
+<section id="median" class="slide level2">
+<h2>Median</h2>
+<p>The <strong>median</strong> is the value that separates the dataset into two equal halves.</p>
+<p><strong>Steps to calculate:</strong></p>
+<ol type="1">
+<li>Order the data from smallest to largest.<br>
+</li>
+<li>If the number of observations is odd → midfdle value.<br>
+</li>
+<li>If even → average of the two middle values.</li>
+</ol>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Example</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data: 2, 5, 7, 9, 12</td>
+<td>Median = 7</td>
+</tr>
+<tr class="even">
+<td>Data: 3, 5, 8, 10</td>
+<td>Median = (5 + 8)/2 = <strong>6.5</strong></td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="normal-vs-gaussian" class="slide level2">
-<h2>Normal vs Gaussian</h2>
-<div class="callout callout-note callout-titled callout-style-default">
+<section id="mode" class="slide level2">
+<h2>Mode</h2>
+<p>The <strong>mode</strong> is the value that appears most often.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Example</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data: 2, 3, 3, 4, 5, 5, 5, 7</td>
+<td>Mode = <strong>5</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<div title="**When to Use?**">
+<div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Note</strong></p>
+<p><strong><strong>When to Use?</strong></strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Normal</strong> and <strong>Gaussian</strong> distributions are the <strong>same thing</strong>.</p>
-</div>
-</div>
-</div>
-</section></section>
-<section>
-<section id="uniform-distribution" class="title-slide slide level1 center">
-<h1>Uniform Distribution</h1>
-
-</section>
-<section id="definition-1" class="slide level2">
-<h2>Definition</h2>
-<p><span class="math display">\[
-X \sim \text{Uniform}(a,b)
-\]</span></p>
-<p><span class="math display">\[
-f(x) = \frac{1}{b-a}, \quad a \le x \le b
-\]</span></p>
-</section>
-<section id="uniform-mean-and-variance" class="slide level2">
-<h2>Uniform Mean and Variance</h2>
-<p><span class="math display">\[
-E[X] = \frac{a+b}{2}
-\]</span></p>
-<p><span class="math display">\[
-Var(X) = \frac{(b-a)^2}{12}
-\]</span></p>
-</section>
-<section id="uniform-visualization" class="slide level2 smaller">
-<h2>Uniform Visualization</h2>
-<div id="c7915e67" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="4">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="session03_files/figure-revealjs/cell-5-output-1.png" class="quarto-figure quarto-figure-center" width="822" height="450"></p>
-</figure>
-</div>
-</div>
-</div>
-</section></section>
-<section>
-<section id="exponential-distribution" class="title-slide slide level1 center">
-<h1>Exponential Distribution</h1>
-
-</section>
-<section id="definition-2" class="slide level2">
-<h2>Definition</h2>
-<p>Exponential distribution models <strong>waiting time until an event</strong>. <span class="math display">\[
-X \sim \text{Exp}(\lambda)
-\]</span></p>
-<p><span class="math display">\[
-f(x) = \lambda e^{-\lambda x}, \quad x \ge 0
-\]</span></p>
-</section>
-<section id="exponential-mean-and-variance" class="slide level2">
-<h2>Exponential Mean and Variance</h2>
-<p><span class="math display">\[
-E[X] = \frac{1}{\lambda}
-\]</span></p>
-<p><span class="math display">\[
-Var(X) = \frac{1}{\lambda^2}
-\]</span></p>
-</section>
-<section id="exponential-visualization" class="slide level2">
-<h2>Exponential Visualization</h2>
-<div id="f3cf0972" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="5">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="session03_files/figure-revealjs/cell-6-output-1.png" class="quarto-figure quarto-figure-center" width="813" height="451"></p>
-</figure>
-</div>
-</div>
-</div>
-</section></section>
-<section>
-<section id="summary" class="title-slide slide level1 center">
-<h1>Summary</h1>
-
-</section>
-<section id="spreadsheet-summary" class="slide level2">
-<h2>Spreadsheet Summary</h2>
-<p><strong>Normal:</strong> <code>=NORM.INV(RAND(),μ,σ)</code>, <code>=NORM.DIST(x,μ,σ,TRUE)</code><br>
-<strong>Uniform:</strong> <code>=RAND()*(b-a)+a</code><br>
-<strong>Exponential:</strong> <code>=-LN(1-RAND())/λ</code></p>
-</section>
-<section id="section" class="slide level2">
-<h2></h2>
 <ul>
-<li>Distributions model uncertainty</li>
-<li>Continuous variables require PDFs</li>
-<li>Normal, Uniform, Exponential model different behaviors</li>
-<li>Correct distribution choice drives correct decisions</li>
+<li>Ideal for <strong>categorical or discretfe data</strong>.<br>
+</li>
+<li>A dataset can have:
+<ul>
+<li><strong>One mode</strong> → unimodal<br>
+</li>
+<li><strong>Two modes</strong> → bimodal<br>
+</li>
+<li><strong>More than two</strong> → multimodal</li>
+</ul></li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="comparison-of-mean-median-and-mode" class="slide level2 smaller">
+<h2>Comparison of Mean, Median, and Mode</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 30%">
+<col style="width: 16%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Measure</strong></th>
+<th><strong>Best For</strong></th>
+<th><strong>Sensitive to Outliers?</strong></th>
+<th><strong>Data Type</strong></th>
+<th><strong>Example Context</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Mean</strong></td>
+<td>Symmetrical distributions</td>
+<td>Yes</td>
+<td>Continuous, Discrete</td>
+<td>Average income</td>
+</tr>
+<tr class="even">
+<td><strong>Median</strong></td>
+<td>Skewed distributions</td>
+<td>No</td>
+<td>Continuous</td>
+<td>Typical housing price</td>
+</tr>
+<tr class="odd">
+<td><strong>Mode</strong></td>
+<td>Categorical / Repeated values</td>
+<td>No</td>
+<td>Nominal, Ordinal</td>
+<td>Most common product category</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="frequency-distributions" class="slide level2">
+<h2>Frequency Distributions</h2>
+<p><strong>Visual Insight:</strong></p>
+<ul>
+<li>In a <strong>perfectly symmetrical</strong> distribution: <span class="math inline">\(Mean = Median = Mode\)</span><br>
+</li>
+<li>In a <strong>right-skewed</strong> distribution: <span class="math inline">\(Mean \gt Median \gt Mode\)</span><br>
+</li>
+<li>In a <strong>left-skewed</strong> distribution: <span class="math inline">\(Mean \lt Median \lt Mode\)</span></li>
+</ul>
+</section>
+<section id="symmetric-distribution" class="slide level2 smaller">
+<h2>Symmetric Distribution</h2>
+<p>Mean ~ Median</p>
+<div id="60d8b696" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="session03_files/figure-revealjs/cell-2-output-1.png" width="585" height="377"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="left-skewed-distributions" class="slide level2">
+<h2>Left Skewed Distributions</h2>
+<div id="1d6b22d8" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="session03_files/figure-revealjs/cell-3-output-1.png" width="596" height="377"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="right-skewed-distributions" class="slide level2">
+<h2>Right Skewed Distributions</h2>
+<div id="4b56e5b8" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="session03_files/figure-revealjs/cell-4-output-1.png" width="585" height="377"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="symmetric-vs-left-skewed-vs-right-skewed" class="slide level2">
+<h2>Symmetric vs Left-Skewed vs Right-Skewed</h2>
+<div id="87a102ab" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="session03_files/figure-revealjs/cell-5-output-1.png" width="1431" height="376"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="better-visual" class="slide level2">
+<h2>Better Visual</h2>
+<div id="ed0a40eb" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="session03_files/figure-revealjs/cell-6-output-1.png" width="1501" height="384"></p>
+</figure>
+</div>
+</div>
+</div>
+</section></section>
+<section>
+<section id="measures-of-variability" class="title-slide slide level1 center">
+<h1>Measures of Variability</h1>
+
+</section>
+<section id="measures-of-variability-1" class="slide level2">
+<h2>Measures of Variability</h2>
+<ul>
+<li>Range</li>
+<li>Variance</li>
+<li>Standard Deviation (SD)</li>
+</ul>
+</section>
+<section id="range" class="slide level2">
+<h2>Range</h2>
+<p><span class="math display">\[
+\text{Range = Highest Value - Lowest Value}
+\]</span></p>
+<blockquote>
+
+<ul>
+<li>Think about where is it applicable?</li>
+<li>Are there any limitations</li>
+</ul>
+
+</blockquote>
+</section>
+<section id="variance" class="slide level2">
+<h2>Variance</h2>
+<p><strong>Sample Variance:</strong></p>
+<p><span class="math display">\[
+s^{2} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^{2}}{n - 1}
+\]</span></p>
+<p><strong>Population Variance:</strong></p>
+<p><span class="math display">\[
+\sigma^{2}
+=
+\frac{
+\displaystyle \sum_{i=1}^{N} (x_i - \mu)^{2}
+}{
+N
+}
+\]</span></p>
+</section>
+<section id="standard-deviation" class="slide level2">
+<h2>Standard Deviation</h2>
+<p><strong>Sample Standard Deviation</strong></p>
+<p><span class="math display">\[
+\displaystyle s=\sqrt{s^2}
+\]</span></p>
+<p><strong>Population standard deviation</strong></p>
+<p><span class="math display">\[
+\sigma
+=
+\sqrt{
+\frac{
+\displaystyle \sum_{i=1}^{N} (x_i - \mu)^{2}
+}{
+N
+}
+}
+\]</span></p>
+</section>
+<section id="how-to-compare-variability" class="slide level2">
+<h2>How to compare variability?</h2>
+<p>In which cases you can compare standard deviations?</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Box</th>
+<th>Sample 1</th>
+<th>Sample 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Box 1</td>
+<td>14.2</td>
+<td>18.2</td>
+</tr>
+<tr class="even">
+<td>Box 2</td>
+<td>19.6</td>
+<td>17.9</td>
+</tr>
+<tr class="odd">
+<td>Box 3</td>
+<td>22.7</td>
+<td>18.1</td>
+</tr>
+<tr class="even">
+<td>Box 4</td>
+<td>13.1</td>
+<td>18.1</td>
+</tr>
+<tr class="odd">
+<td>Box 5</td>
+<td>20.9</td>
+<td>18.2</td>
+</tr>
+<tr class="even">
+<td><strong>Mean</strong></td>
+<td><strong>18.1</strong></td>
+<td><strong>18.1</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Standard deviation</strong></td>
+<td><strong>4.23</strong></td>
+<td><strong>0.12</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="visual-comparison-of-variability" class="slide level2">
+<h2>Visual Comparison of Variability</h2>
+<div id="6abfc069" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="session03_files/figure-revealjs/cell-7-output-1.png" width="660" height="358"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="when-variability-is-bad" class="slide level2">
+<h2>When variability is <strong>bad</strong>?</h2>
+<ul>
+<li>When consistency and quality control are important<br>
+</li>
+<li>Product weights, drug dosages, machine precision<br>
+</li>
+<li>Delivery times, service response times<br>
+</li>
+<li>Financial risk (greater uncertainty)</li>
+</ul>
+</section>
+<section id="when-variability-is-good" class="slide level2">
+<h2>When variability is <strong>good</strong>?</h2>
+<ul>
+<li>Biological diversity and adaptability<br>
+</li>
+<li>Marketing segmentation &amp; A/B testing<br>
+</li>
+<li>Creativity and innovation<br>
+</li>
+<li>Investments seeking higher upside<br>
+</li>
+<li>Identifying top performers (sports, hiring)</li>
+</ul>
+</section>
+<section id="when-variability-is-neutral" class="slide level2">
+<h2>When variability is <strong>neutral</strong>?</h2>
+<ul>
+<li>Natural randomness (weather, height, sampling variation)</li>
+</ul>
+<div class="fragment">
+<div class="callout callout-caution callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Caution</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>Variability is not inherently good or bad as its value depends on what you are trying to achieve.</strong></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="why-n-1" class="slide level2">
+<h2>Why <span class="math inline">\(N-1\)</span>?</h2>
+<p>A <strong>degree of freedom (df)</strong> is an independent piece of information that can vary freely.<br>
+Whenever we estimate a parameter from the sample, we introduce a constraint.<br>
+Each constraint removes one degree of freedom.</p>
+<p><strong>The universal rule is:</strong></p>
+<p><span class="math display">\[
+df = n - \text{(number of estimated parameters)}.
+\]</span></p>
+<p>During the mean estimation, since we have one constraint we remove only 1 hence</p>
+<p><span class="math display">\[
+df = n - 1
+\]</span></p>
+<!-- TODO -->
+</section>
+<section id="coefficient-of-variation-normalization" class="slide level2 smaller scrollable">
+<h2>Coefficient of Variation (Normalization)</h2>
+<p>The coefficient of variation (CV) is a measure of <em>relative variability</em>.<br>
+It allows us to compare the variability of two datasets <strong>even when their units or scales differ</strong>.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Nike</th>
+<th>Google</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>September 14, 2012</td>
+<td>48.32</td>
+<td>709.68</td>
+</tr>
+<tr class="even">
+<td>October 15, 2012</td>
+<td>47.81</td>
+<td>740.98</td>
+</tr>
+<tr class="odd">
+<td>November 15, 2012</td>
+<td>45.42</td>
+<td>647.26</td>
+</tr>
+<tr class="even">
+<td>December 14, 2012</td>
+<td>48.46</td>
+<td>701.96</td>
+</tr>
+<tr class="odd">
+<td>January 15, 2013</td>
+<td>53.64</td>
+<td>724.93</td>
+</tr>
+<tr class="even">
+<td>February 15, 2013</td>
+<td>54.95</td>
+<td>792.89</td>
+</tr>
+<tr class="odd">
+<td><strong>Mean</strong></td>
+<td><strong>49.77</strong></td>
+<td><strong>719.62</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Standard deviation</strong></td>
+<td><strong>3.70</strong></td>
+<td><strong>47.96</strong></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\text{CV} = \frac{s}{\bar{x}} \times 100
+\]</span></p>
+<p>Where:</p>
+<ul>
+<li><span class="math inline">\(s\)</span> = standard deviation<br>
+</li>
+<li><span class="math inline">\(\bar{x}\)</span> = mean<br>
+</li>
+<li>CV is expressed as a <strong>percentage</strong></li>
+</ul>
+</section>
+<section class="slide level2">
+
+<p><strong>Nike</strong></p>
+<p><span class="math display">\[
+\text{CV}_{\text{Nike}}
+= \frac{3.70}{49.77} \times 100
+\approx 7.4\%
+\]</span></p>
+<p><strong>Google</strong></p>
+<p><span class="math display">\[
+\text{CV}_{\text{Google}}
+= \frac{47.96}{719.62} \times 100
+\approx 6.7\%
+\]</span></p>
+</section>
+<section id="your-turn" class="slide level2 smaller">
+<h2>Your Turn</h2>
+<p>Seven delivery times in minutes: <code>22, 25, 24, 28, 30, 26, 95</code></p>
+<ol type="1">
+<li>Calculate the mean, median, and standard deviation.</li>
+<li>Remove <code>95</code> and repeat. Which measure changed least?</li>
+<li>Which number should the company advertise as “typical”?</li>
+</ol>
 
 
 </section></section>
@@ -459,7 +890,7 @@ Var(X) = \frac{1}{\lambda^2}
   <div class="quarto-auto-generated-content" style="display: none;">
 <p><img src="../../../img/favicon.png" class="slide-logo"></p>
 <div class="footer footer-default">
-<p><a href="../../../materials/statistics/session04.html">Back to chapter</a></p>
+<p><a href="../../../materials/statistics/session03.html">Back to chapter</a></p>
 </div>
 </div></div>
 

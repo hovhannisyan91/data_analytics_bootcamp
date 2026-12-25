@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Session 04: Probabilistic Distributions – Data Analytics Bootcamp</title>
+<title>Session 04: Position and Association – Data Analytics Bootcamp</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -48,9 +83,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-88f8c6eaba71b1d0045981cf4c599ce8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fdc22cafd99250cd5725395600a044a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-88f8c6eaba71b1d0045981cf4c599ce8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-b54bc88b44f8c20da473aad9a286dde8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-cd0213d7b189d73ca4ecd6b1cd562587.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-b54bc88b44f8c20da473aad9a286dde8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -342,7 +377,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../materials/statistics/index.html">Statistical Thinking</a></li><li class="breadcrumb-item"><a href="../../materials/statistics/index.html">Statistics</a></li><li class="breadcrumb-item"><a href="../../materials/statistics/session04.html">Session 04: Probabilistic Distributions</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../materials/statistics/index.html">Statistical Thinking</a></li><li class="breadcrumb-item"><a href="../../materials/statistics/index.html">Statistics</a></li><li class="breadcrumb-item"><a href="../../materials/statistics/session04.html">Session 04: Position and Association</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -401,31 +436,37 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../materials/statistics/session03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Session 03: Data Types</span></a>
+ <span class="menu-text">Session 03: Data Types and Descriptive Statistics</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../materials/statistics/session04.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Session 04: Probabilistic Distributions</span></a>
+ <span class="menu-text">Session 04: Position and Association</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../materials/statistics/session05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Session 05: Probabilistic Distributions</span></a>
+ <span class="menu-text">Session 05: Probability Foundations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../materials/statistics/session06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Session 06: Sampling</span></a>
+ <span class="menu-text">Session 06: Probability Distributions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../materials/statistics/session07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Session 07: Inferential Statistics</span></a>
+ <span class="menu-text">Session 07: Sampling and Confidence Intervals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/session08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 08: Hypothesis Testing</span></a>
   </div>
 </li>
           <li class="sidebar-item sidebar-item-section">
@@ -446,42 +487,48 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../materials/statistics/slides/session01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Descriptive Stats</span></a>
+ <span class="menu-text">Data Layers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../materials/statistics/slides/session02_0.html" class="sidebar-item-text sidebar-link">
+  <a href="../../materials/statistics/slides/session02.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Types of Bias</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../materials/statistics/slides/session02_1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data Types</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../materials/statistics/slides/session03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Continuous Distributions</span></a>
+ <span class="menu-text">Data Types and Descriptive Statistics</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../materials/statistics/slides/session04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Discrete Distributions</span></a>
+ <span class="menu-text">Position and Association</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../materials/statistics/slides/session05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sampling</span></a>
+ <span class="menu-text">Probability Foundations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../materials/statistics/slides/session06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Probability Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/slides/session07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sampling and Confidence Intervals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/slides/session08.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Hypothesis Testing</span></a>
   </div>
 </li>
@@ -924,59 +971,38 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#topics" id="toc-topics" class="nav-link active" data-scroll-target="#topics">Topics</a></li>
-  <li><a href="#what-is-a-probabilistic-distributions" id="toc-what-is-a-probabilistic-distributions" class="nav-link" data-scroll-target="#what-is-a-probabilistic-distributions">What Is a Probabilistic Distributions</a>
+  <li><a href="#agenda" id="toc-agenda" class="nav-link active" data-scroll-target="#agenda">Agenda</a></li>
+  <li><a href="#standardized-position" id="toc-standardized-position" class="nav-link" data-scroll-target="#standardized-position">Standardized Position</a>
   <ul class="collapse">
-  <li><a href="#from-raw-data-to-distribution" id="toc-from-raw-data-to-distribution" class="nav-link" data-scroll-target="#from-raw-data-to-distribution">From Raw Data to Distribution</a></li>
-  <li><a href="#random-variables" id="toc-random-variables" class="nav-link" data-scroll-target="#random-variables">Random Variables</a></li>
-  <li><a href="#well-known-distributions" id="toc-well-known-distributions" class="nav-link" data-scroll-target="#well-known-distributions">Well-Known Distributions</a></li>
+  <li><a href="#z-score" id="toc-z-score" class="nav-link" data-scroll-target="#z-score">Z-score</a></li>
+  <li><a href="#empirical-rule" id="toc-empirical-rule" class="nav-link" data-scroll-target="#empirical-rule">Empirical Rule</a></li>
   </ul></li>
-  <li><a href="#continues-distribution" id="toc-continues-distribution" class="nav-link" data-scroll-target="#continues-distribution">Continues Distribution</a>
+  <li><a href="#relative-positions-percentile" id="toc-relative-positions-percentile" class="nav-link" data-scroll-target="#relative-positions-percentile">Relative Positions | Percentile</a>
   <ul class="collapse">
-  <li><a href="#histogram-with-5-people" id="toc-histogram-with-5-people" class="nav-link" data-scroll-target="#histogram-with-5-people">Histogram with 5 People</a></li>
-  <li><a href="#wider-bins" id="toc-wider-bins" class="nav-link" data-scroll-target="#wider-bins">Wider Bins</a></li>
-  <li><a href="#narrower-bins" id="toc-narrower-bins" class="nav-link" data-scroll-target="#narrower-bins">Narrower Bins</a></li>
-  <li><a href="#increasing-sample-size-to-300" id="toc-increasing-sample-size-to-300" class="nav-link" data-scroll-target="#increasing-sample-size-to-300">Increasing Sample Size to 300</a></li>
-  <li><a href="#probability-density-function-pdf" id="toc-probability-density-function-pdf" class="nav-link" data-scroll-target="#probability-density-function-pdf">Probability Density Function (PDF)</a></li>
-  <li><a href="#expected-value-mean" id="toc-expected-value-mean" class="nav-link" data-scroll-target="#expected-value-mean">Expected Value (Mean)</a></li>
-  <li><a href="#variance" id="toc-variance" class="nav-link" data-scroll-target="#variance">Variance</a></li>
-  <li><a href="#why-continuous-distributions-are-powerful-in-analytics" id="toc-why-continuous-distributions-are-powerful-in-analytics" class="nav-link" data-scroll-target="#why-continuous-distributions-are-powerful-in-analytics">Why Continuous Distributions Are Powerful in Analytics</a></li>
-  <li><a href="#continuous-distributions-in-practice" id="toc-continuous-distributions-in-practice" class="nav-link" data-scroll-target="#continuous-distributions-in-practice">Continuous Distributions in Practice</a></li>
+  <li><a href="#percentile-rank" id="toc-percentile-rank" class="nav-link" data-scroll-target="#percentile-rank">Percentile Rank</a></li>
+  <li><a href="#finding-the-25th-percentile-p_25" id="toc-finding-the-25th-percentile-p_25" class="nav-link" data-scroll-target="#finding-the-25th-percentile-p_25">Finding the 25th Percentile (<span class="math inline">\(P_{25}\)</span>)</a></li>
+  <li><a href="#finding-the-50th-percentile-p_50-the-median" id="toc-finding-the-50th-percentile-p_50-the-median" class="nav-link" data-scroll-target="#finding-the-50th-percentile-p_50-the-median">Finding the 50th Percentile (<span class="math inline">\(P_{50}\)</span>), the Median</a></li>
+  <li><a href="#finding-the-75th-percentile-p_75" id="toc-finding-the-75th-percentile-p_75" class="nav-link" data-scroll-target="#finding-the-75th-percentile-p_75">Finding the 75th Percentile (<span class="math inline">\(P_{75}\)</span>)</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#quartiles" id="toc-quartiles" class="nav-link" data-scroll-target="#quartiles">Quartiles</a></li>
+  <li><a href="#step-4-compute-the-iqr" id="toc-step-4-compute-the-iqr" class="nav-link" data-scroll-target="#step-4-compute-the-iqr">Step 4: Compute the IQR</a></li>
+  <li><a href="#the-iqr-rule-for-outliers" id="toc-the-iqr-rule-for-outliers" class="nav-link" data-scroll-target="#the-iqr-rule-for-outliers">The IQR Rule for Outliers</a></li>
+  <li><a href="#class-exercise-percentiles" id="toc-class-exercise-percentiles" class="nav-link" data-scroll-target="#class-exercise-percentiles">Class Exercise: Percentiles</a></li>
   </ul></li>
-  <li><a href="#normal-distribution" id="toc-normal-distribution" class="nav-link" data-scroll-target="#normal-distribution">Normal Distribution</a>
+  <li><a href="#measures-of-association" id="toc-measures-of-association" class="nav-link" data-scroll-target="#measures-of-association">Measures of Association</a>
   <ul class="collapse">
-  <li><a href="#probability-density-function" id="toc-probability-density-function" class="nav-link" data-scroll-target="#probability-density-function">Probability Density Function</a></li>
-  <li><a href="#expecteed-value" id="toc-expecteed-value" class="nav-link" data-scroll-target="#expecteed-value">Expecteed Value</a></li>
-  <li><a href="#variance-of-the-normal-distribution" id="toc-variance-of-the-normal-distribution" class="nav-link" data-scroll-target="#variance-of-the-normal-distribution">Variance of the Normal Distribution</a></li>
-  <li><a href="#two-normal-distributions" id="toc-two-normal-distributions" class="nav-link" data-scroll-target="#two-normal-distributions">Two Normal Distributions</a></li>
-  <li><a href="#spreadsheet-demostration" id="toc-spreadsheet-demostration" class="nav-link" data-scroll-target="#spreadsheet-demostration">Spreadsheet Demostration</a></li>
-  <li><a href="#standard-normal-distribution" id="toc-standard-normal-distribution" class="nav-link" data-scroll-target="#standard-normal-distribution">Standard Normal Distribution</a></li>
-  <li><a href="#normal-vs-gaussian-distribution" id="toc-normal-vs-gaussian-distribution" class="nav-link" data-scroll-target="#normal-vs-gaussian-distribution">Normal vs Gaussian Distribution</a></li>
+  <li><a href="#covariance" id="toc-covariance" class="nav-link" data-scroll-target="#covariance">Covariance</a></li>
+  <li><a href="#correlation" id="toc-correlation" class="nav-link" data-scroll-target="#correlation">Correlation</a></li>
+  <li><a href="#hours-of-study-vs-exam-grade" id="toc-hours-of-study-vs-exam-grade" class="nav-link" data-scroll-target="#hours-of-study-vs-exam-grade">Hours of Study vs Exam Grade</a></li>
+  <li><a href="#correlation-graphically" id="toc-correlation-graphically" class="nav-link" data-scroll-target="#correlation-graphically">Correlation Graphically</a></li>
+  <li><a href="#correlation-vs-causation" id="toc-correlation-vs-causation" class="nav-link" data-scroll-target="#correlation-vs-causation">Correlation VS Causation</a></li>
   </ul></li>
-  <li><a href="#uniform-distribution" id="toc-uniform-distribution" class="nav-link" data-scroll-target="#uniform-distribution">Uniform Distribution</a>
+  <li><a href="#homework" id="toc-homework" class="nav-link" data-scroll-target="#homework">Homework</a></li>
+  <li><a href="#optional-chebyshevs-theorem" id="toc-optional-chebyshevs-theorem" class="nav-link" data-scroll-target="#optional-chebyshevs-theorem">Optional: Chebyshev’s Theorem</a>
   <ul class="collapse">
-  <li><a href="#definition" id="toc-definition" class="nav-link" data-scroll-target="#definition">Definition</a></li>
-  <li><a href="#probability-density-function-pdf-1" id="toc-probability-density-function-pdf-1" class="nav-link" data-scroll-target="#probability-density-function-pdf-1">Probability Density Function (PDF)</a></li>
-  <li><a href="#visualizing-uniform-distribution" id="toc-visualizing-uniform-distribution" class="nav-link" data-scroll-target="#visualizing-uniform-distribution">Visualizing Uniform Distribution</a></li>
-  <li><a href="#expected-value-mean-1" id="toc-expected-value-mean-1" class="nav-link" data-scroll-target="#expected-value-mean-1">Expected Value (Mean)</a></li>
-  <li><a href="#expected-value-mean-2" id="toc-expected-value-mean-2" class="nav-link" data-scroll-target="#expected-value-mean-2">Expected Value (Mean)</a></li>
-  <li><a href="#variance-1" id="toc-variance-1" class="nav-link" data-scroll-target="#variance-1">Variance</a></li>
-  <li><a href="#business-applications-of-the-uniform-distribution" id="toc-business-applications-of-the-uniform-distribution" class="nav-link" data-scroll-target="#business-applications-of-the-uniform-distribution">Business Applications of the Uniform Distribution</a></li>
-  <li><a href="#probability-as-area" id="toc-probability-as-area" class="nav-link" data-scroll-target="#probability-as-area">Probability as Area</a></li>
-  <li><a href="#spreadsheet-demonstration-uniform-distribution" id="toc-spreadsheet-demonstration-uniform-distribution" class="nav-link" data-scroll-target="#spreadsheet-demonstration-uniform-distribution">Spreadsheet Demonstration (Uniform Distribution)</a></li>
+  <li><a href="#chebyshev-vs-empirical-rule" id="toc-chebyshev-vs-empirical-rule" class="nav-link" data-scroll-target="#chebyshev-vs-empirical-rule">Chebyshev vs Empirical Rule</a></li>
   </ul></li>
-  <li><a href="#exponential-distribution" id="toc-exponential-distribution" class="nav-link" data-scroll-target="#exponential-distribution">Exponential Distribution</a>
-  <ul class="collapse">
-  <li><a href="#definition-1" id="toc-definition-1" class="nav-link" data-scroll-target="#definition-1">Definition</a></li>
-  <li><a href="#probability-density-function-pdf-2" id="toc-probability-density-function-pdf-2" class="nav-link" data-scroll-target="#probability-density-function-pdf-2">Probability Density Function (PDF)</a></li>
-  <li><a href="#expected-value-mean-3" id="toc-expected-value-mean-3" class="nav-link" data-scroll-target="#expected-value-mean-3">Expected Value (Mean)</a></li>
-  <li><a href="#variance-2" id="toc-variance-2" class="nav-link" data-scroll-target="#variance-2">Variance</a></li>
-  <li><a href="#likelihood-for-observed-retail-data" id="toc-likelihood-for-observed-retail-data" class="nav-link" data-scroll-target="#likelihood-for-observed-retail-data">Likelihood for Observed Retail Data</a></li>
-  <li><a href="#visualization" id="toc-visualization" class="nav-link" data-scroll-target="#visualization">Visualization</a></li>
-  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation</a></li>
-  <li><a href="#spreadsheet-demonstration-exponential-distribution" id="toc-spreadsheet-demonstration-exponential-distribution" class="nav-link" data-scroll-target="#spreadsheet-demonstration-exponential-distribution">Spreadsheet Demonstration (Exponential Distribution)</a></li>
-  </ul></li>
-  <li><a href="#watching-materials" id="toc-watching-materials" class="nav-link" data-scroll-target="#watching-materials">Watching Materials</a></li>
+  <li><a href="#useful-materials" id="toc-useful-materials" class="nav-link" data-scroll-target="#useful-materials">Useful materials</a></li>
   </ul>
 </nav>
     </div>
@@ -984,10 +1010,10 @@ window.Quarto = {
 <main class="content column-body" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../materials/statistics/index.html">Statistical Thinking</a></li><li class="breadcrumb-item"><a href="../../materials/statistics/index.html">Statistics</a></li><li class="breadcrumb-item"><a href="../../materials/statistics/session04.html">Session 04: Probabilistic Distributions</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../materials/statistics/index.html">Statistical Thinking</a></li><li class="breadcrumb-item"><a href="../../materials/statistics/index.html">Statistics</a></li><li class="breadcrumb-item"><a href="../../materials/statistics/session04.html">Session 04: Position and Association</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Session 04: Probabilistic Distributions</h1>
-<p class="subtitle lead">Continues Distributions</p>
+<h1 class="title">Session 04: Position and Association</h1>
+<p class="subtitle lead">Z-scores, Percentiles, Correlation, Confounding</p>
   <div class="quarto-categories">
     <div class="quarto-category">statistics</div>
   </div>
@@ -1007,405 +1033,1395 @@ window.Quarto = {
 </header>
 
 
-<!-- TODO -->
-<section id="topics" class="level3">
-<h3 class="anchored" data-anchor-id="topics">Topics</h3>
-<ul>
-<li>Probabilistic Distributions<br>
-</li>
-<li>Continuous Distributions<br>
-</li>
-<li>Normal Distribution<br>
-</li>
-<li>Uniform Distribution<br>
-</li>
-<li>Exponential Distribution</li>
-</ul>
-</section>
-<section id="what-is-a-probabilistic-distributions" class="level2">
-<h2 class="anchored" data-anchor-id="what-is-a-probabilistic-distributions">What Is a Probabilistic Distributions</h2>
-<p>In Data Analytics, we <strong>rarely</strong> know outcomes <strong>with certainty</strong>.</p>
-<p><strong>Instead of saying:</strong></p>
-<p><em>“Tomorrow’s sales will be exactly 120 units”</em></p>
-<p><strong>We say:</strong></p>
-<p><em>“Sales will most likely be around 120, but could reasonably vary”</em></p>
-<p>A <strong>probabilistic distribution</strong> is a formal way to describe this uncertainty by answering to the below three questions:</p>
-<ul>
-<li>What values can a variable take?<br>
-</li>
-<li>How likely is each value (or range of values)?<br>
-</li>
-<li>How is uncertainty spread across those values?</li>
-</ul>
-<section id="from-raw-data-to-distribution" class="level3">
-<h3 class="anchored" data-anchor-id="from-raw-data-to-distribution">From Raw Data to Distribution</h3>
-<p><strong>When we observe data repeatedly:</strong></p>
-<ul>
-<li>Customer purchases<br>
-</li>
-<li>Session durations<br>
-</li>
-<li>Delivery times</li>
-</ul>
-<p><strong>Patterns emerge.</strong></p>
-<p>A distribution is a <strong>model</strong> that summarizes those patterns instead of listing every observation.</p>
-</section>
-<section id="random-variables" class="level3">
-<h3 class="anchored" data-anchor-id="random-variables">Random Variables</h3>
-<p>A <strong>random variable</strong> is a numerical description of an uncertain outcome.</p>
-<p><strong>Examples:</strong></p>
-<ul>
-<li>Number of purchases today<br>
-</li>
-<li>Time (in minutes) until a customer churns<br>
-</li>
-<li>Whether a user clicks an ad (1 or 0)</li>
-</ul>
-<p>From the above example we could notice that the <code>Random Variable</code> could be</p>
-<ul>
-<li><strong>Discrete:</strong> take counts , <code>yes</code>/<code>no</code> outcomes
-<ul>
-<li>Number of compaints per day</li>
-<li>Number of items sold</li>
-<li>Email opened or not</li>
-<li>etc..</li>
-</ul></li>
-<li><strong>Continuous:</strong> measured not counted
-<ul>
-<li>Revenue</li>
-<li>Time</li>
-<li>Weight</li>
-<li>Distance</li>
-<li>etc..</li>
-</ul></li>
-</ul>
-</section>
-<section id="well-known-distributions" class="level3">
-<h3 class="anchored" data-anchor-id="well-known-distributions">Well-Known Distributions</h3>
-<p><img src="../../img/statistics/04/probabilistic_distributions.png" class="img-fluid"></p>
-</section>
-</section>
-<section id="continues-distribution" class="level2">
-<h2 class="anchored" data-anchor-id="continues-distribution">Continues Distribution</h2>
-<p>Many real-world business variables are measured: <em>Revenue, Time, Cost, Duration, Distances etc..</em></p>
-<p>A distribution is <strong>continuous</strong> if:</p>
-<ul>
-<li>The variable can take <strong>any real value</strong> in a range<br>
-</li>
-<li>There are infinitely many possible values<br>
-</li>
-<li>Exact values are not meaningful on their own</li>
-</ul>
-<div class="callout callout-style-default callout-important callout-titled" title="Remember">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Remember
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>For a continuous random variable <span class="math inline">\(X\)</span>:</p>
-<p><span class="math display">\[
-P(X = x) = 0
-\]</span></p>
-<p><strong>This is not a mistake.</strong></p>
-<p>Probability only makes sense over <strong>intervals</strong>:</p>
-<p><span class="math display">\[
-P(a \le X \le b)
-\]</span></p>
-</div>
-</div>
-<p><strong>To understand a Continuous probability distribution, we start with a simple experiment:</strong></p>
-<p>We go outside and measure people’s heights, one person at a time. Assume the true average height in the population is around <strong>170 cm</strong>.</p>
-<p>We begin with just a few measurements and gradually build the distribution.</p>
-<p><strong>The heights of the first 5 People:</strong></p>
-<div id="928572cd" class="cell" data-execution_count="2">
-<div class="cell-output cell-output-display" data-execution_count="2">
-<pre><code>[174, 169, 175, 182, 168]</code></pre>
-</div>
-</div>
-<section id="histogram-with-5-people" class="level3">
-<h3 class="anchored" data-anchor-id="histogram-with-5-people">Histogram with 5 People</h3>
-<div id="d1c48afb" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="3">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="session04_files/figure-html/cell-4-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="598" height="377"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="wider-bins" class="level3">
-<h3 class="anchored" data-anchor-id="wider-bins">Wider Bins</h3>
-<div id="b4782a63" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="4">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="session04_files/figure-html/cell-5-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="590" height="377"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="narrower-bins" class="level3">
-<h3 class="anchored" data-anchor-id="narrower-bins">Narrower Bins</h3>
-<div id="492b2fb6" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="5">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="session04_files/figure-html/cell-6-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="598" height="377"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="increasing-sample-size-to-300" class="level3">
-<h3 class="anchored" data-anchor-id="increasing-sample-size-to-300">Increasing Sample Size to 300</h3>
-<div id="1027547b" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="6">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="session04_files/figure-html/cell-7-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="585" height="377"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="probability-density-function-pdf" class="level3">
-<h3 class="anchored" data-anchor-id="probability-density-function-pdf">Probability Density Function (PDF)</h3>
-<p>Continuous distributions are described by a <strong>Probability Density Function (PDF)</strong>.</p>
-<p><strong>The PDF:</strong></p>
-<ul>
-<li>Is always non-negative<br>
-</li>
-<li>Integrates to 1 over its entire range<br>
-</li>
-<li>Describes how “dense” probability is around a value</li>
-</ul>
-<p><strong>Mathematically:</strong></p>
-<p><em>Imagine as calculating the area under the curves!</em></p>
-<p><span class="math display">\[
-\int_{-\infty}^{\infty} f(x)\,dx = 1
-\]</span></p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Important
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li><strong>A higher PDF value means:</strong> Values around that point are more likely<br>
-</li>
-<li>It does <strong>not</strong> mean: The probability at that exact point is higher<br>
-</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="expected-value-mean" class="level3">
-<h3 class="anchored" data-anchor-id="expected-value-mean">Expected Value (Mean)</h3>
-<p>The <strong>expected value</strong> represents the long-run average outcome.</p>
-<p><strong>For a continuous distribution:</strong></p>
-<p><span class="math display">\[
-E[X] = \int_{-\infty}^{\infty} x f(x)\,dx
-\]</span></p>
-<div class="callout callout-style-default callout-tip callout-titled" title="Business Interpretation">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Business Interpretation
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Expected value answers:</strong></p>
-<p>“If we repeated this process many times, what average outcome should we expect?”</p>
-</div>
-</div>
-</section>
-<section id="variance" class="level3">
-<h3 class="anchored" data-anchor-id="variance">Variance</h3>
-<p>Variance measures <strong>spread</strong> or <strong>uncertainty</strong> around the mean.</p>
-<p><strong>For a continuous distribution:</strong></p>
-<p><span class="math display">\[
-Var(X) = \int_{-\infty}^{\infty} (x - \mu)^2 f(x)\,dx
-\]</span></p>
-<p>where <span class="math inline">\(\mu = E[X]\)</span>.</p>
-<div class="callout callout-style-default callout-tip callout-titled" title="Business Interpretation">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Business Interpretation
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li>Low variance → predictable outcomes<br>
-</li>
-<li>High variance → risky or unstable outcomes<br>
-</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="why-continuous-distributions-are-powerful-in-analytics" class="level3">
-<h3 class="anchored" data-anchor-id="why-continuous-distributions-are-powerful-in-analytics">Why Continuous Distributions Are Powerful in Analytics</h3>
-<p><strong>They allow us to:</strong></p>
-<ul>
-<li>Model natural variability<br>
-</li>
-<li>Estimate probabilities over ranges<br>
-</li>
-<li>Build confidence intervals<br>
-</li>
-<li>Perform forecasting and optimization</li>
-</ul>
-</section>
-<section id="continuous-distributions-in-practice" class="level3">
-<h3 class="anchored" data-anchor-id="continuous-distributions-in-practice">Continuous Distributions in Practice</h3>
-<p><strong>In this course, we focus on:</strong></p>
-<ul>
-<li>Normal Distribution<br>
-</li>
-<li>Uniform Distribution<br>
-</li>
-<li>Exponential Distribution</li>
-</ul>
-</section>
-</section>
-<section id="normal-distribution" class="level2">
-<h2 class="anchored" data-anchor-id="normal-distribution">Normal Distribution</h2>
-<p>As the sample size increased and bins became finer, the histogram began to resemble a <strong>smooth, symmetric, bell-shaped curve</strong>. This shape corresponds to the <strong>Normal Distribution</strong>.</p>
-<p>A <strong>Normal Distribution</strong> is a continuous distribution that is:</p>
-<ul>
-<li>Symmetric around its mean<br>
-</li>
-<li>Bell-shaped<br>
-</li>
-<li>Fully described by <strong>two parameters</strong>
-<ul>
-<li>Mean <span class="math inline">\(\mu\)</span><br>
-</li>
-<li>Variance <span class="math inline">\(\sigma^2\)</span></li>
-</ul></li>
-</ul>
-<p><strong>It is denoted as:</strong></p>
-<p><span class="math display">\[
-X \sim \mathcal{N}(\mu, \sigma^2)
-\]</span></p>
-<div id="acd0a49e" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="7">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="session04_files/figure-html/cell-8-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="598" height="377"></p>
-</figure>
-</div>
-</div>
-</div>
-<section id="probability-density-function" class="level3">
-<h3 class="anchored" data-anchor-id="probability-density-function">Probability Density Function</h3>
-<p><span class="math display">\[
-f(x) = \frac{1}{\sigma \sqrt{2\pi}} \exp\!\left( -\,\frac{(x - \mu)^2}{2\sigma^2} \right)
-\]</span></p>
-<ul>
-<li><span class="math inline">\(f(x)\)</span> gives the probability density at value <span class="math inline">\(x\)</span>. It describes how concentrated the distribution is around that point.</li>
-<li><span class="math inline">\(\mu\)</span> is the mean.<br>
-</li>
-<li><span class="math inline">\(\sigma\)</span> is the standard deviation.
-<ul>
-<li>small <span class="math inline">\(\sigma\)</span> makes the curve narrow and tall,<br>
-</li>
-<li>large <span class="math inline">\(\sigma\)</span> makes it wide and flat.</li>
-</ul></li>
-</ul>
-<p>The term <span class="math inline">\(\frac{1}{\sigma \sqrt{2\pi}}\)</span> ensures that the total area under the curve equals <strong>1</strong>, as required for any probability distribution.</p>
-</section>
-<section id="expecteed-value" class="level3">
-<h3 class="anchored" data-anchor-id="expecteed-value">Expecteed Value</h3>
-<p>For a normal random variable <span class="math inline">\(X \sim \mathcal{N}(\mu, \sigma^2)\)</span>:</p>
-<p><span class="math display">\[
-E[X] = \mu
-\]</span></p>
-<div class="callout callout-style-default callout-tip callout-titled" title="Business Interpretation">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Business Interpretation
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The expected value represents the <strong>typical</strong> or <strong>average</strong> outcome.</p>
-<p><strong>Examples:</strong></p>
-<ul>
-<li>Average customer height<br>
-</li>
-<li>Average daily revenue<br>
-</li>
-<li>Average delivery time</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="variance-of-the-normal-distribution" class="level3">
-<h3 class="anchored" data-anchor-id="variance-of-the-normal-distribution">Variance of the Normal Distribution</h3>
-<p>For a normal random variable:</p>
-<p><span class="math display">\[
-Var(X) = \sigma^2
-\]</span></p>
-<div class="callout callout-style-default callout-tip callout-titled" title="Business Interpretation">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Business Interpretation
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Variance controls <strong>spread</strong>:</p>
-<ul>
-<li>Small <span class="math inline">\(\sigma^2\)</span> → values tightly clustered around the mean<br>
-</li>
-<li>Large <span class="math inline">\(\sigma^2\)</span> → values widely spread and more uncertain</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="two-normal-distributions" class="level3">
-<h3 class="anchored" data-anchor-id="two-normal-distributions">Two Normal Distributions</h3>
-<div id="708fbf59" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="8">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="session04_files/figure-html/cell-9-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="1337" height="374"></p>
-</figure>
-</div>
-</div>
-</div>
-<!--  -->
-</section>
-<section id="spreadsheet-demostration" class="level3">
-<h3 class="anchored" data-anchor-id="spreadsheet-demostration">Spreadsheet Demostration</h3>
+<section id="agenda" class="level2">
+<h2 class="anchored" data-anchor-id="agenda">Agenda</h2>
 <ol type="1">
-<li><strong>Generation:</strong> <code>=NORM.INV(RAND(),170,8)</code></li>
-<li><strong>Mean:</strong> <code>=AVERAGE(range)</code></li>
-<li><strong>Standard Deviation:</strong> <code>=STDEV.P(range)</code></li>
-<li><strong>Variance:</strong> <code>=VAR.P(range)</code></li>
-<li><strong>PDF:</strong> <code>=NORM.DIST(x, mean, std, FALSE)</code></li>
-<li><strong>Cumulative Probability CDF:</strong> <code>=NORM.DIST(x, mean, std, TRUE)</code></li>
+<li>Z-scores and the empirical rule</li>
+<li>Percentiles, quartiles, and outliers</li>
+<li>Covariance and correlation</li>
+<li>Correlation versus causation</li>
 </ol>
+</section>
+<section id="standardized-position" class="level2">
+<h2 class="anchored" data-anchor-id="standardized-position">Standardized Position</h2>
+<section id="z-score" class="level3">
+<h3 class="anchored" data-anchor-id="z-score">Z-score</h3>
+<p>Number of standard deviations that particular value is farther from the mean of its population or sample:</p>
+<p><strong>Population:</strong></p>
+<p><span class="math display">\[
+z = \frac{x - \mu}{\sigma}
+\]</span></p>
+<p><strong>Sample:</strong></p>
+<p><span class="math display">\[
+z = \frac{x - \bar{x}}{s}
+\]</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">=STANDARDIZE</span><span class="er">(</span><span class="ex">x,</span> mean, standard_deviation<span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Suppose we have:</strong></p>
+<ul>
+<li><code>x = 540</code></li>
+<li><code>mean = 776.3</code></li>
+<li><code>standard deviation = 385.1</code></li>
+</ul>
+<p><span class="math display">\[
+z=\frac{540-776.3}{385.1}=-0.61
+\]</span></p>
+<p>The value lies 0.61 standard deviations <strong>below</strong> the mean.</p>
+<p>If a data point has a <code>z-score of 0</code>, that means it lies exactly at the mean. If a data point has a positive score (<code>z-score &gt; 0</code>), that means it lies above the mean. If a data point has negative score (<code>z-score&lt;0</code>), that means it lies below the mean.</p>
+<hr>
+<p><strong>Rule of Thumb for identifying outliers:</strong> Values with z-scores above <code>+3</code> or below <code>-3</code> deserve a closer look as possible outliers.</p>
+<div class="callout callout-style-default callout-caution callout-titled" title="Limits of the ±3 rule">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Limits of the ±3 rule
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>It works best for large, roughly bell-shaped datasets.</li>
+<li>In small samples it can fail completely. With <code>n = 10</code>, no value can have a z-score above about <code>2.85</code>, however extreme it is.</li>
+<li>For small or skewed data, use a boxplot and the IQR rule below.</li>
+<li>An outlier is a reason to <strong>investigate</strong>, not a reason to delete.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="empirical-rule" class="level3">
+<h3 class="anchored" data-anchor-id="empirical-rule">Empirical Rule</h3>
+<p>For a normally distributed variable with mean <span class="math inline">\(\mu\)</span> and standard deviation <span class="math inline">\(\sigma\)</span>, the empirical rule states:</p>
+<ol type="1">
+<li>Within <strong>1</strong> standard deviation <span class="math inline">\((\mu \pm 1\sigma)\)</span>: about <span class="math inline">\(68\%\)</span> of the data</li>
+<li>Within <strong>2</strong> standard deviations <span class="math inline">\((\mu \pm 2\sigma)\)</span>: about <span class="math inline">\(95\%\)</span> of the data</li>
+<li>Within <strong>3</strong> standard deviations <span class="math inline">\((\mu \pm 3\sigma)\)</span>: about <span class="math inline">\(99.7\%\)</span> of the data</li>
+</ol>
+<div id="0fe1ae58" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session04_files/figure-html/cell-3-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="1145" height="374"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="examples" class="level4">
+<h4 class="anchored" data-anchor-id="examples">Examples</h4>
+<section id="daily-steps-on-fitness-trackers" class="level5">
+<h5 class="anchored" data-anchor-id="daily-steps-on-fitness-trackers">Daily Steps on Fitness Trackers</h5>
+<p>Daily step counts for a person over several months often form a normal-like distribution.</p>
+<p><strong>Assuming:</strong></p>
+<ul>
+<li>Average steps per day: <span class="math inline">\(\mu = 8{,}000\)</span><br>
+</li>
+<li>Standard deviation: <span class="math inline">\(\sigma = 1{,}500\)</span></li>
+</ul>
+<p><strong>Then:</strong></p>
+<ul>
+<li><strong>68%</strong> of days fall within: <span class="math inline">\([6500,\ 9500]\)</span></li>
+<li><strong>95%</strong> of days fall within: <span class="math inline">\([5000,\ 11000]\)</span></li>
+<li><strong>99.7%</strong> of days fall within: <span class="math inline">\([3500,\ 12500]\)</span></li>
+</ul>
+<p>Fitness coaches use this rule to identify <code>unusually inactive</code> or <code>exceptionally active</code> days.</p>
+</section>
+<section id="sat-gre-university-exam-scores" class="level5">
+<h5 class="anchored" data-anchor-id="sat-gre-university-exam-scores">SAT / GRE / University Exam Scores</h5>
+<p>Large standardized tests tend to be approximately normal.</p>
+<p>Suppose:</p>
+<ul>
+<li>Mean SAT Math score: <span class="math inline">\(\mu = 520\)</span><br>
+</li>
+<li>Standard deviation: <span class="math inline">\(\sigma = 100\)</span></li>
+</ul>
+<p>Then:</p>
+<ul>
+<li><strong>68%</strong> score between: <span class="math inline">\(520 \pm 100 = [420,\ 620]\)</span></li>
+<li><strong>95%</strong> score between: <span class="math inline">\(520 \pm 200 = [320,\ 720]\)</span></li>
+<li><strong>99.7%</strong> score between: <span class="math inline">\(520 \pm 300 = [220,\ 820]\)</span></li>
+</ul>
+<p>SAT Math scores stop at 800, so the upper limit of 820 is impossible. This is a good reminder that the Normal distribution is an <strong>approximation</strong>.</p>
+<p>Admissions departments use this distribution to benchmark <code>typical</code>, <code>strong</code>, or <code>exceptional</code> performance.</p>
+<hr>
+</section>
+<section id="summarized-examples" class="level5">
+<h5 class="anchored" data-anchor-id="summarized-examples">Summarized Examples</h5>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 14%">
+<col style="width: 11%">
+<col style="width: 17%">
+<col style="width: 18%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Mean (<span class="math inline">\(\mu\)</span>)</th>
+<th>Std (<span class="math inline">\(\sigma\)</span>)</th>
+<th>68% Range</th>
+<th>95% Range</th>
+<th>99.7% Range</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Body Temperature (°C)</td>
+<td>37°C</td>
+<td>0.3°C</td>
+<td>36.7–37.3°C</td>
+<td>36.4–37.6°C</td>
+<td>36.1–37.9°C</td>
+</tr>
+<tr class="even">
+<td>SAT Math Score</td>
+<td>520</td>
+<td>100</td>
+<td>420–620</td>
+<td>320–720</td>
+<td>220–820</td>
+</tr>
+<tr class="odd">
+<td>Steps per Day</td>
+<td>8000</td>
+<td>1500</td>
+<td>6500–9500</td>
+<td>5000–11000</td>
+<td>3500–12500</td>
+</tr>
+<tr class="even">
+<td>Rod Length (mm)</td>
+<td>100</td>
+<td>2</td>
+<td>98–102</td>
+<td>96–104</td>
+<td>94–106</td>
+</tr>
+<tr class="odd">
+<td>Reaction Time (sec)</td>
+<td>0.25</td>
+<td>0.04</td>
+<td>0.21–0.29</td>
+<td>0.17–0.33</td>
+<td>0.13–0.37</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<section id="relative-positions-percentile" class="level2">
+<h2 class="anchored" data-anchor-id="relative-positions-percentile">Relative Positions | Percentile</h2>
+<p>Percentiles help us describe where a particular value lies within the distribution of a dataset.</p>
+<ul>
+<li><strong>Percentile</strong>: an approximate measure of the percentage of values in the dataset that fall <em>below</em> a given value.</li>
+<li>The <strong><span class="math inline">\(p\)</span>-th percentile</strong> is a value with about <span class="math inline">\(p\)</span> percent of the observations at or below it.</li>
+<li>Do <strong>not</strong> confuse <em>percentages</em> and <em>percentiles</em> — they describe different concepts.</li>
+<li>The <strong>median</strong> is the <strong>50th percentile</strong>, because half of the values lie below it.</li>
+</ul>
+<p><span class="math display">\[
+i = \frac{p}{100}(n)
+\]</span></p>
+<p>Where:</p>
+<ul>
+<li><span class="math inline">\(p\)</span> = the desired percentile<br>
+</li>
+<li><span class="math inline">\(n\)</span> = the total number of observations<br>
+</li>
+<li><span class="math inline">\(i\)</span> = the index (position) of the percentile in the ordered dataset</li>
+</ul>
+<p><em>Interpreting the Index <span class="math inline">\(i\)</span></em></p>
+<ul>
+<li>If <span class="math inline">\(i\)</span> is <em>not</em> a whole number, round <span class="math inline">\(i\)</span> <strong>up</strong> to the next whole number: The value at that position is the percentile.</li>
+<li>If <span class="math inline">\(i\)</span> <em>is</em> a whole number, the percentile is the <strong>midpoint</strong> between the value at position <span class="math inline">\(i\)</span> and the value at position <span class="math inline">\(i + 1\)</span>.</li>
+</ul>
+<p>In this example, we will calculate several percentiles using the index formula:</p>
+<p><span class="math display">\[
+i = \frac{p}{100}(n)
+\]</span></p>
+<section id="percentile-rank" class="level3">
+<h3 class="anchored" data-anchor-id="percentile-rank">Percentile Rank</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Score</th>
+<th>Name</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lori</td>
+<td>726</td>
+<td>Marc</td>
+<td>690</td>
+</tr>
+<tr class="even">
+<td>Chris</td>
+<td>643</td>
+<td>Kendra</td>
+<td>747</td>
+</tr>
+<tr class="odd">
+<td><strong>John</strong></td>
+<td><strong>777</strong></td>
+<td>Peter</td>
+<td>618</td>
+</tr>
+<tr class="even">
+<td>Sam</td>
+<td>695</td>
+<td>Jordan</td>
+<td>701</td>
+</tr>
+<tr class="odd">
+<td>Katie</td>
+<td>796</td>
+<td>Teresa</td>
+<td>660</td>
+</tr>
+<tr class="even">
+<td>Carole</td>
+<td>743</td>
+<td>David</td>
+<td>716</td>
+</tr>
+<tr class="odd">
+<td>Irina</td>
+<td>642</td>
+<td>Gia</td>
+<td>742</td>
+</tr>
+<tr class="even">
+<td>Lisa</td>
+<td>819</td>
+<td>Ryan</td>
+<td>682</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><span class="math display">\[ \text{Percentile Rank} = \frac{\text{Number of values below x}+0.5}{\text{Total number of values}} \times 100 \]</span></p>
+<p>There are <strong>13</strong> scores below John. Only Katie (796) and Lisa (819) scored higher.</p>
+<p><span class="math display">\[\frac{13 + 0.5}{16} \times 100 = 84.4\]</span></p>
+<p>Thus, <strong>John is at approximately the 84th percentile.</strong> He scored higher than 13 of the 16 people, or about <strong>81%</strong> of the group. The two numbers differ slightly because the percentile rank counts John himself as half below and half above.</p>
+<hr>
+<p>Suppose we have the following ordered dataset of <span class="math inline">\(n = 12\)</span> values:</p>
+<p>2, 4, 5, 7, 8, 9, 10, 12, 14, 15, 18, 21</p>
+<p>We will try find:</p>
+<ul>
+<li>the 25th percentile (<span class="math inline">\(P_{25}\)</span>)</li>
+<li>the 50th percentile (<span class="math inline">\(P_{50}\)</span>, the median)</li>
+<li>the 75th percentile (<span class="math inline">\(P_{75}\)</span>)</li>
+</ul>
+<hr>
+</section>
+<section id="finding-the-25th-percentile-p_25" class="level3">
+<h3 class="anchored" data-anchor-id="finding-the-25th-percentile-p_25">Finding the 25th Percentile (<span class="math inline">\(P_{25}\)</span>)</h3>
+<p><strong>Step 1:</strong> Compute the index</p>
+<p><span class="math display">\[
+i = \frac{25}{100}(12) = 3
+\]</span></p>
+<p><strong>Step 2:</strong> Since <span class="math inline">\(i = 3\)</span> is a whole number, we take the midpoint between the 3rd and 4th values.</p>
+<ul>
+<li><em>3rd</em> value = 5<br>
+</li>
+<li><em>4th</em> value = 7</li>
+</ul>
+<p>Thus, <span class="math display">\[
+P_{25} = \frac{5 + 7}{2} = 6
+\]</span></p>
+<hr>
+</section>
+<section id="finding-the-50th-percentile-p_50-the-median" class="level3">
+<h3 class="anchored" data-anchor-id="finding-the-50th-percentile-p_50-the-median">Finding the 50th Percentile (<span class="math inline">\(P_{50}\)</span>), the Median</h3>
+<p><strong>Step 1:</strong> Compute the index<br>
+<span class="math display">\[
+i = \frac{50}{100}(12) = 6
+\]</span></p>
+<p><strong>Step 2:</strong> Index is a whole number → midpoint between 6th and 7th values.</p>
+<ul>
+<li><em>6th</em> value = 9<br>
+</li>
+<li><em>7th</em> value = 10</li>
+</ul>
+<p>Thus, <span class="math display">\[
+P_{50} = \frac{9 + 10}{2} = 9.5
+\]</span></p>
+<hr>
+</section>
+<section id="finding-the-75th-percentile-p_75" class="level3">
+<h3 class="anchored" data-anchor-id="finding-the-75th-percentile-p_75">Finding the 75th Percentile (<span class="math inline">\(P_{75}\)</span>)</h3>
+<p><strong>Step 1:</strong> Compute the index</p>
+<p><span class="math display">\[
+i = \frac{75}{100}(12) = 9
+\]</span></p>
+<p><strong>Step 2:</strong> Whole number → midpoint between 9th and 10th values.</p>
+<ul>
+<li>9th value = 14<br>
+</li>
+<li>10th value = 15</li>
+</ul>
+<p>Thus:</p>
+<p><span class="math display">\[
+P_{75} = \frac{14 + 15}{2} = 14.5
+\]</span></p>
+<hr>
+</section>
+<section id="summary" class="level3">
+<h3 class="anchored" data-anchor-id="summary">Summary</h3>
+<ul>
+<li><span class="math inline">\(P_{25} = 6\)</span><br>
+</li>
+<li><span class="math inline">\(P_{50} = 9.5\)</span><br>
+</li>
+<li><span class="math inline">\(P_{75} = 14.5\)</span></li>
+</ul>
+<p>Percentiles locate values relative to the distribution and help us describe how data spreads.</p>
+</section>
+<section id="quartiles" class="level3">
+<h3 class="anchored" data-anchor-id="quartiles">Quartiles</h3>
+<p>Quartiles divide the data into four equal parts. They are special percentiles:</p>
+<ul>
+<li><strong>1st quartile (<span class="math inline">\(Q_1\)</span>)</strong> = 25th percentile<br>
+</li>
+<li><strong>2nd quartile (<span class="math inline">\(Q_2\)</span>)</strong> = 50th percentile (median)<br>
+</li>
+<li><strong>3rd quartile (<span class="math inline">\(Q_3\)</span>)</strong> = 75th percentile</li>
+</ul>
+<hr>
+<p>The <strong>Interquartile Range (IQR)</strong> measures the spread of the middle 50% of the data:</p>
+<p><span class="math display">\[
+\text{IQR} = Q_3 - Q_1
+\]</span></p>
+<hr>
+<section id="boxplot-example" class="level4">
+<h4 class="anchored" data-anchor-id="boxplot-example">Boxplot Example</h4>
+<div id="e1e032ec" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session04_files/figure-html/cell-4-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="524" height="358"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="example-dataset" class="level4">
+<h4 class="anchored" data-anchor-id="example-dataset">Example Dataset</h4>
+<p>Consider the following ordered dataset with <strong>12</strong> data points:</p>
+<p>2, 4, 5, 7, 8, 9, 10, 12, 14, 15, 18, 21</p>
+<hr>
+</section>
+<section id="step-1-find-the-median-q_2" class="level4">
+<h4 class="anchored" data-anchor-id="step-1-find-the-median-q_2">Step 1: Find the Median (<span class="math inline">\(Q_2\)</span>)</h4>
+<p>Because <span class="math inline">\(n = 12\)</span> is even:</p>
+<ul>
+<li>6th value = 9<br>
+</li>
+<li>7th value = 10</li>
+</ul>
+<p><span class="math display">\[
+Q_2 = \frac{9 + 10}{2} = 9.5
+\]</span></p>
+<hr>
+</section>
+<section id="step-2-find-q_1-25th-percentile" class="level4">
+<h4 class="anchored" data-anchor-id="step-2-find-q_1-25th-percentile">Step 2: Find <span class="math inline">\(Q_1\)</span> (25th percentile)</h4>
+<p><span class="math inline">\(Q_1\)</span> is the median of the <strong>lower half</strong>:</p>
+<p><strong>Lower half:</strong> 2, 4, 5, 7, 8, 9</p>
+<p>Median of lower half:</p>
+<ul>
+<li>3rd value = 5<br>
+</li>
+<li>4th value = 7</li>
+</ul>
+<p><span class="math display">\[
+Q_1 = \frac{5 + 7}{2} = 6
+\]</span></p>
+<hr>
+</section>
+<section id="step-3-find-q_3-75th-percentile" class="level4">
+<h4 class="anchored" data-anchor-id="step-3-find-q_3-75th-percentile">Step 3: Find <span class="math inline">\(Q_3\)</span> (75th percentile)</h4>
+<p><span class="math inline">\(Q_3\)</span> is the median of the <strong>upper half</strong>:</p>
+<p><strong>Upper half:</strong> 10, 12, 14, 15, 18, 21</p>
+<p><strong>Median of upper half:</strong></p>
+<ul>
+<li>3rd value = 14<br>
+</li>
+<li>4th value = 15</li>
+</ul>
+<p><span class="math display">\[
+Q_3 = \frac{14 + 15}{2} = 14.5
+\]</span></p>
+<hr>
+</section>
+</section>
+<section id="step-4-compute-the-iqr" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-compute-the-iqr">Step 4: Compute the IQR</h3>
+<p><span class="math display">\[
+\text{IQR} = Q_3 - Q_1 = 14.5 - 6 = 8.5
+\]</span></p>
+<hr>
+<section id="summary-of-quartiles" class="level4">
+<h4 class="anchored" data-anchor-id="summary-of-quartiles">Summary of Quartiles</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quartile</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(Q_1\)</span></td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(Q_2\)</span></td>
+<td>9.5</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(Q_3\)</span></td>
+<td>14.5</td>
+</tr>
+<tr class="even">
+<td>IQR</td>
+<td>8.5</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled" title="Why does my software give a different answer?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does my software give a different answer?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>There are several accepted ways to calculate quartiles. For this dataset, <code>QUARTILE.INC</code> in a spreadsheet and the default in Python both give <span class="math inline">\(Q_1 = 6.5\)</span> and <span class="math inline">\(Q_3 = 14.25\)</span>. Neither is wrong. State your method and use it consistently.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="the-iqr-rule-for-outliers" class="level3">
+<h3 class="anchored" data-anchor-id="the-iqr-rule-for-outliers">The IQR Rule for Outliers</h3>
+<p>A value is a possible outlier if it lies below <span class="math inline">\(Q_1 - 1.5 \times IQR\)</span> or above <span class="math inline">\(Q_3 + 1.5 \times IQR\)</span>.</p>
+<p><span class="math display">\[
+6 - 1.5(8.5) = -6.75
+\qquad
+14.5 + 1.5(8.5) = 27.25
+\]</span></p>
+<p>All twelve values lie inside these limits, so the boxplot shows no outliers.</p>
+</section>
+<section id="class-exercise-percentiles" class="level3">
+<h3 class="anchored" data-anchor-id="class-exercise-percentiles">Class Exercise: Percentiles</h3>
+<p>We are given the populations (in millions) of 12 U.S. cities.<br>
+We will:</p>
+<ul>
+<li>Calculate the <strong>60th percentile</strong> of the population data<br>
+</li>
+<li>Find the <strong>percentile rank</strong> of the population of <strong>Dallas (1.20 million)</strong></li>
+</ul>
+<hr>
+<section id="data-table" class="level4">
+<h4 class="anchored" data-anchor-id="data-table">Data Table</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>City</th>
+<th>Population (millions)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>New York, NY</td>
+<td>8.18</td>
+</tr>
+<tr class="even">
+<td>Los Angeles, CA</td>
+<td>3.79</td>
+</tr>
+<tr class="odd">
+<td>Chicago, IL</td>
+<td>2.70</td>
+</tr>
+<tr class="even">
+<td>Houston, TX</td>
+<td>2.10</td>
+</tr>
+<tr class="odd">
+<td>Philadelphia, PA</td>
+<td>1.53</td>
+</tr>
+<tr class="even">
+<td>Phoenix, AZ</td>
+<td>1.45</td>
+</tr>
+<tr class="odd">
+<td>San Antonio, TX</td>
+<td>1.33</td>
+</tr>
+<tr class="even">
+<td>San Diego, CA</td>
+<td>1.31</td>
+</tr>
+<tr class="odd">
+<td><strong>Dallas, TX</strong></td>
+<td><strong>1.20</strong></td>
+</tr>
+<tr class="even">
+<td>San Jose, CA</td>
+<td>0.95</td>
+</tr>
+<tr class="odd">
+<td>Jacksonville, FL</td>
+<td>0.82</td>
+</tr>
+<tr class="even">
+<td>Indianapolis, IN</td>
+<td>0.82</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="measures-of-association" class="level2">
+<h2 class="anchored" data-anchor-id="measures-of-association">Measures of Association</h2>
+<p><strong>So far we were working on <code>one-dimensional</code> data.</strong></p>
+<p>In statistics, measures of association are numerical indices that quantify the strength and sometimes direction of a relationship between <strong>two</strong> or <strong>more variables</strong>. They help you understand how <strong>strongly variables are related</strong> (not necessarily causally), and the appropriate measure depends on the type of data (continuous, ordinal, categorical, binary, etc.)</p>
+<p>In the scope of bootcamp we are going to concentrate on two measures:</p>
+<ol type="1">
+<li>Covariance</li>
+<li>Correlation</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Covariance and correlation work for <strong>numerical</strong> variables. Relationships between two categorical variables need other tools, such as the chi-square test, which is outside this module.</p>
+</div>
+</div>
+<section id="covariance" class="level3">
+<h3 class="anchored" data-anchor-id="covariance">Covariance</h3>
+<ul>
+<li>Covariance describes the <strong>direction</strong> of the linear relationship between two variables.<br>
+</li>
+<li>A <strong>positive covariance</strong> means the variables tend to increase together.<br>
+</li>
+<li>A <strong>negative covariance</strong> means one variable increases as the other decreases.<br>
+</li>
+<li>The <strong>magnitude</strong> of covariance does <em>not</em> indicate the strength of association.<br>
+</li>
+<li>Therefore, covariance is useful for describing <strong>direction</strong>, but not <strong>strength</strong>.</li>
+</ul>
+<p><span class="math display">\[
+s_{xy} =
+\frac{
+\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})
+}{
+n -1
+}
+\]</span></p>
+<p><strong>Where:</strong></p>
+<ul>
+<li><span class="math inline">\(x_i\)</span>, <span class="math inline">\(y_i\)</span> are paired observations<br>
+</li>
+<li><span class="math inline">\(\bar{x}\)</span> = mean of the <span class="math inline">\(x\)</span> values<br>
+</li>
+<li><span class="math inline">\(\bar{y}\)</span> = mean of the <span class="math inline">\(y\)</span> values<br>
+</li>
+<li><span class="math inline">\(n\)</span> = sample size</li>
+</ul>
+<p>Covariance uses the product of deviations to identify whether<br>
+<span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> move in the <strong>same direction</strong> (positive) or <strong>opposite directions</strong> (negative).</p>
+</section>
+<section id="correlation" class="level3">
+<h3 class="anchored" data-anchor-id="correlation">Correlation</h3>
+<p>Correlation standardizes covariance so that it always falls between <strong>–1.0</strong> and <strong>+1.0</strong>. It tells us both the <strong>direction</strong> and <strong>strength</strong> of a linear relationship between two variables.</p>
+<p><span class="math display">\[
+r_{xy} = \frac{s_{xy}}{s_x s_y}
+\]</span></p>
+<p>Example:</p>
+<p><span class="math display">\[
+r_{xy}
+= \frac{12.8}{(1.79)(7.77)}
+= 0.920
+\]</span></p>
+<ul>
+<li>The values of <span class="math inline">\(r_{xy}\)</span> range from <strong>–1.0</strong> to <strong>+1.0</strong>.<br>
+</li>
+<li>When <span class="math inline">\(r_{xy}\)</span> is <strong>positive</strong>, the linear relationship between <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> is positive:<br>
+as <span class="math inline">\(x\)</span> increases, <span class="math inline">\(y\)</span> tends to increase.<br>
+</li>
+<li>When <span class="math inline">\(r_{xy}\)</span> is <strong>negative</strong>, the linear relationship between <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> is negative:<br>
+as <span class="math inline">\(x\)</span> increases, <span class="math inline">\(y\)</span> tends to decrease.<br>
+</li>
+<li>When <span class="math inline">\(r_{xy} = 0\)</span>, there is <strong>no linear relationship</strong> between the variables.</li>
+</ul>
+<p>A value of <strong><span class="math inline">\(r_{xy} = 0.920\)</span></strong> indicates a <strong>strong positive linear relationship</strong>.</p>
+</section>
+<section id="hours-of-study-vs-exam-grade" class="level3">
+<h3 class="anchored" data-anchor-id="hours-of-study-vs-exam-grade">Hours of Study vs Exam Grade</h3>
+<p>Let’s calculate both <code>correlation</code> and <code>covariance</code> between <code>Hours of Study</code> and <code>Exam Grade</code> step by step.</p>
+<p>The table below shows the number of hours each student studied and their corresponding exam grade.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Student</th>
+<th>Hours of Study</th>
+<th>Exam Grade</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>3</td>
+<td>86</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>7</td>
+<td>98</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>5</td>
+<td>92</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>4</td>
+<td>83</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>3</td>
+<td>78</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>2</td>
+<td>79</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<div id="0f745e75" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session04_files/figure-html/cell-5-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="524" height="451"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="covariance-and-correlation-full-manual-calculations" class="level4">
+<h4 class="anchored" data-anchor-id="covariance-and-correlation-full-manual-calculations">Covariance and Correlation: Full Manual Calculations</h4>
+<p><strong>We use the dataset:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Student</th>
+<th>Hours (<span class="math inline">\(x_i\)</span>)</th>
+<th>Grade (<span class="math inline">\(y_i\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>3</td>
+<td>86</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>7</td>
+<td>98</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>5</td>
+<td>92</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>4</td>
+<td>83</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>3</td>
+<td>78</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>2</td>
+<td>79</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Number of observations:</strong></p>
+<p><span class="math display">\[ n = 6 \]</span></p>
+<hr>
+</section>
+<section id="step-1-compute-the-means" class="level4">
+<h4 class="anchored" data-anchor-id="step-1-compute-the-means">Step 1: Compute the Means</h4>
+<p><strong>Hours:</strong></p>
+<p><span class="math display">\[ \bar{x} = \frac{3 + 7 + 5 + 4 + 3 + 2}{6} = \frac{24}{6} = 4 \]</span></p>
+<p><strong>Grades:</strong></p>
+<p><span class="math display">\[ \bar{y} = \frac{86 + 98 + 92 + 83 + 78 + 79}{6} = \frac{516}{6} = 86 \]</span></p>
+<hr>
+</section>
+<section id="step-2-covariance-table" class="level4">
+<h4 class="anchored" data-anchor-id="step-2-covariance-table">Step 2: Covariance Table</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><span class="math inline">\(x_i\)</span></th>
+<th><span class="math inline">\(y_i\)</span></th>
+<th><span class="math inline">\(x_i - \bar{x}\)</span></th>
+<th><span class="math inline">\(y_i - \bar{y}\)</span></th>
+<th><span class="math inline">\((x_i - \bar{x})(y_i - \bar{y})\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>86</td>
+<td>-1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>98</td>
+<td>3</td>
+<td>12</td>
+<td>36</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>92</td>
+<td>1</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>83</td>
+<td>0</td>
+<td>-3</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>78</td>
+<td>-1</td>
+<td>-8</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>79</td>
+<td>-2</td>
+<td>-7</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td><strong>Sum</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>64</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="step-3-sample-covariance" class="level4">
+<h4 class="anchored" data-anchor-id="step-3-sample-covariance">Step 3: Sample Covariance</h4>
+<p><strong>Formula:</strong></p>
+<p><span class="math display">\[
+s_{xy} = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{n - 1}
+\]</span></p>
+<p><strong>Plug in values:</strong></p>
+<p><span class="math display">\[
+s_{xy} = \frac{64}{6 - 1} = \frac{64}{5} = 12.8
+\]</span></p>
+<hr>
+</section>
+<section id="step-4-compute-standard-deviations" class="level4">
+<h4 class="anchored" data-anchor-id="step-4-compute-standard-deviations">Step 4: Compute Standard Deviations</h4>
+<p>Hours (<span class="math inline">\(x\)</span>):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(x_i\)</span></th>
+<th><span class="math inline">\(x_i - \bar{x}\)</span></th>
+<th><span class="math inline">\((x_i - \bar{x})^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>-1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>3</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>-1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>-2</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td><strong>Sum</strong></td>
+<td></td>
+<td><strong>16</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Variance:</strong></p>
+<p><span class="math display">\[
+s_x^2 = \frac{16}{5} = 3.2
+\]</span></p>
+<p><strong>Std dev:</strong></p>
+<p><span class="math display">\[
+s_x = \sqrt{3.2} \approx 1.79
+\]</span></p>
+<hr>
+<p>Grades (<span class="math inline">\(y\)</span>):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(y_i\)</span></th>
+<th><span class="math inline">\(y_i - \bar{y}\)</span></th>
+<th><span class="math inline">\((y_i - \bar{y})^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>86</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>98</td>
+<td>12</td>
+<td>144</td>
+</tr>
+<tr class="odd">
+<td>92</td>
+<td>6</td>
+<td>36</td>
+</tr>
+<tr class="even">
+<td>83</td>
+<td>-3</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>78</td>
+<td>-8</td>
+<td>64</td>
+</tr>
+<tr class="even">
+<td>79</td>
+<td>-7</td>
+<td>49</td>
+</tr>
+<tr class="odd">
+<td><strong>Sum</strong></td>
+<td></td>
+<td><strong>302</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Variance:</strong></p>
+<p><span class="math display">\[
+s_y^2 = \frac{302}{5} = 60.4
+\]</span></p>
+<p><strong>Std dev:</strong></p>
+<p><span class="math display">\[
+s_y = \sqrt{60.4} \approx 7.77
+\]</span></p>
+<hr>
+</section>
+<section id="step-5-correlation" class="level4">
+<h4 class="anchored" data-anchor-id="step-5-correlation">Step 5: Correlation</h4>
+<p><span class="math display">\[
+r_{xy} = \frac{s_{xy}}{s_x s_y}
+\]</span></p>
+<p>Substitute:</p>
+<p><span class="math display">\[
+r_{xy} = \frac{12.8}{(1.79)(7.77)} = 0.9207
+\]</span></p>
+<p>This matches the Python result.</p>
+<hr>
+</section>
+<section id="final-values" class="level4">
+<h4 class="anchored" data-anchor-id="final-values">Final Values</h4>
+<ul>
+<li><strong>Covariance</strong>: <span class="math inline">\(s_{xy} = 12.8\)</span></li>
+<li><strong>Correlation</strong>: <span class="math inline">\(r_{xy} = 0.9207\)</span></li>
+</ul>
+<hr>
+</section>
+<section id="scatter-plot-with-values" class="level4">
+<h4 class="anchored" data-anchor-id="scatter-plot-with-values">Scatter Plot With Values</h4>
+<div id="98ba6959" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session04_files/figure-html/cell-6-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="697" height="525"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="correlation-graphically" class="level3">
+<h3 class="anchored" data-anchor-id="correlation-graphically">Correlation Graphically</h3>
+<p>The image below shows how different correlation values look</p>
+<p><code>r = 1, -1, 0.6, -0.4, 0</code></p>
+<div id="5e152d37" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session04_files/figure-html/cell-7-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="546" height="426"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="correlation-vs-causation" class="level3">
+<h3 class="anchored" data-anchor-id="correlation-vs-causation">Correlation VS Causation</h3>
+<p><strong>High correlation does not imply causation.</strong> A correlation between <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> can have several explanations:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Explanation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Causation</strong></td>
+<td><span class="math inline">\(x\)</span> really changes <span class="math inline">\(y\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>Reverse causality</strong></td>
+<td><span class="math inline">\(y\)</span> changes <span class="math inline">\(x\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>Confounding (common cause)</strong></td>
+<td>A third factor changes both</td>
+</tr>
+<tr class="even">
+<td><strong>Sample selection</strong></td>
+<td>The way data were chosen creates the pattern</td>
+</tr>
+<tr class="odd">
+<td><strong>Chance</strong></td>
+<td>The pattern is a coincidence, common in small samples</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The datasets below are small illustrations for teaching. Use them to practice reasoning, not as evidence about the real world.</p>
+</div>
+</div>
+<section id="the-ice-cream-and-drowning-season" class="level4">
+<h4 class="anchored" data-anchor-id="the-ice-cream-and-drowning-season">The Ice Cream and Drowning Season</h4>
+<ul>
+<li>Every summer, ice cream sales <strong>rise sharply.</strong></li>
+<li>Every summer, drowning incidents also <strong>rise sharply.</strong></li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled" title="Reality">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Reality
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Both are driven by a third factor <span class="math inline">\(\rightarrow\)</span> hot weather.</p>
+<p>People buy more ice cream, and people also go swimming more. Swimming increases exposure to drowning risk.</p>
+<p><span class="math display">\[\downarrow\]</span></p>
+<p><strong>The common cause was hot weather</strong></p>
+</div>
+</div>
+<div id="4544fe98" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session04_files/figure-html/cell-8-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="648" height="451"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Reference:</strong> <code>Tyler Vigen. Spurious Correlations. Hachette Books, 2015.</code></p>
+</section>
+<section id="the-firefighters-and-fire-damage-pattern" class="level4">
+<h4 class="anchored" data-anchor-id="the-firefighters-and-fire-damage-pattern">The Firefighters and Fire Damage Pattern</h4>
+<ul>
+<li>Large fires attract <strong>more firefighters</strong>.<br>
+</li>
+<li>Large fires also cause <strong>more property damage</strong>.</li>
+</ul>
+<p>The two lines rise together almost perfectly.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Reality">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Reality
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Fire size is the true driver. Bigger fires require more firefighters <strong>and</strong> naturally cause more damage.<br>
+</li>
+<li>Deploying more firefighters does <strong>not</strong> increase damage. This is <strong>confounding</strong>: one common cause, fire size, drives both.</li>
+</ul>
+<p><span class="math display">\[\downarrow\]</span></p>
+<p><strong>The common cause was fire severity</strong></p>
+</div>
+</div>
+<div id="e1812862" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session04_files/figure-html/cell-9-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="644" height="450"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Reference:</strong> <code>Gelman, Andrew &amp; Jennifer Hill. Data Analysis Using Regression and Multilevel/Hierarchical Models. Cambridge University Press, 2006.</code></p>
+<hr>
+</section>
+<section id="the-salary-and-coffee-consumption-illusion" class="level4">
+<h4 class="anchored" data-anchor-id="the-salary-and-coffee-consumption-illusion">The Salary and Coffee Consumption Illusion</h4>
+<ul>
+<li>Employees with higher salaries tend to drink <strong>more coffee</strong>.<br>
+</li>
+<li>The relationship appears almost linear.</li>
+</ul>
+<p>This may tempt someone to conclude that drinking more coffee leads to higher pay.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Reality">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Reality
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Senior employees have both <strong>higher salaries</strong> and <strong>stronger coffee habits</strong> due to culture, workload, and meeting routines.<br>
+</li>
+<li>Coffee does not <em>cause</em> higher salaries — job level does.</li>
+</ul>
+<p><span class="math display">\[\downarrow\]</span> The common cause was job seniority</p>
+</div>
+</div>
+<div id="56ee9035" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session04_files/figure-html/cell-10-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="577" height="451"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>References:</strong> <code>Davenport, Thomas H., and Jeanne Harris. Competing on Analytics. Harvard Business Press, 2007.</code></p>
+</section>
+<section id="the-shoe-size-and-reading-score-example" class="level4">
+<h4 class="anchored" data-anchor-id="the-shoe-size-and-reading-score-example">The Shoe Size and Reading Score Example</h4>
+<ul>
+<li>Children with larger shoe sizes show <strong>higher reading scores</strong>.<br>
+</li>
+<li>The scatterplot forms a convincing positive trend.</li>
+</ul>
+<p>At first glance, it seems like bigger feet lead to better reading ability.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Reality">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Reality
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Older children have both <strong>bigger shoes</strong> and <strong>higher reading ability</strong>.<br>
+</li>
+<li>Age is the confounding factor that explains the pattern.</li>
+</ul>
+<p><span class="math display">\[\downarrow\]</span></p>
+<p><strong>The common cause was age</strong></p>
+</div>
+</div>
+<div id="7fc76795" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session04_files/figure-html/cell-11-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="585" height="451"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Reference</strong> <code>Gravetter, Frederick &amp; Larry Wallnau. Statistics for the Behavioral Sciences. Cengage Learning.</code></p>
+</section>
+<section id="when-correlation-does-reflect-causation-smoking-and-lung-cancer" class="level4">
+<h4 class="anchored" data-anchor-id="when-correlation-does-reflect-causation-smoking-and-lung-cancer">When Correlation Does Reflect Causation: Smoking and Lung Cancer</h4>
+<ul>
+<li>Smoking rates show a steep rise across mid-20th century.</li>
+<li>Lung cancer incidence follows with a lag of several years.</li>
+</ul>
+<p>This trend appears across countries, genders, and time periods.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Reality">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Reality
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Smoking introduces carcinogenic compounds that mutate lung tissue.<br>
+</li>
+<li>The conclusion does not rest on one correlation. It is supported by many long-term studies, a dose–response pattern, and a known biological mechanism.</li>
+</ul>
+<p><span class="math display">\[\downarrow\]</span> <strong>The mechanism was carcinogenic exposure</strong></p>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="homework" class="level2">
+<h2 class="anchored" data-anchor-id="homework">Homework</h2>
+<p><strong>Part 1: Position.</strong> Ten customers spent the following amounts (thousand AMD):</p>
+<p><code>12, 15, 18, 20, 22, 25, 27, 30, 34, 90</code></p>
+<ol type="1">
+<li>Find <span class="math inline">\(Q_1\)</span>, the median, <span class="math inline">\(Q_3\)</span>, and the IQR with the method used in class.</li>
+<li>Is <code>90</code> an outlier by the IQR rule? Is it an outlier by the ±3 z-score rule? Explain why the two rules disagree.</li>
+</ol>
+<p><strong>Part 2: Association.</strong> A café records advertising spend and sales for five weeks (thousand AMD):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Week</th>
+<th style="text-align: right;">Advertising</th>
+<th style="text-align: right;">Sales</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">95</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">110</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">118</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">140</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">147</td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="1">
+<li>Draw a scatter plot and calculate the correlation with <code>=CORREL()</code>.</li>
+<li><strong>Decision memo (5–7 sentences):</strong> the owner says, “Advertising works. Let us double the budget.” Give two other explanations for the pattern, and suggest how the owner could find out which one is true.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="How this homework is marked (10 points)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How this homework is marked (10 points)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th style="text-align: right;">Points</th>
+<th>What full marks look like</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correct method</td>
+<td style="text-align: right;">3</td>
+<td>The right measure, model, or test, with working shown</td>
+</tr>
+<tr class="even">
+<td>Interpretation</td>
+<td style="text-align: right;">3</td>
+<td>The result is explained in plain language and in the units of the problem</td>
+</tr>
+<tr class="odd">
+<td>Assumptions and limits</td>
+<td style="text-align: right;">2</td>
+<td>At least one assumption or weakness is named and its effect explained</td>
+</tr>
+<tr class="even">
+<td>Recommendation</td>
+<td style="text-align: right;">2</td>
+<td>A clear business decision that follows from the evidence</td>
+</tr>
+</tbody>
+</table>
+<p>Spreadsheets are enough for every task. Python is not required.</p>
+</div>
+</div>
+</section>
+<section id="optional-chebyshevs-theorem" class="level2">
+<h2 class="anchored" data-anchor-id="optional-chebyshevs-theorem">Optional: Chebyshev’s Theorem</h2>
+<p>Chebyshev’s Theorem applies to <strong>any distribution</strong>, not only symmetric or bell-shaped ones.<br>
+It states that for any value of <span class="math inline">\((z &gt; 1)\)</span>, <strong>at least</strong> the following percentage of observations lie within<br>
+( z ) standard deviations of the mean:</p>
+<p><span class="math display">\[
+\left( 1 - \frac{1}{z^2} \right) \times 100
+\]</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 36%">
+<col style="width: 49%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Z-Score Band</th>
+<th>Chebyshev Minimum</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(|Z| &lt; 1.5\)</span></td>
+<td><span class="math inline">\(1 - \frac{1}{2.25} = 0.556 \rightarrow 55.6\%\)</span></td>
+<td>At least <span class="math inline">\(55.6\%\)</span> of data have z-scores between –1.5 and +1.5</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(|Z| &lt; 2\)</span></td>
+<td><span class="math inline">\(1 - \frac{1}{4} = 0.75 \rightarrow 75\%\)</span></td>
+<td>At least <span class="math inline">\(75\%\)</span> fall within –2 ≤ Z ≤ +2</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(|Z| &lt; 3\)</span></td>
+<td><span class="math inline">\(1 - \frac{1}{9} = 0.889 \rightarrow 88.9\%\)</span></td>
+<td>At least <span class="math inline">\(88.9\%\)</span> fall within –3 ≤ Z ≤ +3</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(|Z| &lt; 4\)</span></td>
+<td><span class="math inline">\(1 - \frac{1}{16} = 0.9375\rightarrow 93.75\%\)</span></td>
+<td>At least <span class="math inline">\(93.75\%\)</span> fall within –4 ≤ Z ≤ +4</td>
+</tr>
+</tbody>
+</table>
+<p>Suppose monthly customer spending is <strong>highly skewed</strong>, with a few customers making extremely large purchases.<br>
+Because the distribution is <em>not</em> normal, we cannot rely on the empirical rule — but Chebyshev’s theorem still applies when using <strong>z-scores</strong>.</p>
+<p><strong>We measure:</strong></p>
+<ul>
+<li>Mean spending: <span class="math inline">\(\mu = 120\)</span> USD<br>
+</li>
+<li>Standard deviation: <span class="math inline">\(\sigma = 90\)</span> USD</li>
+</ul>
+<p>We want to know <strong>what proportion of customers have z-scores between –2 and +2</strong>, i.e., fall within two standard deviations of the mean.</p>
+<p><strong>Using Chebyshev:</strong></p>
+<p><span class="math display">\[
+P(|Z| &lt; 2) \ge 1 - \frac{1}{4} = 0.75
+\]</span></p>
+<p>So <strong>at least 75%</strong> of customers must have z-scores:</p>
+<p><span class="math display">\[
+-2 \le Z \le 2
+\]</span></p>
+<p>This corresponds to spending between:</p>
+<p><span class="math display">\[
+x = \mu \pm 2\sigma = 120 \pm 180
+\]</span></p>
+<p><strong>Thus:</strong></p>
+<ul>
+<li><strong>Lower bound:</strong> 120 - 180 = -60 (interpreted as 0 in real life)<br>
+</li>
+<li><strong>Upper bound:</strong> 120 + 180 = 300</li>
+</ul>
+<p><strong>Meaning:</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1416,459 +2432,55 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Checkout the Normal Distribtion on practice <a href="https://docs.google.com/spreadsheets/d/1tJNjOvn8m393UluPVnIAT5W30NrreMnWx3Zhzkj6_WM/edit?usp=sharing">Distributions Spreadsheets</a></p>
+<p><strong>At least 75% of all customers spend between 0 and 300 USD</strong>, even though the distribution is highly skewed and unpredictable.</p>
 </div>
 </div>
-</section>
-<section id="standard-normal-distribution" class="level3">
-<h3 class="anchored" data-anchor-id="standard-normal-distribution">Standard Normal Distribution</h3>
-<p>The <strong>Standard Normal Distribution</strong> is a special case of the normal distribution where:</p>
-<p><span class="math display">\[
-\mu = 0 \quad \text{and} \quad \sigma = 1
-\]</span></p>
-<p><strong>It is denoted as:</strong></p>
-<p><span class="math display">\[
-Z \sim \mathcal{N}(0,1)
-\]</span></p>
-<p>Any normal random variable <span class="math inline">\(X \sim \mathcal{N}(\mu, \sigma^2)\)</span> can be transformed into a standard normal variable using <strong>standardization</strong>:</p>
-<p><span class="math display">\[
-Z = \frac{X - \mu}{\sigma}
-\]</span></p>
-<div class="callout callout-style-default callout-note callout-titled" title="Recall">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Recall
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Standardization allows us to:</strong></p>
-<ul>
-<li>Compare values measured on different scales<br>
-</li>
-<li>Compute probabilities using a single reference distribution<br>
-</li>
-<li>Interpret how many <strong>standard deviations</strong> a value is from the mean<br>
-</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="normal-vs-gaussian-distribution" class="level3">
-<h3 class="anchored" data-anchor-id="normal-vs-gaussian-distribution">Normal vs Gaussian Distribution</h3>
-<p>The <strong>Normal Distribution</strong> and the <strong>Gaussian Distribution</strong> are <strong>the same thing</strong>.</p>
-<p>They are two names for the <strong>same mathematical distribution</strong>.</p>
-<ul>
-<li><code>Gaussian</code> is the name used in mathematics and physics, after Carl Friedrich Gauss<br>
-</li>
-<li><code>Normal</code> is the name commonly used in statistics and data analytics</li>
-</ul>
-<p>Both refer to the distribution defined by the PDF:</p>
-<p><span class="math display">\[
-f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left( -\frac{(x-\mu)^2}{2\sigma^2} \right)
-\]</span></p>
-<p>They are <strong>completely interchangeable terms</strong>.</p>
+<section id="chebyshev-vs-empirical-rule" class="level3">
+<h3 class="anchored" data-anchor-id="chebyshev-vs-empirical-rule">Chebyshev vs Empirical Rule</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 43%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Goal</th>
+<th>Normal Data</th>
+<th>Any Data</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Want precise percentages (68–95–99.7)?</td>
+<td>Use z-scores + Empirical Rule</td>
+<td>Not valid</td>
+</tr>
+<tr class="even">
+<td>Want a minimum guarantee?</td>
+<td>Optional</td>
+<td><strong>Use z-scores + Chebyshev</strong></td>
+</tr>
+<tr class="odd">
+<td>Data is skewed or irregular?</td>
+<td>Not valid</td>
+<td><strong>Chebyshev works</strong></td>
+</tr>
+<tr class="even">
+<td>Distribution unknown?</td>
+<td>Not valid</td>
+<td><strong>Chebyshev works</strong></td>
+</tr>
+</tbody>
+</table>
 </section>
 </section>
-<section id="uniform-distribution" class="level2">
-<h2 class="anchored" data-anchor-id="uniform-distribution">Uniform Distribution</h2>
-<p>The <strong>Uniform Distribution</strong> models situations where <strong>all values within a range are equally likely</strong>.</p>
-<p><strong>There is:</strong></p>
+<section id="useful-materials" class="level2">
+<h2 class="anchored" data-anchor-id="useful-materials">Useful materials</h2>
 <ul>
-<li>No center<br>
-</li>
-<li>No peak<br>
-</li>
-<li>No value more likely than another</li>
+<li><a href="https://drive.google.com/file/d/1hpsygZCLHf0kV75Muy0Hn9xiS-AqPCZ9/view?usp=drive_link">Business Statistics 2</a> Chapter 3 and Chapter 4</li>
+<li><a href="https://public.tableau.com/app/profile/glowbyte.consulting/viz/ChartChooser_15550897459460/ChartChooser">Here</a></li>
 </ul>
-<p><strong>Imagine the following situations:</strong></p>
-<ul>
-<li>A random number generator picks a number between 0 and 1<br>
-</li>
-<li>A customer arrives at a store at a random time between 09:00 and 10:00<br>
-</li>
-<li>A system assigns users randomly to time slots between 0 and 30 minutes</li>
-</ul>
-<p><strong>In all these cases:</strong></p>
-<blockquote class="blockquote">
-<p>Every value in the interval is equally likely</p>
-</blockquote>
-<p><strong>Another example:</strong></p>
-<p>Imagine a telecom system that assigns a customer to one of several identical support bots <strong>randomly</strong>.<br>
-The system waits somewhere between <strong>0 and 10 seconds</strong> before routing the customer, and <strong>every value in that interval is equally likely</strong>.</p>
-<p>This kind of process has <strong>no preference</strong>:</p>
-<ul>
-<li>not more likely to assign earlier,</li>
-<li>not more likely to assign later.</li>
-</ul>
-<section id="definition" class="level3">
-<h3 class="anchored" data-anchor-id="definition">Definition</h3>
-<p>A <strong>Uniform Distribution</strong> on the interval <span class="math inline">\([a, b]\)</span> is denoted as:</p>
-<p><span class="math display">\[
-X \sim \text{Uniform}(a, b)
-\]</span></p>
-<p><strong>where:</strong></p>
-<ul>
-<li><span class="math inline">\(a\)</span> is the minimum possible value<br>
-</li>
-<li><span class="math inline">\(b\)</span> is the maximum possible value</li>
-</ul>
-</section>
-<section id="probability-density-function-pdf-1" class="level3">
-<h3 class="anchored" data-anchor-id="probability-density-function-pdf-1">Probability Density Function (PDF)</h3>
-<p>If <span class="math inline">\(X \sim U(a,b)\)</span>, then:</p>
-<p><span class="math display">\[
-f(x) = \frac{1}{b - a}, \quad a \le x \le b
-\]</span></p>
-<ul>
-<li><span class="math inline">\(f(x)=0\)</span> outside the interval</li>
-<li><span class="math inline">\([a,b]\)</span> is equally likely.</li>
-</ul>
-<p>Suppose we observe a sample <span class="math inline">\(x_1, x_2, \dots, x_n\)</span> from a uniform distribution <span class="math inline">\(U(a,b)\)</span>.<br>
-The likelihood of the parameters <span class="math inline">\((a,b)\)</span> given the data is:</p>
-<p><span class="math display">\[
-L(a,b \mid x_1,\dots,x_n)=\prod_{i=1}^n f(x_i)
-\]</span></p>
-<p>Because the PDF is constant inside the interval:</p>
-<ul>
-<li>If <strong>all</strong> observations lie in <span class="math inline">\([a,b]\)</span>:</li>
-</ul>
-<p><span class="math display">\[
-L(a,b \mid x_1,\dots,x_n)=\left(\frac{1}{b-a}\right)^n
-\]</span></p>
-<ul>
-<li>If <strong>any</strong> observation lies outside <span class="math inline">\([a,b]\)</span>:</li>
-</ul>
-<p><span class="math display">\[
-L(a,b \mid x_1,\dots,x_n)=0
-\]</span></p>
-<p>So uniform likelihood is simple: <strong>constant if all points are inside, zero otherwise.</strong></p>
-</section>
-<section id="visualizing-uniform-distribution" class="level3">
-<h3 class="anchored" data-anchor-id="visualizing-uniform-distribution">Visualizing Uniform Distribution</h3>
-<div id="4f0c6bac" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="9">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="session04_files/figure-html/cell-10-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="1337" height="374"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-important callout-titled" title="Important Interpretation">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Important Interpretation
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Because the PDF is flat:</strong></p>
-<ul>
-<li>No value inside <span class="math inline">\([a,b]\)</span> is more likely than another<br>
-</li>
-<li>Probability depends <strong>only on interval length</strong>, not position</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="expected-value-mean-1" class="level3">
-<h3 class="anchored" data-anchor-id="expected-value-mean-1">Expected Value (Mean)</h3>
-<p>For a uniform random variable <span class="math inline">\(X \sim \text{Uniform}(a,b)\)</span>:</p>
-<p><span class="math display">\[
-E[X] = \frac{a + b}{2}
-\]</span></p>
-</section>
-<section id="expected-value-mean-2" class="level3">
-<h3 class="anchored" data-anchor-id="expected-value-mean-2">Expected Value (Mean)</h3>
-<div class="callout callout-style-default callout-tip callout-titled" title="Business Interpretation">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Business Interpretation
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The expected value is simply the <strong>midpoint</strong> of the interval.</p>
-<p>Example:</p>
-<p>If arrival time is uniformly distributed between 0 and 60 minutes,<br>
-the average arrival time is <strong>30 minutes</strong>.</p>
-</div>
-</div>
-</section>
-<section id="variance-1" class="level3">
-<h3 class="anchored" data-anchor-id="variance-1">Variance</h3>
-<p>For a uniform distribution:</p>
-<p><span class="math display">\[
-Var(X) = \frac{(b - a)^2}{12}
-\]</span></p>
-<div class="callout callout-style-default callout-tip callout-titled" title="Business Interpretation">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Business Interpretation
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li><p>Wider interval → higher uncertainty</p></li>
-<li><p>Narrow interval → more predictable outcomes</p></li>
-</ul>
-</div>
-</div>
-<p>If <span class="math inline">\(X \sim \text{Uniform}(0, 10)\)</span>:</p>
-<p><span class="math display">\[
-P(2 \le X \le 5) = \frac{5 - 2}{10 - 0} = 0.3
-\]</span></p>
-</section>
-<section id="business-applications-of-the-uniform-distribution" class="level3">
-<h3 class="anchored" data-anchor-id="business-applications-of-the-uniform-distribution">Business Applications of the Uniform Distribution</h3>
-<p>Uniform distributions are used when:</p>
-<ul>
-<li><p>Random assignment is required</p></li>
-<li><p>No prior preference exists</p></li>
-</ul>
-<p>Examples:</p>
-<ul>
-<li><p>A/B testing randomization</p></li>
-<li><p>Load balancing</p></li>
-<li><p>Simulation baselines</p></li>
-<li><p>Random sampling assumptions</p></li>
-</ul>
-</section>
-<section id="probability-as-area" class="level3">
-<h3 class="anchored" data-anchor-id="probability-as-area">Probability as Area</h3>
-<p><strong>Because the density is constant:</strong></p>
-<p><span class="math display">\[
-P(c \le X \le d) = \frac{d - c}{b - a}
-\]</span></p>
-<p>This is simply the <strong>fraction of the interval covered</strong>.</p>
-</section>
-<section id="spreadsheet-demonstration-uniform-distribution" class="level3">
-<h3 class="anchored" data-anchor-id="spreadsheet-demonstration-uniform-distribution">Spreadsheet Demonstration (Uniform Distribution)</h3>
-<ol type="1">
-<li><strong>Generate Uniform Data:</strong> <code>=RAND()*(b-a)+a</code>
-<ul>
-<li>Example for <span class="math inline">\([0,10]\)</span>: <code>=RAND()*10</code></li>
-</ul></li>
-<li><strong>Expected Value:</strong> <code>=(a+b)/2</code></li>
-<li><strong>Variance:</strong> <code>=(b-a)^2/12</code></li>
-<li><strong>Probability Between Two Values <span class="math inline">\(c\)</span> and <span class="math inline">\(d\)</span>:</strong> <code>=(d-c)/(b-a)</code></li>
-</ol>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Important
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>The uniform distribution assumes:</strong></p>
-<ul>
-<li>No structure<br>
-</li>
-<li>No memory<br>
-</li>
-<li>No preferred values</li>
-</ul>
-</div>
-</div>
-</section>
-</section>
-<section id="exponential-distribution" class="level2">
-<h2 class="anchored" data-anchor-id="exponential-distribution">Exponential Distribution</h2>
-<p>We now move to a continuous distribution that models <strong>waiting time until an event occurs</strong>.</p>
-<p>This distribution is fundamentally different from Normal and Uniform distributions because:</p>
-<ul>
-<li>It is <strong>not symmetric</strong><br>
-</li>
-<li>It is <strong>right-skewed</strong><br>
-</li>
-<li>It explicitly models <strong>time-to-event behavior</strong></li>
-</ul>
-<p>Consider a supermarket or retail chain.<br>
-Customers arrive at the checkout lanes <strong>randomly</strong>, and the store wants to model:</p>
-<p><strong>How long until the next customer arrives at the counter?</strong></p>
-<p><strong>If arrivals are independent and have no memory, then the </strong>waiting time** between customer arrivals follows an <strong>Exponential distribution</strong>.**</p>
-<ul>
-<li>if you’ve been waiting 4 minutes already, the next customer is <strong>not</strong> <code>due</code></li>
-<li>every moment is a fresh start<br>
-</li>
-<li>the past does NOT influence the future (Markov Chain)</li>
-</ul>
-<p><strong>This is very common in retail analytics:</strong></p>
-<ul>
-<li><em>time until next customer walks into the store,</em></li>
-<li><em>time until next person reaches a self-checkout station,</em></li>
-<li><em>time until next event in an online store: purchase, add-to-cart, click, etc.</em></li>
-</ul>
-<p>All of these waiting times are modeled by the <em>Exponential distribution.</em></p>
-<section id="definition-1" class="level3">
-<h3 class="anchored" data-anchor-id="definition-1">Definition</h3>
-<p>A random variable <span class="math inline">\(X\)</span> follows an <strong>Exponential Distribution</strong> if:</p>
-<p><span class="math display">\[
-X \sim \text{Exp}(\lambda)
-\]</span></p>
-<p>where:</p>
-<ul>
-<li><p><span class="math inline">\(\lambda &gt; 0\)</span> is the <strong>arrival rate</strong> (events per unit time)</p></li>
-<li><p><span class="math inline">\(\frac{1}{\lambda}\)</span> is the <strong>average waiting time</strong></p></li>
-</ul>
-</section>
-<section id="probability-density-function-pdf-2" class="level3">
-<h3 class="anchored" data-anchor-id="probability-density-function-pdf-2">Probability Density Function (PDF)</h3>
-<p>If <span class="math inline">\(X \sim \text{Exp}(\lambda)\)</span>:</p>
-<p><span class="math display">\[
-f(x) = \lambda e^{-\lambda x}, \quad x \ge 0
-\]</span></p>
-<p>Where:</p>
-<ul>
-<li><span class="math inline">\(\lambda\)</span> = customer arrival <strong>rate</strong> (customers per minute)<br>
-</li>
-<li><span class="math inline">\(1/\lambda\)</span> = <strong>average waiting time</strong></li>
-</ul>
-</section>
-<section id="expected-value-mean-3" class="level3">
-<h3 class="anchored" data-anchor-id="expected-value-mean-3">Expected Value (Mean)</h3>
-<p><span class="math display">\[
-E[X] = \frac{1}{\lambda}
-\]</span></p>
-<div class="callout callout-style-default callout-tip callout-titled" title="Business Interpretation">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Business Interpretation
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>If customers arrive at a rate of: <span class="math inline">\(\lambda = 2\)</span> customers per minute then the expected waiting time is: <span class="math inline">\(1/2 = 0.5\)</span> minutes</p>
-</div>
-</div>
-<hr>
-</section>
-<section id="variance-2" class="level3">
-<h3 class="anchored" data-anchor-id="variance-2">Variance</h3>
-<p><span class="math display">\[
-Var(X) = \frac{1}{\lambda^2}
-\]</span></p>
-<div class="callout callout-style-default callout-tip callout-titled" title="Business Interpretation">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Business Interpretation
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li>High arrival rate → lower variability<br>
-</li>
-<li>Low arrival rate → higher uncertainty in waiting times</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="likelihood-for-observed-retail-data" class="level3">
-<h3 class="anchored" data-anchor-id="likelihood-for-observed-retail-data">Likelihood for Observed Retail Data</h3>
-<p>Suppose we measure actual waiting times between customer arrivals:</p>
-<p><span class="math display">\[
-x_1, x_2, \dots, x_n
-\]</span></p>
-<p>The likelihood of <span class="math inline">\(\lambda\)</span> given the data is:</p>
-<p><span class="math display">\[
-L(\lambda) = \prod_{i=1}^n \lambda e^{-\lambda x_i}
-\]</span></p>
-<p>This simplifies to:</p>
-<p><span class="math display">\[
-L(\lambda)
-= \lambda^n \exp\!\left(-\lambda \sum_{i=1}^n x_i\right)
-\]</span></p>
-<p>Log-likelihood:</p>
-<p><span class="math display">\[
-\ell(\lambda)
-= n \ln(\lambda) - \lambda \sum x_i
-\]</span></p>
-<p>Maximum Likelihood Estimate (MLE):</p>
-<p><span class="math display">\[
-\hat{\lambda} = \frac{n}{\sum x_i}
-\]</span></p>
-<p><strong>Interpretation:</strong></p>
-<ul>
-<li>fast arrivals → large <span class="math inline">\(\lambda\)</span><br>
-</li>
-<li>slow arrivals → small <span class="math inline">\(\lambda\)</span></li>
-</ul>
-<p>Just like checkout traffic in a retail store.</p>
-<hr>
-</section>
-<section id="visualization" class="level3">
-<h3 class="anchored" data-anchor-id="visualization">Visualization</h3>
-<p>We use example waiting times in minutes: <code>obs = [1.2, 0.5, 2.0, 0.8]</code></p>
-<p>These could be times between customers reaching a checkout lane.</p>
-<ul>
-<li>Left plot → PDF comparison for <span class="math inline">\(\lambda = 1\)</span> and <span class="math inline">\(\lambda = 0.3\)</span><br>
-</li>
-<li>Right plot → Likelihood curve for the observed retail dat</li>
-</ul>
-<div id="77839548" class="cell" data-fig-height="5" data-fig-width="18" data-execution_count="10">
-<div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="session04_files/figure-html/cell-11-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="1336" height="374"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="interpretation" class="level3">
-<h3 class="anchored" data-anchor-id="interpretation">Interpretation</h3>
-<ul>
-<li>When customers arrive quickly and consistently, the waiting times shrink → the likelihood favors a <strong>large</strong> <span class="math inline">\(\lambda\)</span>.</li>
-<li>When customers arrive sporadically or slowly, the waiting times grow → the likelihood favors a <strong>small</strong> <span class="math inline">\(\lambda\)</span>.</li>
-</ul>
-<p><strong>In our observed data:</strong></p>
-<ul>
-<li>Average waiting time = <span class="math inline">\(4.5 / 4 = 1.125\)</span> minutes<br>
-</li>
-<li>MLE: <span class="math inline">\(\hat{\lambda} = 4/4.5 = 0.889\)</span> customers/minute</li>
-</ul>
-<p><strong>Meaning:</strong></p>
-<ul>
-<li>the best-fitting model suggests approximately <strong>0.89 customers per minute</strong>,<br>
-</li>
-<li>which corresponds to <strong>one customer roughly every 1.1 minutes</strong>.</li>
-</ul>
-<p>This type of analysis is central in retail analytics for understanding staffing requirements, managing checkout lanes, predicting peak hours, and optimizing store operations.</p>
-</section>
-<section id="spreadsheet-demonstration-exponential-distribution" class="level3">
-<h3 class="anchored" data-anchor-id="spreadsheet-demonstration-exponential-distribution">Spreadsheet Demonstration (Exponential Distribution)</h3>
-<ol type="1">
-<li><strong>Generate exponential data:</strong> <code>=-LN(1-RAND())/lambda</code></li>
-<li><strong>Expected value:</strong> <code>=1/lambda</code></li>
-<li><strong>Variance:</strong> <code>=1/(lambda^2)</code></li>
-<li><strong>CDF (event occurs within x):</strong> <code>=1-EXP(-lambda*x)</code></li>
-</ol>
-</section>
-</section>
-<section id="watching-materials" class="level2">
-<h2 class="anchored" data-anchor-id="watching-materials">Watching Materials</h2>
-<ol type="1">
-<li><a href="https://www.youtube.com/watch?v=Dn6b9fCIUpM">Normal Distribution</a></li>
-<li><a href="https://www.youtube.com/watch?v=WKFk0NXyO50">Exponential Distribution</a></li>
-</ol>
 
 
 </section>

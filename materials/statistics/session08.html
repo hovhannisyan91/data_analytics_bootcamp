@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Session 08: Hypothesis Testing – Data Analytics Bootcamp</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../img/favicon.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-b54bc88b44f8c20da473aad9a286dde8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-cd0213d7b189d73ca4ecd6b1cd562587.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-b54bc88b44f8c20da473aad9a286dde8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../img/favicon.png" alt="" class="navbar-logo light-content">
+    <img src="../../img/favicon.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Data Analytics Bootcamp</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../../materials/syllabus.html" aria-current="page"> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../materials/statistics/index.html"> 
+<span class="menu-text">Statistical Thinking</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../materials/sql/index.html"> 
+<span class="menu-text">SQL</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../materials/python/index.html"> 
+<span class="menu-text">Python</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../materials/tableau/index.html"> 
+<span class="menu-text">Tableau</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../materials/lab/index.html"> 
+<span class="menu-text">Lab</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../materials/capstone/index.html"> 
+<span class="menu-text">Capstone</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/hovhannisyan91"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../materials/statistics/index.html">Statistical Thinking</a></li><li class="breadcrumb-item"><a href="../../materials/statistics/index.html">Statistics</a></li><li class="breadcrumb-item"><a href="../../materials/statistics/session08.html">Session 08: Hypothesis Testing</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/syllabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Syllabus</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../materials/statistics/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statistical Thinking</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../materials/statistics/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statistics</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/session01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 01: Data Layers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/session02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 02: Types of Bias</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/session03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 03: Data Types and Descriptive Statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/session04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 04: Position and Association</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/session05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 05: Probability Foundations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/session06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 06: Probability Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/session07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 07: Sampling and Confidence Intervals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/session08.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Session 08: Hypothesis Testing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Slides</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/slides/session00.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Course Intro</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/slides/session01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Layers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/slides/session02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Types of Bias</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/slides/session03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Types and Descriptive Statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/slides/session04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Position and Association</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/slides/session05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Probability Foundations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/slides/session06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Probability Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/slides/session07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sampling and Confidence Intervals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/statistics/slides/session08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hypothesis Testing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../materials/sql/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SQL</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../materials/sql/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Analytics with SQL</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/session01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 01: Intro to Relational Databases</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/session02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 02: Intro to PostgreSQL</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/session03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 03: DA with SQL | Data Types &amp; Constraints</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/session04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 04: DA with SQL | Filtering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/session05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 05: DA with SQL | Numeric Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/session06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 06: DA with SQL | String Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/session07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 07: DA with SQL | Date Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/session08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 08: DA with SQL | JOINs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/session09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 09: DA with SQL | Advanced SQL</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/session10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 10: DA with SQL | Advanced SQL Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/session11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 11: DA with SQL | UDFs, Stored Procedures</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/session12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 12: DA with SQL | Advanced Aggregations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/session13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 13: DA with SQL | Final Project</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Slides</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/slides/session01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Intro to Relational Databases</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/slides/session02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Intro to PostgreSQL</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/slides/session03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Basic Queries: DDL DLM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/slides/session04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Filtering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/slides/session05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Numeric Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/slides/session06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">String Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/slides/session07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Date Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/slides/session08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Normalization and JOINs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/slides/session09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Temporary Tables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/slides/session10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Advanced SQL Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/slides/session11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reporting and Analysis with SQL</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/sql/slides/session12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Advanced Aggregations</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../materials/python/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Python</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../materials/python/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Python</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 01: Programming for Data Analysts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 02: Python basic Syntax, Data Structures</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 03: Introduction to Pandas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 04: Advanced Pandas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 05: Intro to Data Visualization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 06: Data Visualization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 07: Working with Dates</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 08: Data Visualization | Plotly</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 09: Customer Segmentation | RFM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 10: A/B Testing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 11: Cohort Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 12: Simple Linear Regression and Forecasting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 13: Logistic Regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 14: Clustering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 15: Geoanalytics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/session16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 16: SQLAlchemy with Dockerized PostGIS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">Slides</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/slides/session05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Grammar of Graphics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/python/slides/session1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Analyst</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../materials/tableau/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tableau</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../materials/tableau/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tableau</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/tableau/session01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 01: Introduction to Tableau</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/tableau/session02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 02: Intermediate Visual Analytics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/tableau/session03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 03: Advanced Analytics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/tableau/session04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 04: Dashboard Design &amp; Performance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/tableau/session05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 05: Sales Analysis Dashboard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/tableau/session06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 06: Customer Analysis Dashboard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/tableau/session07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 07: Tableau with SQL</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false">
+ <span class="menu-text">Slides</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/tableau/slides/session1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Analyst</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/tableau/slides/session2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Analyst</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/tableau/slides/session3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Analyst</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../materials/tableau/slides/session4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Analyst</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#agenda" id="toc-agenda" class="nav-link active" data-scroll-target="#agenda">Agenda</a></li>
+  <li><a href="#hypothesis-testing" id="toc-hypothesis-testing" class="nav-link" data-scroll-target="#hypothesis-testing">Hypothesis Testing</a>
+  <ul class="collapse">
+  <li><a href="#stating-the-hypothesis" id="toc-stating-the-hypothesis" class="nav-link" data-scroll-target="#stating-the-hypothesis">Stating The Hypothesis</a></li>
+  <li><a href="#steps-in-hypothesis-testing" id="toc-steps-in-hypothesis-testing" class="nav-link" data-scroll-target="#steps-in-hypothesis-testing">Steps In hypothesis testing</a></li>
+  <li><a href="#graphical-representation" id="toc-graphical-representation" class="nav-link" data-scroll-target="#graphical-representation">Graphical Representation</a></li>
+  <li><a href="#type-ii-error-and-power" id="toc-type-ii-error-and-power" class="nav-link" data-scroll-target="#type-ii-error-and-power">Type II Error and Power</a></li>
+  <li><a href="#case-study-average-speed-in-yerevan" id="toc-case-study-average-speed-in-yerevan" class="nav-link" data-scroll-target="#case-study-average-speed-in-yerevan">Case Study: Average Speed in Yerevan</a></li>
+  </ul></li>
+  <li><a href="#choosing-the-right-test" id="toc-choosing-the-right-test" class="nav-link" data-scroll-target="#choosing-the-right-test">Choosing the Right Test</a>
+  <ul class="collapse">
+  <li><a href="#check-the-assumptions" id="toc-check-the-assumptions" class="nav-link" data-scroll-target="#check-the-assumptions">Check the Assumptions</a></li>
+  </ul></li>
+  <li><a href="#comparing-two-population-means" id="toc-comparing-two-population-means" class="nav-link" data-scroll-target="#comparing-two-population-means">Comparing Two Population Means</a>
+  <ul class="collapse">
+  <li><a href="#ab-test-1-does-the-new-design-change-engagement" id="toc-ab-test-1-does-the-new-design-change-engagement" class="nav-link" data-scroll-target="#ab-test-1-does-the-new-design-change-engagement">A/B Test 1: Does the New Design Change Engagement?</a></li>
+  <li><a href="#is-the-difference-important" id="toc-is-the-difference-important" class="nav-link" data-scroll-target="#is-the-difference-important">Is the Difference Important?</a></li>
+  <li><a href="#ab-test-2-does-version-b-increase-engagement" id="toc-ab-test-2-does-version-b-increase-engagement" class="nav-link" data-scroll-target="#ab-test-2-does-version-b-increase-engagement">A/B Test 2: Does Version B <em>Increase</em> Engagement?</a></li>
+  <li><a href="#ab-test-3-does-version-b-reduce-load-time" id="toc-ab-test-3-does-version-b-reduce-load-time" class="nav-link" data-scroll-target="#ab-test-3-does-version-b-reduce-load-time">A/B Test 3: Does Version B <em>Reduce</em> Load Time?</a></li>
+  <li><a href="#combined-summary-table" id="toc-combined-summary-table" class="nav-link" data-scroll-target="#combined-summary-table">Combined Summary Table</a></li>
+  </ul></li>
+  <li><a href="#homework" id="toc-homework" class="nav-link" data-scroll-target="#homework">Homework</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../materials/statistics/index.html">Statistical Thinking</a></li><li class="breadcrumb-item"><a href="../../materials/statistics/index.html">Statistics</a></li><li class="breadcrumb-item"><a href="../../materials/statistics/session08.html">Session 08: Hypothesis Testing</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Session 08: Hypothesis Testing</h1>
+<p class="subtitle lead">Testing Claims and A/B Tests</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">statistics</div>
+    <div class="quarto-category">hypothesis testing</div>
+    <div class="quarto-category">p-value</div>
+    <div class="quarto-category">a/b testing</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="agenda" class="level2">
+<h2 class="anchored" data-anchor-id="agenda">Agenda</h2>
+<ol type="1">
+<li>Hypotheses and errors</li>
+<li>The p-value and decision rules</li>
+<li>One-sample tests</li>
+<li>Choosing the right test</li>
+<li>A/B tests: significance, effect size, and the business decision</li>
+</ol>
+</section>
+<section id="hypothesis-testing" class="level2">
+<h2 class="anchored" data-anchor-id="hypothesis-testing">Hypothesis Testing</h2>
+<p>In the <strong>statistical world</strong>, a <strong>hypothesis</strong> is an assumption about a specific population parameter, such as a mean, a proportion, or a standard deviation.</p>
+<p>Analysts state an assumption about the value of a population parameter, and then:</p>
+<ul>
+<li>collect a sample from that population,</li>
+<li>measure the sample,</li>
+<li>decide whether the sample gives enough evidence against the original assumption.</li>
+</ul>
+<p><strong>This, in a nutshell, is what hypothesis testing is all about.</strong></p>
+<section id="stating-the-hypothesis" class="level3">
+<h3 class="anchored" data-anchor-id="stating-the-hypothesis">Stating The Hypothesis</h3>
+<p>A recent Wall Street Journal article titled <strong>“Does the Internet Make You Smarter or Dumber?”</strong> posed the possibility that online activities turn us into shallow thinkers. The article cited a statistic claiming that the average time an American spends looking at a Web page is <code>56 seconds</code>.</p>
+<blockquote class="blockquote">
+<p>A researcher at a local university would like to test this claim using a hypothesis test.</p>
+</blockquote>
+<section id="null-hypothesis" class="level4">
+<h4 class="anchored" data-anchor-id="null-hypothesis">Null Hypothesis</h4>
+<p>The null hypothesis denoted by <span class="math inline">\(H_0\)</span>, <em>represents the status quo</em> and involves stating the belief that the population parameter is <strong><span class="math inline">\(\le,=, \ge\)</span></strong> a specific value. We <strong>assume</strong> that the null hypothesis is true while we do the calculation, and reject it only if the data would be very unusual under that assumption. Assuming is not the same as believing.</p>
+</section>
+<section id="alternative-hypothesis" class="level4">
+<h4 class="anchored" data-anchor-id="alternative-hypothesis">Alternative hypothesis</h4>
+<p>The alternative hypothesis, denoted by <span class="math inline">\(H_1\)</span>, is the opposite of the null hypothesis. It is the claim we look for evidence of. The alternative hypothesis always states that the population parameter is <strong><span class="math inline">\(\gt,\ne, \lt\)</span></strong> a specific value.</p>
+<p>You need to be careful how you state the null and alternative hypotheses. Your decision will depend on the nature of the test and the motivation of the person conducting it. Suppose the purpose of the test is to determine if the population mean is equal to a specific value, which is what we would want to test based on our previous Wall Street Journal article</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Analogy with the Legal System">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Analogy with the Legal System
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>We can never accept the Null Hypothesis!</strong></p>
+<p>In order to completely understand the process consider the analogy with the legal system.</p>
+<p><em>We can either reject it or not reject it (fail to reject it)</em></p>
+<p>The court system assumes a person is innocent until proven guilty. The hypothesis test is formulated as follows</p>
+<ul>
+<li><strong><span class="math inline">\(H_0:\)</span></strong> the defendant is innocent (status quo)</li>
+<li><strong><span class="math inline">\(H_1:\)</span></strong> the defendant is guilty</li>
+</ul>
+<p><strong>The court system might have two conclusions:</strong></p>
+<ol type="1">
+<li><strong>Reject the Null Hypothesis</strong> <span class="math inline">\(\rightarrow\)</span> the defendant is guilty</li>
+<li><strong>Fail to reject the Null Hypothesis</strong> <span class="math inline">\(\rightarrow\)</span> the defendant is <strong>not proven guilty</strong></li>
+</ol>
+<p>The second conclusion does not mean that the defendant is innocent. There was simply not enough evidence.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="steps-in-hypothesis-testing" class="level3">
+<h3 class="anchored" data-anchor-id="steps-in-hypothesis-testing">Steps In hypothesis testing</h3>
+<ol type="1">
+<li>Identify <strong>the null</strong> and <strong>alternative hypotheses</strong></li>
+<li>Set a value for the <strong>significance level</strong> <span class="math inline">\(\alpha\)</span></li>
+<li>Determine the appropriate <strong>critical value</strong></li>
+<li>Calculate the appropriate <strong>test statistic</strong></li>
+<li>Compare the <strong>test statistics</strong> with the <strong>critical score</strong></li>
+<li>State your conclusion in business language, with the <strong>size</strong> of the effect</li>
+</ol>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Steps 1 and 2 must be finished <strong>before</strong> you look at the data.</p>
+</div>
+</div>
+<section id="identifying-the-null-hypothesis" class="level4">
+<h4 class="anchored" data-anchor-id="identifying-the-null-hypothesis">Identifying the Null Hypothesis</h4>
+<p>You need to be careful how you state the null and alternative hypotheses. Your decision will depend on the nature of the test and the motivation of the person conducting it. Suppose the purpose of the test is to determine if the population mean is equal to a specific value, which is what we would want to test based on our previous Wall Street Journal article. We would then assign this statement as the null hypothesis, which results in the following equation:</p>
+<p>In this example the Internet users spend an average time of <code>56 seconds</code> on a Web page. Thus the status quo would be:</p>
+<p><span class="math display">\[
+H_0: \mu = 56 \text{ seconds (status quo)}
+\]</span></p>
+<p><span class="math display">\[
+H_1: \mu \ne  56 \text{ seconds}
+\]</span></p>
+<section id="all-the-combinations" class="level5">
+<h5 class="anchored" data-anchor-id="all-the-combinations">All the Combinations</h5>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 30%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Two-Tailed Test</th>
+<th>Left-Tailed Test</th>
+<th>Right-Tailed Test</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Null</strong></td>
+<td><span class="math display">\[H_0: \mu = 56\]</span></td>
+<td><span class="math display">\[H_0: \mu \ge 56\]</span></td>
+<td><span class="math display">\[H_0: \mu \le 56\]</span></td>
+</tr>
+<tr class="even">
+<td><strong>Alternative</strong></td>
+<td><span class="math display">\[H_1: \mu \ne 56\]</span></td>
+<td><span class="math display">\[H_1: \mu &lt; 56\]</span></td>
+<td><span class="math display">\[H_1: \mu &gt; 56\]</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="set-significance-level" class="level4">
+<h4 class="anchored" data-anchor-id="set-significance-level">Set Significance Level</h4>
+<p>The level of significance represents the <em>probability of making a Type I error.</em> A Type I error occurs when we reject the null hypothesis but it is actually true. In the scope of the program we will set <span class="math inline">\(\alpha = 0.05\)</span> which is a common value used in hypothesis testing.</p>
+<blockquote class="blockquote">
+<p>In this example, a <code>Type I Error</code> means that we conclude that the true average time spent on a webpage is not 56 seconds, even though in reality it is 56 seconds.</p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Alpha (α)</th>
+<th>Tail</th>
+<th>Critical z-Score</th>
+<th>Critical t-Score <strong>(df = 20)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.01</td>
+<td>One</td>
+<td>2.33</td>
+<td>2.528</td>
+</tr>
+<tr class="even">
+<td>0.01</td>
+<td>Two</td>
+<td>2.575</td>
+<td>2.845</td>
+</tr>
+<tr class="odd">
+<td>0.02</td>
+<td>One</td>
+<td>2.05</td>
+<td>2.197</td>
+</tr>
+<tr class="even">
+<td>0.02</td>
+<td>Two</td>
+<td>2.33</td>
+<td>2.528</td>
+</tr>
+<tr class="odd">
+<td>0.05</td>
+<td>One</td>
+<td>1.645</td>
+<td>1.725</td>
+</tr>
+<tr class="even">
+<td>0.05</td>
+<td>Two</td>
+<td>1.96</td>
+<td>2.086</td>
+</tr>
+<tr class="odd">
+<td>0.10</td>
+<td>One</td>
+<td>1.28</td>
+<td>1.325</td>
+</tr>
+<tr class="even">
+<td>0.10</td>
+<td>Two</td>
+<td>1.645</td>
+<td>1.725</td>
+</tr>
+</tbody>
+</table>
+<p><strong>In practical terms:</strong></p>
+<ul>
+<li>The researcher conducts a sample study.</li>
+<li>The sample mean differs enough from 56 seconds to fall outside the acceptance region.</li>
+<li>The test rejects the null hypothesis at the <code>5%</code>level.</li>
+<li>But in truth, Americans do spend exactly <code>56</code> seconds on average.</li>
+</ul>
+<p><img src="../../img/statistics/06/type_I_and_type_II.png" class="img-fluid"></p>
+</section>
+<section id="determining-critical-values-and-the-test-statistics" class="level4">
+<h4 class="anchored" data-anchor-id="determining-critical-values-and-the-test-statistics">Determining Critical Values and the Test Statistics</h4>
+<div class="callout callout-style-simple callout-note callout-titled" title="In case of z-test">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>In case of z-test
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>When Variance is known</strong></p>
+<ul>
+<li>test statistic would be <span class="math inline">\(z_{\bar{x}}\)</span><br>
+</li>
+<li>critical value would be <span class="math inline">\(z_{\alpha}\)</span></li>
+</ul>
+<p><span class="math display">\[
+z_{\bar{x}} = \frac{\bar{x} - \mu_{H_0}}{\sigma / \sqrt{n}}
+\]</span></p>
+<p><strong>Given</strong></p>
+<ul>
+<li>Claimed mean: <span class="math inline">\(\mu_{H_0} = 56\)</span> seconds<br>
+</li>
+<li>Sample mean: <span class="math inline">\(\bar{x} = 62\)</span> seconds<br>
+</li>
+<li><strong>Population standard deviation (historical estimate):</strong> <span class="math inline">\(\sigma = 18\)</span> seconds<br>
+</li>
+<li>Sample size: <span class="math inline">\(n = 45\)</span></li>
+</ul>
+<p><span class="math display">\[
+z_{\bar{x}}
+= \frac{\bar{x} - \mu_{H_0}}{\sigma / \sqrt{n}}
+= \frac{62 - 56}{18 / \sqrt{45}}
+= \frac{6}{2.683}
+= 2.24
+\]</span></p>
+<p>A test statistic of <strong>2.24</strong> lies inside the rejection region, but not far from its border (<span class="math inline">\(p = 0.025\)</span>).</p>
+<ul>
+<li>For a <strong>two-tailed test</strong> at <span class="math inline">\(\alpha = 0.05\)</span>, the critical values are <span class="math inline">\(\pm 1.96\)</span>.<br>
+</li>
+<li>Since <strong>2.24 &gt; 1.96</strong>, we <strong>reject <span class="math inline">\(H_0\)</span></strong>.</li>
+</ul>
+<p><strong>Interpretation:</strong><br>
+There is statistically significant evidence that the true average time spent on a webpage is <strong>different</strong> from 56 seconds.</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" title="In case of t-test">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>In case of t-test
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>When Variance is Unknown</strong></p>
+<ul>
+<li>test statistic would be <span class="math inline">\(t_{\bar{x}}\)</span><br>
+</li>
+<li>critical value would be <span class="math inline">\(t_{\alpha}\)</span> (from the t-table)</li>
+</ul>
+<p><span class="math display">\[
+t_{\bar{x}} = \frac{\bar{x} - \mu_{H_0}}{s / \sqrt{n}}
+\]</span></p>
+<p><strong>Given</strong></p>
+<ul>
+<li>Claimed mean: <span class="math inline">\(\mu_{H_0} = 56\)</span> seconds<br>
+</li>
+<li>Sample mean: <span class="math inline">\(\bar{x} = 62\)</span> seconds<br>
+</li>
+<li><strong>Sample standard deviation:</strong> <span class="math inline">\(s = 20\)</span> seconds<br>
+</li>
+<li>Sample size: <span class="math inline">\(n = 30\)</span><br>
+</li>
+<li>Degrees of freedom: <span class="math inline">\(df = n - 1 = 29\)</span></li>
+</ul>
+<p><strong>Test Statistic</strong></p>
+<p><span class="math display">\[
+t_{\bar{x}}
+= \frac{62 - 56}{20 / \sqrt{30}}
+= \frac{6}{3.651}
+= 1.64
+\]</span></p>
+<p><strong>Critical Value</strong></p>
+<p>For a <strong>two-tailed test</strong> at <span class="math inline">\(\alpha = 0.05\)</span> with <span class="math inline">\(df = 29\)</span>:</p>
+<p><span class="math display">\[
+t_{\alpha/2, \, df} = t_{0.025,29} = 2.045
+\]</span></p>
+<p><strong>Decision</strong></p>
+<p>Since <strong>1.64 &lt; 2.045</strong>, we <strong>fail to reject <span class="math inline">\(H_0\)</span></strong>. There is <strong>not enough statistical evidence</strong> to conclude that the true average time spent on a webpage is different from <strong>56 seconds</strong>. The sample mean is slightly higher, <strong>but not far enough from 56</strong> to be statistically significant given the sample size and sample variability (<span class="math inline">\(p = 0.11\)</span>).</p>
+<p>This does <strong>not</strong> show that the average is 56 seconds. The 95% confidence interval is 54.5 to 69.5 seconds, so many other values are also possible.</p>
+</div>
+</div>
+<p>In this session we use two kinds of test:</p>
+<ol type="1">
+<li>Hypothesis testing for a single population</li>
+<li>Hypothesis testing for two samples (A/B testing)</li>
+</ol>
+</section>
+</section>
+<section id="graphical-representation" class="level3">
+<h3 class="anchored" data-anchor-id="graphical-representation">Graphical Representation</h3>
+<div id="f293c590" class="cell" data-fig-height="3" data-fig-width="5" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session08_files/figure-html/cell-3-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="1910" height="470"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="sec-hypothesis-testing-decision-rules" class="level4">
+<h4 class="anchored" data-anchor-id="sec-hypothesis-testing-decision-rules">Decision Rules</h4>
+<section id="z-value" class="level5">
+<h5 class="anchored" data-anchor-id="z-value">Z Value</h5>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 39%">
+<col style="width: 30%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test Type</th>
+<th>Hypotheses</th>
+<th>Condition</th>
+<th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Two-tail</strong></td>
+<td><span class="math inline">\(H_0: \mu = \mu_0\)</span></td>
+<td><span class="math inline">\(\lvert z_x \rvert &gt; z_{\alpha/2}\)</span></td>
+<td>Reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><span class="math inline">\(H_1: \mu \ne \mu_0\)</span></td>
+<td><span class="math inline">\(\lvert z_x \rvert \le z_{\alpha/2}\)</span></td>
+<td>Do not reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>One-tail</strong></td>
+<td><span class="math inline">\(H_0: \mu \le \mu_0\)</span></td>
+<td><span class="math inline">\(z_x &gt; z_\alpha\)</span></td>
+<td>Reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><span class="math inline">\(H_1: \mu &gt; \mu_0\)</span></td>
+<td><span class="math inline">\(z_x \le z_\alpha\)</span></td>
+<td>Do not reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>One-tail</strong></td>
+<td><span class="math inline">\(H_0: \mu \ge \mu_0\)</span></td>
+<td><span class="math inline">\(z_x &lt; -z_\alpha\)</span></td>
+<td>Reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><span class="math inline">\(H_1: \mu &lt; \mu_0\)</span></td>
+<td><span class="math inline">\(z_x \ge -z_\alpha\)</span></td>
+<td>Do not reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="t-value" class="level5">
+<h5 class="anchored" data-anchor-id="t-value">T Value</h5>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 35%">
+<col style="width: 35%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test Type</th>
+<th>Hypotheses</th>
+<th>Condition</th>
+<th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Two-tail</strong></td>
+<td><span class="math inline">\(H_0: \mu = \mu_0\)</span></td>
+<td><span class="math inline">\(\lvert t_{\bar{x}} \rvert &gt; t_{\alpha/2,\;df}\)</span></td>
+<td>Reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><span class="math inline">\(H_1: \mu \ne \mu_0\)</span></td>
+<td><span class="math inline">\(\lvert t_{\bar{x}} \rvert \le t_{\alpha/2,\;df}\)</span></td>
+<td>Do not reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>Right-tail</strong></td>
+<td><span class="math inline">\(H_0: \mu \le \mu_0\)</span></td>
+<td><span class="math inline">\(t_{\bar{x}} &gt; t_{\alpha,\;df}\)</span></td>
+<td>Reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><span class="math inline">\(H_1: \mu &gt; \mu_0\)</span></td>
+<td><span class="math inline">\(t_{\bar{x}} \le t_{\alpha,\;df}\)</span></td>
+<td>Do not reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>Left-tail</strong></td>
+<td><span class="math inline">\(H_0: \mu \ge \mu_0\)</span></td>
+<td><span class="math inline">\(t_{\bar{x}} &lt; -t_{\alpha,\;df}\)</span></td>
+<td>Reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><span class="math inline">\(H_1: \mu &lt; \mu_0\)</span></td>
+<td><span class="math inline">\(t_{\bar{x}} \ge -t_{\alpha,\;df}\)</span></td>
+<td>Do not reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="p-value" class="level5">
+<h5 class="anchored" data-anchor-id="p-value">P Value</h5>
+<p>The <strong>p-value</strong> answers one question:</p>
+<blockquote class="blockquote">
+<p>If the null hypothesis were true, and the assumptions of the test held, how often would we see a result <strong>at least this extreme</strong>?</p>
+</blockquote>
+<p>It is a conditional probability, as in Session 05: <span class="math inline">\(P(\text{data this extreme} \mid H_0)\)</span>.</p>
+<p><strong>Example:</strong> in the z-test above, <span class="math inline">\(z = 2.24\)</span> gives <span class="math inline">\(p = 0.025\)</span>. If the true average were 56 seconds, a sample mean at least 6 seconds away from 56 would appear in about 25 of every 1,000 samples. That is rare enough to make us doubt the claim.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>The p-value is <strong>not</strong>…</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>the probability that <span class="math inline">\(H_0\)</span> is true</td>
+<td>It is calculated by <em>assuming</em> that <span class="math inline">\(H_0\)</span> is true</td>
+</tr>
+<tr class="even">
+<td>the probability that the result is “due to chance”</td>
+<td>Same mistake in other words</td>
+</tr>
+<tr class="odd">
+<td>the size of the effect</td>
+<td>A tiny effect can have a tiny p-value in a huge sample</td>
+</tr>
+<tr class="even">
+<td>proof of “no effect” when it is large</td>
+<td>The sample may simply be too small</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decision rule:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><strong>Condition</strong></th>
+<th><strong>Conclusion</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(p\text{-value} \ge \alpha\)</span></td>
+<td>Do not reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(p\text{-value} &lt; \alpha\)</span></td>
+<td>Reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+</tbody>
+</table>
+<section id="sec-visual-representation-hypothesis-testing" class="level6">
+<h6 class="anchored" data-anchor-id="sec-visual-representation-hypothesis-testing">Visual Representation</h6>
+<div id="847bdb34" class="cell" data-fig-height="3" data-fig-width="5" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session08_files/figure-html/cell-4-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="1910" height="470"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+</section>
+<section id="type-ii-error-and-power" class="level3">
+<h3 class="anchored" data-anchor-id="type-ii-error-and-power">Type II Error and Power</h3>
+<p>A <strong>Type II error</strong> occurs when the null hypothesis is really false, but we fail to reject it. Its probability is called <span class="math inline">\(\beta\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><span class="math inline">\(H_0\)</span> is really true</th>
+<th><span class="math inline">\(H_0\)</span> is really false</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>We reject <span class="math inline">\(H_0\)</span></strong></td>
+<td>Type I error (false alarm), probability <span class="math inline">\(\alpha\)</span></td>
+<td>Correct decision, probability <span class="math inline">\(1-\beta\)</span> = <strong>power</strong></td>
+</tr>
+<tr class="even">
+<td><strong>We do not reject <span class="math inline">\(H_0\)</span></strong></td>
+<td>Correct decision</td>
+<td>Type II error (missed effect), probability <span class="math inline">\(\beta\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Power</strong> is the probability of finding an effect that really exists. Power increases when:</p>
+<ul>
+<li>the sample is larger,</li>
+<li>the true effect is larger,</li>
+<li>the data vary less,</li>
+<li><span class="math inline">\(\alpha\)</span> is higher (at the cost of more false alarms).</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled" title="Why analysts care">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why analysts care
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>“We found no significant difference” can mean two things: there is no meaningful effect, <strong>or</strong> the test was too small to see it. Plan the sample size <strong>before</strong> the test. We calculate it in the Python module.</p>
+</div>
+</div>
+</section>
+<section id="case-study-average-speed-in-yerevan" class="level3">
+<h3 class="anchored" data-anchor-id="case-study-average-speed-in-yerevan">Case Study: Average Speed in Yerevan</h3>
+<p>Urban mobility reports often claim that the average weekday driving speed in Yerevan is <code>15 km/h</code>. A transportation analyst wants to test this claim using GPS data from ride-sharing vehicles.</p>
+<p>The analyst has no reason to expect a higher or a lower value, so the right question is: <strong>is the true average speed different from 15 km/h?</strong> This needs a <strong>two-tailed</strong> test.</p>
+<p><span class="math display">\[H_0: \mu = 15 \qquad H_1: \mu \ne 15\]</span></p>
+<p><strong>Given</strong></p>
+<ul>
+<li><strong>Sample size:</strong> <span class="math inline">\(n = 1000\)</span></li>
+<li><strong>Sample mean:</strong> <span class="math inline">\(\bar{x} = 16.2 \text{ km/h}\)</span></li>
+<li><strong>Sample standard deviation:</strong> <span class="math inline">\(s = 5.1 \text{ km/h}\)</span></li>
+<li><strong>Significance level:</strong> <span class="math inline">\(\alpha = 0.05\)</span></li>
+</ul>
+<p>Since the population standard deviation is unknown, we use a <strong>one-sample t-test</strong>:</p>
+<p><span class="math display">\[
+t_{\bar{x}} = \frac{\bar{x} - \mu_{H_0}}{s/\sqrt{n}} = \frac{16.2 - 15}{5.1/\sqrt{1000}} = \frac{1.2}{0.161} = 7.44
+\]</span></p>
+<div id="acb770f5" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session08_files/figure-html/cell-5-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="689" height="416"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="76090702" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="5">
+<ul>
+<li><strong>Test statistic:</strong> t = 7.44</li>
+<li><strong>Critical value:</strong> ±1.962 (df = 999)</li>
+<li><strong>p-value:</strong> less than 0.0001</li>
+</ul>
+</div>
+</div>
+<p>The p-value is so small that its area is invisible on the plot.</p>
+<p><strong>Decision:</strong> we <strong>reject <span class="math inline">\(H_0\)</span></strong>.</p>
+<p><strong>Conclusion:</strong> the average speed in this kind of trip is different from 15 km/h. The 95% confidence interval is 15.9 to 16.5 km/h, so the average is about <strong>1 to 1.5 km/h higher</strong> than claimed.</p>
+<div class="callout callout-style-default callout-caution callout-titled" title="Before you publish this">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Before you publish this
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Representative?</strong> Ride-sharing drivers may choose faster routes than ordinary drivers. The result describes ride-sharing trips, not all traffic.</li>
+<li><strong>Independent?</strong> If 20 drivers produced the 1,000 trips, the trips are not 1,000 independent observations, and the real uncertainty is larger.</li>
+<li><strong>Important?</strong> Is a difference of 1.2 km/h large enough to change any decision?</li>
+</ul>
+</div>
+</div>
+<section id="how-the-direction-changes-the-test" class="level4">
+<h4 class="anchored" data-anchor-id="how-the-direction-changes-the-test">How the Direction Changes the Test</h4>
+<p>The table shows how the <em>same</em> data would be judged under three different questions. It is <strong>only an illustration</strong>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question asked in advance</th>
+<th><span class="math inline">\(H_1\)</span></th>
+<th style="text-align: right;">Critical value</th>
+<th style="text-align: right;">p-value</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Is the speed <strong>different</strong> from 15?</td>
+<td><span class="math inline">\(\mu \ne 15\)</span></td>
+<td style="text-align: right;">±1.96</td>
+<td style="text-align: right;">less than 0.0001</td>
+<td>Reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="even">
+<td>Is the speed <strong>higher</strong> than 15?</td>
+<td><span class="math inline">\(\mu &gt; 15\)</span></td>
+<td style="text-align: right;">1.65</td>
+<td style="text-align: right;">less than 0.0001</td>
+<td>Reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+<tr class="odd">
+<td>Is the speed <strong>lower</strong> than 15?</td>
+<td><span class="math inline">\(\mu &lt; 15\)</span></td>
+<td style="text-align: right;">−1.65</td>
+<td style="text-align: right;">close to 1</td>
+<td>Do not reject <span class="math inline">\(H_0\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled" title="Choose the direction before you see the data">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Choose the direction before you see the data
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In real work you choose <strong>one</strong> row, and you choose it <strong>before</strong> looking at the results. Looking first and then picking the direction that “works” doubles your real risk of a false alarm.</p>
+<p>If you are not sure, use a <strong>two-tailed</strong> test.</p>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="choosing-the-right-test" class="level2">
+<h2 class="anchored" data-anchor-id="choosing-the-right-test">Choosing the Right Test</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Test</th>
+<th>Spreadsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One group compared with a fixed value</td>
+<td>One-sample t-test</td>
+<td>Formula in this session</td>
+</tr>
+<tr class="even">
+<td><strong>Two separate groups</strong> (A/B test with different users)</td>
+<td><strong>Welch two-sample t-test</strong></td>
+<td><code>=T.TEST(A, B, tails, 3)</code></td>
+</tr>
+<tr class="odd">
+<td><strong>The same units measured twice</strong> (before/after)</td>
+<td><strong>Paired t-test</strong> on the differences</td>
+<td><code>=T.TEST(A, B, tails, 1)</code></td>
+</tr>
+<tr class="even">
+<td>Two percentages (conversion A vs B)</td>
+<td>Two-proportion z-test</td>
+<td>Same logic, different standard error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Paired or independent?</strong> Ask: “Can I match each value in group 1 with exactly one value in group 2?” If the same 30 employees are measured before and after a training, the data are paired. If 30 trained employees are compared with 30 others, the groups are independent.</p>
+<p><strong>Welch or pooled?</strong> An older version of the two-sample test assumes that both groups have equal variances (the <em>pooled</em> test, type 2 in <code>T.TEST</code>). Welch’s test does not need this assumption and loses almost nothing when it is true. <strong>Use Welch by default.</strong></p>
+<section id="check-the-assumptions" class="level3">
+<h3 class="anchored" data-anchor-id="check-the-assumptions">Check the Assumptions</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Assumption</th>
+<th>Question to ask</th>
+<th>If it fails</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Random assignment or sampling</strong></td>
+<td>Why is this person in group A and not B?</td>
+<td>The difference may have another cause</td>
+</tr>
+<tr class="even">
+<td><strong>Independence</strong></td>
+<td>Does one user appear many times?</td>
+<td>Use one value per user</td>
+</tr>
+<tr class="odd">
+<td><strong>Sample size and shape</strong></td>
+<td>Is the data very skewed, with few observations?</td>
+<td>Collect more data</td>
+</tr>
+<tr class="even">
+<td><strong>Fixed plan</strong></td>
+<td>Did we decide <span class="math inline">\(H_1\)</span>, <span class="math inline">\(\alpha\)</span>, and the sample size in advance?</td>
+<td>Treat the result as exploratory</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="comparing-two-population-means" class="level2">
+<h2 class="anchored" data-anchor-id="comparing-two-population-means">Comparing Two Population Means</h2>
+<p>The <strong>sampling distribution of the difference in means</strong> shows how much <span class="math inline">\(\bar{x}_B - \bar{x}_A\)</span> would change from sample to sample.</p>
+<p><img src="../../img/statistics/06/two_sample.png" class="img-fluid"></p>
+<section id="ab-test-1-does-the-new-design-change-engagement" class="level3">
+<h3 class="anchored" data-anchor-id="ab-test-1-does-the-new-design-change-engagement">A/B Test 1: Does the New Design Change Engagement?</h3>
+<p>A telecom company is testing <strong>two versions of its mobile self-care app</strong>. Users were assigned to a version at random.</p>
+<ul>
+<li><strong>Version A (control):</strong> current user interface<br>
+</li>
+<li><strong>Version B (treatment):</strong> redesigned dashboard</li>
+</ul>
+<p>The team wants to know whether <strong>average daily engagement (minutes/day)</strong> differs between the versions. A redesign could also make engagement worse, so the team chose a <strong>two-tailed</strong> test in advance.</p>
+<p><span class="math display">\[H_0: \mu_B = \mu_A \qquad H_1: \mu_B \ne \mu_A\]</span></p>
+<p><strong>Given</strong></p>
+<ul>
+<li>Version A: <span class="math inline">\(n_A = 800\)</span>, <span class="math inline">\(\bar{x}_A = 12.5\)</span>, <span class="math inline">\(s_A = 6.2\)</span></li>
+<li>Version B: <span class="math inline">\(n_B = 850\)</span>, <span class="math inline">\(\bar{x}_B = 13.4\)</span>, <span class="math inline">\(s_B = 6.8\)</span></li>
+</ul>
+<p><strong>Test statistic</strong></p>
+<p><span class="math display">\[
+t = \frac{\bar{x}_B - \bar{x}_A}{\sqrt{\frac{s_A^2}{n_A} + \frac{s_B^2}{n_B}}} = \frac{13.4 - 12.5}{0.320} = 2.81
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled" title="Always calculate B − A">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Always calculate B − A
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Keep the order of the subtraction the same as in the hypothesis. With B − A, a <strong>positive</strong> value always means “B is higher”. If the order in the formula and the order in <span class="math inline">\(H_1\)</span> differ, a one-tailed test gives the opposite conclusion.</p>
+</div>
+</div>
+<p>Degrees of freedom use the <strong>Welch approximation</strong>.</p>
+<div id="d64a0468" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session08_files/figure-html/cell-7-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="689" height="416"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="47b11236" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="7">
+<ul>
+<li><strong>Test statistic:</strong> t = 2.81</li>
+<li><strong>Critical value:</strong> ±1.961 (df = 1646)</li>
+<li><strong>p-value:</strong> 0.0050</li>
+</ul>
+</div>
+</div>
+<p><strong>Decision:</strong> because <span class="math inline">\(|t| &gt; 1.96\)</span> and <span class="math inline">\(p &lt; 0.05\)</span>, we <strong>reject <span class="math inline">\(H_0\)</span></strong>.</p>
+<p><strong>Conclusion:</strong> average engagement differs between the versions. Version B is higher by 0.9 minutes per day.</p>
+</section>
+<section id="is-the-difference-important" class="level3">
+<h3 class="anchored" data-anchor-id="is-the-difference-important">Is the Difference Important?</h3>
+<p>“Statistically significant” only means that the difference is probably not zero. A business decision needs two more numbers.</p>
+<p><strong>1. Confidence interval for the difference</strong></p>
+<p><span class="math display">\[
+(\bar{x}_B - \bar{x}_A) \pm t_{\alpha/2} \times SE = 0.9 \pm 1.96(0.320) = [0.27,\ 1.53] \text{ minutes per day}
+\]</span></p>
+<p>The true improvement could be as small as 16 seconds or as large as 1.5 minutes per day.</p>
+<p><strong>2. Effect size (Cohen’s d)</strong></p>
+<p><span class="math display">\[
+d = \frac{\bar{x}_B - \bar{x}_A}{s_{pooled}} = \frac{0.9}{6.52} = 0.14
+\]</span></p>
+<p>The difference is about one seventh of a standard deviation. A common rough guide calls 0.2 small, 0.5 medium, and 0.8 large, but the business context matters more than these labels.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="How to write the result">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>How to write the result
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<blockquote class="blockquote">
+<p>We decided on a two-tailed test in advance. Users of version B spent <strong>0.9 minutes more per day</strong> than users of version A (95% CI 0.27 to 1.53; Welch t = 2.81; p = 0.005). The effect is real but small. We recommend launching version B <strong>only if</strong> a gain of about 0.3 minutes, the low end of the interval, still justifies the cost.</p>
+</blockquote>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Significant is not the same as important">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Significant is not the same as important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>With 200,000 users in each group, a difference of only <strong>0.3 minutes</strong> on an average of 52 (standard deviation 30) gives p = 0.0016. The effect size is d = 0.01, which users would never notice. Large samples make almost any difference “significant”.</p>
+</div>
+</div>
+</section>
+<section id="ab-test-2-does-version-b-increase-engagement" class="level3">
+<h3 class="anchored" data-anchor-id="ab-test-2-does-version-b-increase-engagement">A/B Test 2: Does Version B <em>Increase</em> Engagement?</h3>
+<p>Suppose that the team had decided <strong>in advance</strong> that it would act only on an increase. Then the test is <strong>right-tailed</strong>:</p>
+<p><span class="math display">\[H_0: \mu_B \le \mu_A \qquad H_1: \mu_B &gt; \mu_A\]</span></p>
+<p>The data and the test statistic are the same as in Test 1. Only the rejection region and the p-value change.</p>
+<div id="4ef6da3e" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session08_files/figure-html/cell-9-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="689" height="416"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="dd94753c" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="9">
+<ul>
+<li><strong>Test statistic:</strong> t = 2.81</li>
+<li><strong>Critical value:</strong> 1.646 (df = 1646)</li>
+<li><strong>p-value:</strong> 0.0025</li>
+</ul>
+</div>
+</div>
+<p><strong>Decision:</strong> <span class="math inline">\(2.81 &gt; 1.65\)</span> and <span class="math inline">\(p &lt; 0.05\)</span>, so we <strong>reject <span class="math inline">\(H_0\)</span></strong>.</p>
+<p><strong>Conclusion:</strong> there is evidence that version B <strong>increases</strong> engagement. The one-tailed p-value is half of the two-tailed one. That is why the direction must be chosen before seeing the data.</p>
+</section>
+<section id="ab-test-3-does-version-b-reduce-load-time" class="level3">
+<h3 class="anchored" data-anchor-id="ab-test-3-does-version-b-reduce-load-time">A/B Test 3: Does Version B <em>Reduce</em> Load Time?</h3>
+<p>Load time is a metric where <strong>smaller is better</strong>. The new version was built to be faster, so the team chose a <strong>left-tailed</strong> test in advance.</p>
+<p><span class="math display">\[H_0: \mu_B \ge \mu_A \qquad H_1: \mu_B &lt; \mu_A\]</span></p>
+<p><strong>Given</strong></p>
+<ul>
+<li>Version A: <span class="math inline">\(\bar{x}_A = 3.2\)</span> sec, <span class="math inline">\(s_A = 1.4\)</span>, <span class="math inline">\(n_A = 600\)</span><br>
+</li>
+<li>Version B: <span class="math inline">\(\bar{x}_B = 2.9\)</span> sec, <span class="math inline">\(s_B = 1.3\)</span>, <span class="math inline">\(n_B = 620\)</span></li>
+</ul>
+<p><span class="math display">\[
+t = \frac{\bar{x}_B - \bar{x}_A}{\sqrt{\frac{s_A^2}{n_A} + \frac{s_B^2}{n_B}}} = \frac{2.9 - 3.2}{0.077} = -3.88
+\]</span></p>
+<div id="98ac5cb8" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="session08_files/figure-html/cell-11-output-1.png" class="quarto-figure quarto-figure-center figure-img" width="689" height="416"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="37c7be9f" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="11">
+<ul>
+<li><strong>Test statistic:</strong> t = -3.88</li>
+<li><strong>Critical value:</strong> -1.646 (df = 1204)</li>
+<li><strong>p-value:</strong> less than 0.0001</li>
+</ul>
+</div>
+</div>
+<p><strong>Decision:</strong> <span class="math inline">\(-3.88 &lt; -1.65\)</span> and <span class="math inline">\(p &lt; 0.05\)</span>, so we <strong>reject <span class="math inline">\(H_0\)</span></strong>.</p>
+<p><strong>Conclusion:</strong> there is strong evidence that version B loads faster. The estimated reduction is 0.3 seconds (95% CI 0.15 to 0.45; <span class="math inline">\(d = -0.22\)</span>).</p>
+<hr>
+</section>
+<section id="combined-summary-table" class="level3">
+<h3 class="anchored" data-anchor-id="combined-summary-table">Combined Summary Table</h3>
+<div id="9f98de2e" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="12">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Question</th>
+<th style="text-align: right;">t (B − A)</th>
+<th style="text-align: right;">Critical value</th>
+<th style="text-align: right;">p-value</th>
+<th>Difference (95% CI)</th>
+<th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Two-tailed</strong></td>
+<td>Is engagement different?</td>
+<td style="text-align: right;">2.81</td>
+<td style="text-align: right;">±1.96</td>
+<td style="text-align: right;">0.0050</td>
+<td>0.9 (0.27 to 1.53) min</td>
+<td>Reject <span class="math inline">\(H_0\)</span>: engagement differs</td>
+</tr>
+<tr class="even">
+<td><strong>Right-tailed</strong></td>
+<td>Does B increase engagement?</td>
+<td style="text-align: right;">2.81</td>
+<td style="text-align: right;">1.65</td>
+<td style="text-align: right;">0.0025</td>
+<td>0.9 (0.27 to 1.53) min</td>
+<td>Reject <span class="math inline">\(H_0\)</span>: B is higher</td>
+</tr>
+<tr class="odd">
+<td><strong>Left-tailed</strong></td>
+<td>Does B reduce load time?</td>
+<td style="text-align: right;">-3.88</td>
+<td style="text-align: right;">-1.65</td>
+<td style="text-align: right;">less than 0.0001</td>
+<td>-0.3 (-0.45 to -0.15) sec</td>
+<td>Reject <span class="math inline">\(H_0\)</span>: B is faster</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="homework" class="level2">
+<h2 class="anchored" data-anchor-id="homework">Homework</h2>
+<p><strong>Part 1: Choose the test.</strong> For each case, name the test and state whether it should be one- or two-tailed.</p>
+<ol type="1">
+<li>The same 25 sellers are measured before and after a training.</li>
+<li>Average basket size is compared for two randomly chosen groups of customers.</li>
+<li>A factory checks whether bottles contain 500 ml on average.</li>
+</ol>
+<p><strong>Part 2: A checkout experiment.</strong> Customers were randomly assigned to the old (A) or the new (B) checkout. The company wants to know whether the time to pay has changed.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Customers</th>
+<th style="text-align: right;">Mean time (sec)</th>
+<th style="text-align: right;">Standard deviation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A (old)</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">38</td>
+</tr>
+<tr class="even">
+<td>B (new)</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">36</td>
+</tr>
+</tbody>
+</table>
+<ol start="4" type="1">
+<li>Write <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_1\)</span> and calculate the Welch t-statistic for B − A. The standard error is 3.49.</li>
+<li>The p-value is 0.253 and the 95% confidence interval is −10.9 to +2.9 seconds. Explain both in plain language.</li>
+<li>A manager says, “The test proves that the new checkout makes no difference.” Is that correct?</li>
+</ol>
+<p><strong>Part 3: Before and after.</strong> Ten employees processed this many <strong>more</strong> orders per day after a training (after − before):</p>
+<p><code>4, -1, 6, 3, 5, 0, 7, 2, 4, 3</code></p>
+<ol start="7" type="1">
+<li>Calculate the mean difference, its standard error, and <span class="math inline">\(t\)</span>. The critical value for df = 9 is 2.262. What do you conclude?</li>
+<li>There was no control group. Name one other reason why the numbers could have improved.</li>
+</ol>
+<p><strong>Part 4: Decision memo (one page).</strong> Use the checkout experiment. Recommend <strong>launch</strong>, <strong>stop</strong>, or <strong>collect more data</strong>. State the hypothesis, interpret the interval, name one assumption that might fail, and say what result would change your mind.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="How this homework is marked (10 points)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How this homework is marked (10 points)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th style="text-align: right;">Points</th>
+<th>What full marks look like</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correct method</td>
+<td style="text-align: right;">3</td>
+<td>The right measure, model, or test, with working shown</td>
+</tr>
+<tr class="even">
+<td>Interpretation</td>
+<td style="text-align: right;">3</td>
+<td>The result is explained in plain language and in the units of the problem</td>
+</tr>
+<tr class="odd">
+<td>Assumptions and limits</td>
+<td style="text-align: right;">2</td>
+<td>At least one assumption or weakness is named and its effect explained</td>
+</tr>
+<tr class="even">
+<td>Recommendation</td>
+<td style="text-align: right;">2</td>
+<td>A clear business decision that follows from the evidence</td>
+</tr>
+</tbody>
+</table>
+<p>Spreadsheets are enough for every task. Python is not required.</p>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/hovhannisyan91\.github\.io\/data_analytics_bootcamp");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
