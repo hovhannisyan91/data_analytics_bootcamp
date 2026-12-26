@@ -2582,7 +2582,7 @@
     "href": "materials/statistics/slides/session01.html#professional-roles",
     "title": "Data Layers",
     "section": "Professional Roles",
-    "text": "Professional Roles\n\n\n\n\n\n\n\nRole\nPrimary Responsibilities\n\n\n\n\nData Engineer\nBuilds and maintains the data infrastructure, pipelines, and integrations that collect and store raw data.\n\n\nAnalytics Engineer\nBridges engineering and analysis by transforming raw data into clean, documented, and reusable datasets—often using SQL, dbt, and data-modeling best practices. Ensures analysts and data scientists can work efficiently with trustworthy, well-structured data.\n\n\nData Analyst\nExplores datasets, performs aggregations, builds dashboards, and answers business questions through descriptive and diagnostic analysis.\n\n\nBusiness Analyst\nThe business analyst plays a similar role to the data analyst while bringing domain-specific knowledge to their work. A financial analyst, for example, is a type of business analyst who specializes in working with data from the finance industry.\n\n\nData Scientist\nApplies statistical and machine-learning techniques to uncover patterns, generate predictions, and perform experimentation.\n\n\nBusiness Stakeholder / Manager\nInterprets and acts on insights, ensuring that data-driven decisions translate into measurable outcomes.",
+    "text": "Professional Roles\n\n\n\n\n\n\n\nRole\nWhat they do\n\n\n\n\nData Engineer\nBuilds the pipelines that collect and store raw data\n\n\nAnalytics Engineer\nTurns raw data into clean, documented, reusable datasets\n\n\nData Analyst\nExplores data and builds dashboards to answer business questions\n\n\nBusiness Analyst\nDoes similar work to a data analyst, with deep knowledge of one field (e.g., finance)\n\n\nData Scientist\nUses statistics and machine learning to find patterns, predict, and experiment\n\n\nBusiness Stakeholder / Manager\nTurns insights into decisions and measurable results",
     "crumbs": [
       "Syllabus",
       "Statistical Thinking",
@@ -2694,7 +2694,7 @@
     "href": "materials/statistics/slides/session01.html#definition-of-insight",
     "title": "Data Layers",
     "section": "Definition of insight",
-    "text": "Definition of insight\nAn actionable insight connects observations to what matters and what to do next:\n\nWhat? — the observations from the data\n\nWhy? — why it matters\n\nSo what? — relevance and relative importance\n\nNow what? — the recommended action",
+    "text": "Definition of insight\nAn actionable insight connects observations to what matters and what to do next:\n\nWhat? the observations from the data\n\nWhy? why it matters\n\nSo what? relevance and relative importance\n\nNow what? the recommended action\n\n\nExample: an online shop\n\n\n\n\n\n\n\nQuestion\nAnswer\n\n\n\n\nWhat?\nAfter we redesigned the mobile payment page, mobile conversion fell from 5% to 3%. Desktop did not change.\n\n\nWhy?\nMost of our customers shop on their phones.\n\n\nSo what?\nWith 100,000 mobile visits a month, we lose about 2,000 orders, or 20 million AMD (10,000 AMD per order).\n\n\nNow what?\nBring back the old payment page today, then A/B test the new one before launching it again.",
     "crumbs": [
       "Syllabus",
       "Statistical Thinking",
